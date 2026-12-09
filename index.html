@@ -1495,9 +1495,8 @@
     .notes-strip {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       padding-bottom: 8px;
       margin-bottom: 10px;
       border-bottom: 2px solid var(--line);
@@ -1881,6 +1880,51 @@
       outline: 3px solid var(--gold);
       outline-offset: 1px;
       transform: scale(1.08);
+    }
+
+    /* Compact Color Picker Popover inside Notes Toolbar */
+    .color-pop-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .color-trigger-btn {
+      min-height: 30px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      box-shadow: 0 2px 0 var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+    }
+
+    .color-trigger-swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--edge);
+      display: inline-block;
+      background: #3b1030;
+    }
+
+    .color-pop-menu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 2.5px solid var(--edge);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(59, 16, 48, 0.25), 4px 4px 0 var(--shadow);
+      z-index: 48;
+      animation: slideUp 0.12s ease both;
     }
 
     .size-picker {
@@ -2289,28 +2333,59 @@
       box-shadow: none;
     }
 
-    /* Floating Quick Toolkit Pill */
+    /* Single Compact Floating Toolkit Menu (auto-hides while drawing!) */
     .fab-dock {
       position: fixed;
-      right: 14px;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       display: flex;
+      flex-direction: column;
+      align-items: flex-end;
       gap: 8px;
       z-index: 50;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    body.is-drawing .fab-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .fab-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      animation: slideUp 0.14s ease both;
+    }
+
+    .fab-main-btn {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      background: linear-gradient(180deg, #ff63a2 0%, var(--acc) 100%);
+      color: #ffffff;
+      border: 2.5px solid var(--edge);
+      box-shadow: 0 6px 16px rgba(59, 16, 48, 0.28), 0 4px 0 var(--shadow);
     }
 
     .fab-btn {
       position: relative;
       font-family: var(--body);
       font-weight: 900;
-      font-size: 0.86rem;
-      min-height: 44px;
-      padding: 10px 16px;
+      font-size: 0.82rem;
+      min-height: 38px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: linear-gradient(180deg, #ff63a2 0%, var(--acc) 100%);
       color: #ffffff;
       border: 2.5px solid var(--edge);
-      box-shadow: 0 5px 14px rgba(59, 16, 48, 0.25), 0 4px 0 var(--shadow);
+      box-shadow: 0 5px 14px rgba(59, 16, 48, 0.25), 0 3px 0 var(--shadow);
     }
 
     .fab-btn.secondary {
@@ -2321,17 +2396,6 @@
     .fab-btn.is-open {
       background: var(--fg);
       color: var(--panel);
-    }
-
-    .ink-badge {
-      position: absolute;
-      top: -4px;
-      right: -2px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--ok);
-      border: 2px solid var(--edge);
     }
 
     .install-steps {
@@ -2572,10 +2636,8 @@
       }
 
       .scratch-ref-strip {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
+        flex-wrap: wrap;
+        overflow-x: visible;
         padding: 6px 7px;
       }
 
@@ -2774,15 +2836,18 @@
       }
 
       .desk-panel-bar {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        flex-wrap: wrap;
+        overflow: visible;
         gap: 6px;
         margin-bottom: 6px;
-        padding-bottom: 3px;
+        padding-bottom: 2px;
       }
 
-      .desk-panel-bar .scratch-tools,
+      .desk-panel-bar .scratch-tools {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
       .popup-head .scratch-tools {
         flex-wrap: nowrap;
         flex-shrink: 0;
@@ -3345,7 +3410,7 @@
     <!-- Mode Switcher -->
     <nav class="mode-tabs" aria-label="App Modes">
       <button id="tabPractice" class="mode-tab active" type="button">🕹 Practice</button>
-      <button id="tabScratch" class="mode-tab" type="button">📝 Notes<span id="tabInkDot" class="ink-badge hidden" style="position:static;width:8px;height:8px;border-width:1.5px;"></span></button>
+      <button id="tabScratch" class="mode-tab" type="button">📝 Notes</button>
       <button id="tabSimulator" class="mode-tab" type="button">⚡ Simulator</button>
     </nav>
 
@@ -3609,17 +3674,25 @@
         <div id="scratchRefStrip" class="scratch-ref-strip hidden" aria-label="Current Level Processes"></div>
         <div id="scratchTableWrap" class="scratch-table-wrap" aria-label="Process Table Reference"></div>
 
-        <!-- Apple PencilKit-style Markup Toolbar (Pen / Highlighter / Eraser) -->
+        <!-- Apple PencilKit-style Markup Toolbar (Pen / Highlighter / Eraser + Color Popup) -->
         <div class="desk-panel-bar">
           <div class="scratch-tools">
             <button id="penToolBtn" class="btn-sm btn-primary" type="button" title="Pen Tool">🖊️ Pen</button>
             <button id="highlighterToolBtn" class="btn-sm btn-ghost" type="button" title="Translucent Highlighter">🖍️ Highlight</button>
             <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 Erase</button>
-            <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
-            <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
-            <button type="button" class="ink-dot" data-color="#f59e0b" style="background:#facc15" title="Yellow Highlighter / Ink" aria-label="Yellow Ink"></button>
-            <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
-            <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+            <div class="color-pop-wrap" id="colorPopWrap">
+              <button id="colorPopBtn" class="color-trigger-btn" type="button" title="Choose ink or highlighter color" aria-haspopup="true" aria-expanded="false">
+                <span class="color-trigger-swatch" id="colorTriggerSwatch"></span>
+                <span>Color ▾</span>
+              </button>
+              <div id="colorPopMenu" class="color-pop-menu hidden" role="menu" aria-label="Ink Colors">
+                <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
+                <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
+                <button type="button" class="ink-dot" data-color="#f59e0b" style="background:#facc15" title="Yellow Highlighter / Ink" aria-label="Yellow Ink"></button>
+                <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
+                <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+              </div>
+            </div>
             <label class="size-picker" title="Adjust pen, highlighter, or eraser size">
               <span class="size-preview"><span class="size-preview-dot" id="sizePreviewDot"></span></span>
               <input id="brushSizeSlider" type="range" min="1" max="14" step="1" value="3" aria-label="Brush size" />
@@ -3828,10 +3901,13 @@
     <div class="resize-handle" id="calcResize" title="Drag to resize" aria-label="Resize Calculator">◢</div>
   </div>
 
-  <!-- Floating Quick Access Dock -->
-  <div class="fab-dock" aria-label="Quick Study Tools">
-    <button id="fabScratch" class="fab-btn secondary" type="button" title="Open Scratch Paper">✏️ SCRATCH<span id="inkBadge" class="ink-badge hidden"></span></button>
-    <button id="fabCalc" class="fab-btn" type="button" title="Open Pocket Calculator">🧮 CALC</button>
+  <!-- Single Compact Floating Quick Menu (auto-hides while drawing!) -->
+  <div class="fab-dock" id="fabDock" aria-label="Quick Study Tools">
+    <div class="fab-menu hidden" id="fabMenu">
+      <button id="fabScratch" class="fab-btn secondary" type="button" title="Switch to Notes / Practice">📝 Notes</button>
+      <button id="fabCalc" class="fab-btn" type="button" title="Open Pocket Calculator">🧮 Calc</button>
+    </div>
+    <button id="fabToggleBtn" class="fab-main-btn" type="button" title="Quick Tools (Notes & Calculator)" aria-haspopup="true" aria-expanded="false">🧰</button>
   </div>
 
   <!-- Toast -->
@@ -3999,7 +4075,6 @@
       const practiceView = $("#practiceView");
       const scratchView = $("#scratchView");
       const simulatorView = $("#simulatorView");
-      const tabInkDot = $("#tabInkDot");
 
       const algoSelect = $("#algoSelect");
       const algoPill = $("#algoPill");
@@ -5921,7 +5996,7 @@
         simulatorView.classList.toggle("hidden", mode !== "simulator");
 
         fabScratch.classList.toggle("is-open", mode === "scratch");
-        fabScratch.childNodes[0].textContent = mode === "scratch" ? "🕹 PRACTICE" : "📝 NOTES";
+        fabScratch.textContent = mode === "scratch" ? "🕹 Practice" : "📝 Notes";
 
         if (mode === "scratch") {
           updateScratchRefStrip();
@@ -6332,11 +6407,31 @@
       const paperHeightMeta = $("#paperHeightMeta");
       const closeCalcBtn = $("#closeCalcBtn");
       const switchToScratchBtn = $("#switchToScratchBtn");
+      const fabDock = $("#fabDock");
+      const fabMenu = $("#fabMenu");
+      const fabToggleBtn = $("#fabToggleBtn");
       const fabScratch = $("#fabScratch");
       const fabCalc = $("#fabCalc");
-      const inkBadge = $("#inkBadge");
       const calcPaste = $("#calcPaste");
       const bigCalcBtn = $("#bigCalcBtn");
+
+      let fabMenuOpen = false;
+      function setFabMenu(open) {
+        fabMenuOpen = open;
+        fabMenu.classList.toggle("hidden", !open);
+        fabToggleBtn.textContent = open ? "✕" : "🧰";
+        fabToggleBtn.setAttribute("aria-expanded", String(open));
+      }
+
+      fabToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playSfx("click");
+        setFabMenu(!fabMenuOpen);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (fabMenuOpen && !fabDock.contains(e.target)) setFabMenu(false);
+      });
 
       let showCalc = false;
       let showScratchTable = true;
@@ -6483,7 +6578,7 @@
         const pills = currentProcesses
           .map(
             (p) =>
-              `<span class="ref-pill"><span class="ref-dot" style="background:${pidColor(p.pidNum)}"></span>${p.pid}: AT ${p.at}, BT ${p.bt}${showPrio ? `, PR ${p.priority}` : ""}</span>`
+              `<span class="ref-pill" title="${p.pid}: AT ${p.at}, BT ${p.bt}${showPrio ? `, Priority ${p.priority}` : ""}"><span class="ref-dot" style="background:${pidColor(p.pidNum)}"></span>${p.pid} · ${p.at}/${p.bt}${showPrio ? ` · #${p.priority}` : ""}</span>`
           )
           .join("");
         scratchRefStrip.innerHTML = algoTag + pills;
@@ -6711,6 +6806,7 @@
 
       fabScratch.addEventListener("click", () => {
         playSfx("click");
+        setFabMenu(false);
         if (scratchView.classList.contains("hidden")) {
           switchMainTab("scratch");
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -6721,6 +6817,7 @@
 
       fabCalc.addEventListener("click", () => {
         playSfx("click");
+        setFabMenu(false);
         showCalc = !showCalc;
         syncPopups();
       });
@@ -6751,6 +6848,10 @@
       const penToolBtn = $("#penToolBtn");
       const highlighterToolBtn = $("#highlighterToolBtn");
       const eraserBtn = $("#eraserBtn");
+      const colorPopWrap = $("#colorPopWrap");
+      const colorPopBtn = $("#colorPopBtn");
+      const colorPopMenu = $("#colorPopMenu");
+      const colorTriggerSwatch = $("#colorTriggerSwatch");
       const brushSizeSlider = $("#brushSizeSlider");
       const brushSizeLabel = $("#brushSizeLabel");
       const sizePreviewDot = $("#sizePreviewDot");
@@ -7269,8 +7370,6 @@
         ctx.clearRect(0, 0, w, h);
         const hasNotes = strokes.length > 0 || showGanttGuide || Boolean(tracedImgId);
         scratchPlaceholder.classList.toggle("hidden", hasNotes);
-        inkBadge.classList.toggle("hidden", !hasNotes);
-        tabInkDot.classList.toggle("hidden", !hasNotes);
 
         for (const s of strokes) {
           if (!s.points || s.points.length === 0) continue;
@@ -7321,6 +7420,7 @@
         e.preventDefault();
         scratchCanvas.setPointerCapture(e.pointerId);
         drawing = true;
+        document.body.classList.add("is-drawing");
         activeStroke = {
           type: "path",
           color: penColor,
@@ -7343,6 +7443,7 @@
       function endDraw(e) {
         if (!drawing) return;
         drawing = false;
+        document.body.classList.remove("is-drawing");
         activeStroke = null;
         try { scratchCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
         saveSketchIntoActiveNote();
@@ -7350,13 +7451,30 @@
       scratchCanvas.addEventListener("pointerup", endDraw);
       scratchCanvas.addEventListener("pointercancel", endDraw);
 
+      colorPopBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playSfx("click");
+        const open = colorPopMenu.classList.toggle("hidden") === false;
+        colorPopBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!colorPopWrap.contains(e.target)) {
+          colorPopMenu.classList.add("hidden");
+          colorPopBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
       document.querySelectorAll(".ink-dot").forEach((dot) => {
         dot.addEventListener("click", () => {
           playSfx("click");
           penColor = dot.dataset.color;
+          colorTriggerSwatch.style.background = penColor;
           if (drawTool === "eraser") drawTool = "pen";
           document.querySelectorAll(".ink-dot").forEach((d) => d.classList.remove("active"));
           dot.classList.add("active");
+          colorPopMenu.classList.add("hidden");
+          colorPopBtn.setAttribute("aria-expanded", "false");
           syncBrushSizeUI();
         });
       });
