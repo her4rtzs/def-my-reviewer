@@ -332,64 +332,82 @@
       color: var(--gold-dark);
     }
 
-    /* Mode Tabs */
+    /* Mode Tabs — Native App Segmented Control */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 6px;
+      padding: 6px;
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--shadow);
     }
 
     .mode-tab {
-      font-family: var(--pixel);
-      font-size: clamp(8.5px, 2.2vw, 10px);
-      line-height: 1.5;
-      padding: 13px 12px;
-      border: 3px solid var(--edge);
-      border-radius: 14px;
-      background: var(--panel);
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 0.94rem;
+      line-height: 1.3;
+      padding: 11px 12px;
+      border: 2px solid transparent;
+      border-radius: 13px;
+      background: transparent;
       color: var(--mut);
-      box-shadow: 0 5px 0 var(--shadow);
+      box-shadow: none;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      gap: 7px;
+      transition: transform 0.1s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
     .mode-tab:hover {
       background: var(--panel-soft);
       color: var(--fg);
+      filter: none;
     }
 
     .mode-tab:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--shadow);
+      transform: scale(0.97);
+      box-shadow: none;
     }
 
     .mode-tab.active {
-      background: var(--acc);
+      background: linear-gradient(180deg, var(--acc-hover) 0%, var(--acc) 100%);
       color: #ffffff;
+      border-color: var(--edge);
+      box-shadow: 0 3px 0 var(--shadow);
     }
 
-    /* Buttons */
+    /* Native Mobile-App Tactile Buttons */
     button {
-      font-family: var(--pixel);
-      font-size: 9px;
-      line-height: 1.45;
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
       color: var(--fg);
-      background: var(--acc2);
-      border: 3px solid var(--edge);
-      border-radius: 12px;
-      padding: 10px 14px;
-      box-shadow: 0 4px 0 var(--shadow);
+      background: linear-gradient(180deg, #ffe0ef 0%, var(--acc2) 100%);
+      border: 2.5px solid var(--edge);
+      border-radius: 14px;
+      padding: 10px 15px;
+      min-height: 40px;
+      box-shadow: 0 4px 0 var(--shadow), inset 0 2px 0 rgba(255, 255, 255, 0.45);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.12s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root[data-theme="dark"] button {
+      background: linear-gradient(180deg, #692662 0%, var(--acc2) 100%);
+      box-shadow: 0 4px 0 var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
     }
 
     button:hover {
@@ -397,49 +415,54 @@
     }
 
     button:active {
-      transform: translateY(3px);
+      transform: translateY(3px) scale(0.985);
       box-shadow: 0 1px 0 var(--shadow);
     }
 
     button.btn-primary {
-      background: var(--acc);
+      background: linear-gradient(180deg, #ff63a2 0%, var(--acc) 100%);
       color: #ffffff;
+      box-shadow: 0 4px 0 var(--shadow), inset 0 2px 0 rgba(255, 255, 255, 0.35);
     }
 
     button.btn-primary:hover {
-      background: var(--acc-hover);
+      background: linear-gradient(180deg, #ff74ac 0%, var(--acc-hover) 100%);
       filter: none;
     }
 
     button.btn-ok {
-      background: var(--ok);
+      background: linear-gradient(180deg, #34c77b 0%, var(--ok) 100%);
       color: #ffffff;
+      box-shadow: 0 4px 0 var(--shadow), inset 0 2px 0 rgba(255, 255, 255, 0.3);
     }
 
     button.btn-gold {
-      background: var(--gold);
+      background: linear-gradient(180deg, #ffe08a 0%, var(--gold) 100%);
       color: #3b1030;
+      box-shadow: 0 4px 0 var(--shadow), inset 0 2px 0 rgba(255, 255, 255, 0.55);
     }
 
     button.btn-ghost {
-      background: var(--panel);
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-soft) 100%);
       color: var(--fg);
     }
 
     button.btn-danger {
-      background: var(--bad);
+      background: linear-gradient(180deg, #ff6970 0%, var(--bad) 100%);
       color: #ffffff;
+      box-shadow: 0 4px 0 var(--shadow), inset 0 2px 0 rgba(255, 255, 255, 0.28);
     }
 
     button.btn-sm {
-      font-size: 8px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      box-shadow: 0 3px 0 var(--shadow);
+      font-size: 0.8rem;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: 11px;
+      box-shadow: 0 3px 0 var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
     }
 
     button.btn-sm:active {
-      transform: translateY(2px);
+      transform: translateY(2px) scale(0.98);
       box-shadow: 0 1px 0 var(--shadow);
     }
 
@@ -449,7 +472,66 @@
       font-family: var(--body);
       font-weight: 900;
       min-width: 36px;
+      min-height: 36px;
       height: 36px;
+    }
+
+    /* Segmented Pill Toggle (Whole vs Decimals) */
+    .seg-toggle {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--panel);
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      box-shadow: 2px 2px 0 var(--shadow);
+      gap: 3px;
+    }
+
+    .seg-opt {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--mut);
+      box-shadow: none;
+    }
+
+    .seg-opt:hover {
+      background: var(--panel-soft);
+      color: var(--fg);
+      filter: none;
+    }
+
+    .seg-opt:active {
+      transform: scale(0.97);
+      box-shadow: none;
+    }
+
+    .seg-opt.active {
+      background: var(--acc);
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .decimal-ask-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #fff6d6 0%, var(--panel-soft) 100%);
+      border: 2.5px solid var(--edge);
+      border-radius: 13px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    :root[data-theme="dark"] .decimal-ask-banner {
+      background: linear-gradient(135deg, #3e2545 0%, var(--panel-soft) 100%);
     }
 
     .btn-row {
@@ -459,50 +541,39 @@
       align-items: center;
     }
 
-    /* Algorithm Grid Picker */
-    .algo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
-    .algo-btn {
-      font-family: var(--body);
-      text-align: left;
-      padding: 10px 11px;
+    /* Compact Mission Setup Row */
+    .mission-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
       background: var(--panel-soft);
-      color: var(--fg);
       border: 2.5px solid var(--edge);
       border-radius: 12px;
-      box-shadow: 0 4px 0 var(--shadow);
+    }
+
+    .algo-select-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 230px;
+      min-width: 0;
     }
 
-    .algo-btn .a-code {
-      font-family: var(--pixel);
-      font-size: 9px;
-      color: var(--acc);
+    .algo-select-wrap label {
+      font-weight: 900;
+      font-size: 0.86rem;
+      white-space: nowrap;
     }
 
-    .algo-btn .a-desc {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--mut);
-      line-height: 1.25;
-    }
-
-    .algo-btn.active {
-      background: var(--acc);
-      color: #ffffff;
-    }
-
-    .algo-btn.active .a-code,
-    .algo-btn.active .a-desc {
-      color: #ffffff;
+    .algo-select-wrap select {
+      width: 100%;
+      min-width: 0;
+      font-weight: 900;
+      background: var(--panel);
+      cursor: pointer;
     }
 
     /* Controls strip */
@@ -1181,10 +1252,10 @@
       left: 50%;
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      width: min(96vw, 760px);
-      height: min(68vh, 480px);
-      min-width: 290px;
-      min-height: 290px;
+      width: min(96vw, 720px);
+      height: min(62vh, 450px);
+      min-width: 210px;
+      min-height: 185px;
       max-width: 98vw;
       max-height: 94vh;
       display: flex;
@@ -1192,10 +1263,24 @@
       background: var(--panel);
       border: 3px solid var(--edge);
       border-radius: 18px;
-      padding: 12px;
+      padding: 10px;
       box-shadow: 0 10px 30px rgba(59, 16, 48, 0.35), 6px 6px 0 var(--shadow);
       z-index: 55;
       animation: slideUp 0.18s ease both;
+    }
+
+    .scratch-sheet.is-small {
+      width: min(92vw, 340px) !important;
+      height: 235px !important;
+      padding: 8px;
+    }
+
+    .scratch-sheet.is-small .scratch-ref-strip {
+      display: none;
+    }
+
+    .scratch-sheet.is-small .desk-panel-bar {
+      margin-bottom: 5px;
     }
 
     .scratch-sheet.is-max {
@@ -1379,7 +1464,7 @@
       position: relative;
       flex: 1 1 auto;
       width: 100%;
-      min-height: 160px;
+      min-height: 100px;
       border: 2.5px solid var(--edge);
       border-radius: 12px;
       overflow: hidden;
@@ -1465,25 +1550,59 @@
     /* Non-blocking Floating Pocket Calculator */
     .calc-popup {
       position: fixed;
-      right: 14px;
+      right: 12px;
       bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-      width: min(92vw, 315px);
-      min-width: 260px;
+      width: min(88vw, 300px);
+      min-width: 195px;
       max-width: 96vw;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--panel);
       border: 3px solid var(--edge);
       border-radius: 18px;
-      padding: 12px;
+      padding: 11px;
       box-shadow: 0 10px 28px rgba(59, 16, 48, 0.32), 6px 6px 0 var(--shadow);
       z-index: 56;
       animation: slideUp 0.18s ease both;
     }
 
+    .calc-popup.is-mini {
+      width: 215px !important;
+      padding: 8px;
+    }
+
+    .calc-popup.is-mini .drag-hint,
+    .calc-popup.is-mini .calc-hist {
+      display: none;
+    }
+
+    .calc-popup.is-mini .calc-screen {
+      padding: 5px 8px;
+      margin-bottom: 6px;
+    }
+
+    .calc-popup.is-mini .calc-val {
+      font-size: 13px;
+    }
+
+    .calc-popup.is-mini .calc-shortcuts button {
+      font-size: 7px;
+      padding: 4px 4px;
+    }
+
+    .calc-popup.is-mini .calc-keys {
+      gap: 4px;
+    }
+
+    .calc-popup.is-mini .calc-key {
+      font-size: 0.85rem;
+      padding: 6px 2px;
+      border-width: 2px;
+    }
+
     .calc-popup.is-big {
-      width: min(94vw, 440px) !important;
-      padding: 16px;
+      width: min(94vw, 430px) !important;
+      padding: 15px;
     }
 
     .calc-popup.is-big .calc-val {
@@ -1605,18 +1724,20 @@
 
     .fab-btn {
       position: relative;
-      font-family: var(--pixel);
-      font-size: 8px;
-      padding: 11px 13px;
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 0.86rem;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 999px;
-      background: var(--acc);
+      background: linear-gradient(180deg, #ff63a2 0%, var(--acc) 100%);
       color: #ffffff;
-      border: 3px solid var(--edge);
-      box-shadow: 0 4px 0 var(--shadow);
+      border: 2.5px solid var(--edge);
+      box-shadow: 0 5px 14px rgba(59, 16, 48, 0.25), 0 4px 0 var(--shadow);
     }
 
     .fab-btn.secondary {
-      background: var(--gold);
+      background: linear-gradient(180deg, #ffe08a 0%, var(--gold) 100%);
       color: #3b1030;
     }
 
@@ -1952,34 +2073,28 @@
           <span class="badge accent" id="algoPill">FCFS</span>
         </div>
 
-        <div class="algo-grid" id="algoGrid" role="radiogroup" aria-label="Scheduling algorithm">
-          <button type="button" class="algo-btn active" data-algo="fcfs">
-            <span class="a-code">FCFS</span>
-            <span class="a-desc">First-Come, First-Served</span>
-          </button>
-          <button type="button" class="algo-btn" data-algo="sjf">
-            <span class="a-code">SJF</span>
-            <span class="a-desc">Shortest Job First (NP)</span>
-          </button>
-          <button type="button" class="algo-btn" data-algo="srtf">
-            <span class="a-code">SRTF</span>
-            <span class="a-desc">Shortest Remaining (P)</span>
-          </button>
-          <button type="button" class="algo-btn" data-algo="rr">
-            <span class="a-code">ROUND ROBIN</span>
-            <span class="a-desc">Time Quantum Slice</span>
-          </button>
-          <button type="button" class="algo-btn" data-algo="prio-np">
-            <span class="a-code">PRIORITY NP</span>
-            <span class="a-desc">Non-Preemptive (1=High)</span>
-          </button>
-          <button type="button" class="algo-btn" data-algo="prio-p">
-            <span class="a-code">PRIORITY P</span>
-            <span class="a-desc">Preemptive (1=High)</span>
-          </button>
+        <!-- Friendly Question Banner: Whole Numbers or Decimals? -->
+        <div class="decimal-ask-banner" id="decimalAskBanner">
+          <span>💬 Want problems with <strong>decimals</strong> (like <code>1.5</code>, <code>2.5</code>) or <strong>whole numbers</strong>?</span>
+          <div class="btn-row">
+            <button id="askWholeBtn" class="btn-sm btn-ghost" type="button">123 Whole</button>
+            <button id="askDecimalBtn" class="btn-sm btn-primary" type="button">0.5 With Decimals</button>
+          </div>
         </div>
 
-        <div class="controls-bar">
+        <div class="mission-bar">
+          <div class="algo-select-wrap">
+            <label for="algoSelect">Algorithm</label>
+            <select id="algoSelect" aria-label="Scheduling algorithm">
+              <option value="fcfs">FCFS · First-Come, First-Served</option>
+              <option value="sjf">SJF · Shortest Job First (NP)</option>
+              <option value="srtf">SRTF · Shortest Remaining (P)</option>
+              <option value="rr">Round Robin · Time Quantum</option>
+              <option value="prio-np">Priority · Non-Preemptive (1=High)</option>
+              <option value="prio-p">Priority · Preemptive (1=High)</option>
+            </select>
+          </div>
+
           <div class="control-group">
             <div class="stepper-field">
               <label for="processCount">Processes</label>
@@ -1991,16 +2106,23 @@
             </div>
 
             <div class="stepper-field hidden" id="quantumField">
-              <label for="quantumInput">Quantum (Q)</label>
+              <label for="quantumInput">Q</label>
               <div class="stepper">
                 <button type="button" id="qMinus" aria-label="Decrease quantum">−</button>
-                <input id="quantumInput" type="number" min="1" max="8" value="2" inputmode="numeric" />
+                <input id="quantumInput" type="number" min="0.5" max="8" step="0.5" value="2" inputmode="decimal" />
                 <button type="button" id="qPlus" aria-label="Increase quantum">+</button>
+              </div>
+            </div>
+
+            <div class="stepper-field">
+              <div class="seg-toggle" role="group" aria-label="Number type">
+                <button type="button" id="modeWholeBtn" class="seg-opt active">123 Whole</button>
+                <button type="button" id="modeDecBtn" class="seg-opt">0.5 Decimals</button>
               </div>
             </div>
           </div>
 
-          <button id="generateBtn" class="btn-primary" type="button">🎲 NEW LEVEL</button>
+          <button id="generateBtn" class="btn-primary" type="button">🎲 New Level</button>
         </div>
       </section>
 
@@ -2156,7 +2278,7 @@
             </label>
             <label id="simQWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.88rem;">
               Quantum
-              <input id="simQ" type="number" min="1" max="10" value="2" style="width:68px;text-align:center;" />
+              <input id="simQ" type="number" min="0.5" max="10" step="any" value="2" style="width:68px;text-align:center;" />
             </label>
           </div>
 
@@ -2245,7 +2367,7 @@
     <div class="popup-head" id="scratchDragHead">
       <span class="popup-title">⠿ ✏️ SCRATCH PAPER <span class="drag-hint">(drag)</span></span>
       <div class="scratch-tools">
-        <button id="maxScratchBtn" class="btn-sm btn-ghost" type="button" title="Expand or shrink Scratch Paper">⛶ FULL</button>
+        <button id="maxScratchBtn" class="btn-sm btn-ghost" type="button" title="Switch Scratch Paper size: Small / Med / Full">▫ SIZE</button>
         <button id="switchToCalcBtn" class="btn-sm btn-gold" type="button" title="Toggle Calculator alongside Scratch Paper">🧮 CALC</button>
         <button id="closeScratchBtn" class="btn-sm btn-danger" type="button">✕ DONE</button>
       </div>
@@ -2291,7 +2413,7 @@
     <div class="popup-head" id="calcDragHead">
       <span class="popup-title">⠿ 🧮 CALC <span class="drag-hint">(drag)</span></span>
       <div class="scratch-tools">
-        <button id="bigCalcBtn" class="btn-sm btn-ghost" type="button" title="Make calculator bigger">⛶ BIG</button>
+        <button id="bigCalcBtn" class="btn-sm btn-ghost" type="button" title="Switch Calculator size: Mini / Med / Big">▫ MINI</button>
         <button id="switchToScratchBtn" class="btn-sm btn-gold" type="button" title="Toggle Scratch Paper alongside Calculator">✏️ PAPER</button>
         <button id="closeCalcBtn" class="btn-sm btn-danger" type="button">✕</button>
       </div>
@@ -2457,6 +2579,7 @@
       // State
       let currentAlgo = "fcfs";
       let currentQuantum = 2;
+      let useDecimals = false;
       let currentProcesses = [];
       let levelAwarded = false;
       let levelRevealed = false;
@@ -2468,7 +2591,9 @@
         streak: 0,
         best: 0,
         sound: true,
-        theme: null
+        theme: null,
+        decimalPrefSet: false,
+        useDecimals: false
       };
 
       try {
@@ -2477,6 +2602,7 @@
           player = { ...player, ...saved };
         }
       } catch (e) {}
+      useDecimals = Boolean(player.useDecimals);
 
       // DOM refs
       const $ = (s) => document.querySelector(s);
@@ -2493,8 +2619,13 @@
       const practiceView = $("#practiceView");
       const simulatorView = $("#simulatorView");
 
-      const algoGrid = $("#algoGrid");
+      const algoSelect = $("#algoSelect");
       const algoPill = $("#algoPill");
+      const decimalAskBanner = $("#decimalAskBanner");
+      const askWholeBtn = $("#askWholeBtn");
+      const askDecimalBtn = $("#askDecimalBtn");
+      const modeWholeBtn = $("#modeWholeBtn");
+      const modeDecBtn = $("#modeDecBtn");
       const processCountInput = $("#processCount");
       const quantumField = $("#quantumField");
       const quantumInput = $("#quantumInput");
@@ -2736,20 +2867,24 @@
       }
 
       function finalizeSolution(processes, completionMap, rawBlocks) {
-        const gantt = mergeBlocks(rawBlocks);
+        const gantt = mergeBlocks(rawBlocks).map((b) => ({
+          ...b,
+          start: round2(b.start),
+          end: round2(b.end)
+        }));
         const rows = processes.map((p) => {
-          const ct = completionMap[p.pid];
-          const tat = ct - p.at;
-          const wt = tat - p.bt;
+          const ct = round2(completionMap[p.pid]);
+          const tat = round2(ct - p.at);
+          const wt = round2(tat - p.bt);
           return { ...p, ct, tat, wt };
         });
 
         const n = rows.length;
-        const totalBT = rows.reduce((s, r) => s + r.bt, 0);
+        const totalBT = round2(rows.reduce((s, r) => s + r.bt, 0));
         const totalCT = rows.reduce((s, r) => s + r.ct, 0);
         const totalTAT = rows.reduce((s, r) => s + r.tat, 0);
         const totalWT = rows.reduce((s, r) => s + r.wt, 0);
-        const lastCT = rows.reduce((m, r) => Math.max(m, r.ct), 0);
+        const lastCT = round2(rows.reduce((m, r) => Math.max(m, r.ct), 0));
 
         return {
           rows,
@@ -2774,8 +2909,9 @@
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: p.at });
             time = p.at;
           }
-          blocks.push({ label: p.pid, pidNum: p.pidNum, start: time, end: time + p.bt });
-          time += p.bt;
+          const endT = round2(time + p.bt);
+          blocks.push({ label: p.pid, pidNum: p.pidNum, start: time, end: endT });
+          time = endT;
           ct[p.pid] = time;
         }
         return finalizeSolution(processes, ct, blocks);
@@ -2788,7 +2924,7 @@
         let time = 0;
 
         while (done.size < processes.length) {
-          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time);
+          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time + 1e-9);
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
@@ -2797,14 +2933,16 @@
           }
           ready.sort((a, b) => (a.bt - b.bt) || compareArrivalThenPid(a, b));
           const chosen = ready[0];
-          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + chosen.bt });
-          time += chosen.bt;
+          const endT = round2(time + chosen.bt);
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: endT });
+          time = endT;
           ct[chosen.pid] = time;
           done.add(chosen.pid);
         }
         return finalizeSolution(processes, ct, blocks);
       }
 
+      // Event-driven SRTF: exact for both whole numbers AND decimal AT/BT
       function scheduleSRTF(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
@@ -2814,18 +2952,26 @@
         let time = 0;
 
         while (completed < processes.length) {
-          const ready = processes.filter((p) => rem[p.pid] > 0 && p.at <= time);
+          const ready = processes.filter((p) => rem[p.pid] > 1e-9 && p.at <= time + 1e-9);
           if (ready.length === 0) {
-            blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
-            time += 1;
+            const nextAt = Math.min(...processes.filter((p) => rem[p.pid] > 1e-9).map((p) => p.at));
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            time = nextAt;
             continue;
           }
           ready.sort((a, b) => (rem[a.pid] - rem[b.pid]) || compareArrivalThenPid(a, b));
           const chosen = ready[0];
-          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + 1 });
-          rem[chosen.pid] -= 1;
-          time += 1;
-          if (rem[chosen.pid] === 0) {
+          const futureArrivals = processes.filter((p) => rem[p.pid] > 1e-9 && p.at > time + 1e-9).map((p) => p.at);
+          const nextArrival = futureArrivals.length ? Math.min(...futureArrivals) : Infinity;
+          const finishTime = round2(time + rem[chosen.pid]);
+          const nextEvent = Math.min(finishTime, nextArrival);
+          const dt = round2(nextEvent - time);
+
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: nextEvent });
+          rem[chosen.pid] = round2(rem[chosen.pid] - dt);
+          time = nextEvent;
+          if (rem[chosen.pid] <= 1e-9) {
+            rem[chosen.pid] = 0;
             ct[chosen.pid] = time;
             completed += 1;
           }
@@ -2833,8 +2979,9 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
+      // Event-driven Round Robin: exact for whole numbers & decimals; new arrivals join before preempted job
       function scheduleRoundRobin(processes, quantum = 2) {
-        const q = Math.max(1, parseInt(quantum, 10) || 2);
+        const q = Math.max(0.1, round2(Number(quantum) || 2));
         const rem = {};
         const enqueued = {};
         for (const p of processes) {
@@ -2846,12 +2993,10 @@
         const queue = [];
         let time = 0;
         let completed = 0;
-        let current = null;
-        let sliceUsed = 0;
 
         function enqueueArrivals(atTime) {
           const arriving = processes
-            .filter((p) => !enqueued[p.pid] && p.at <= atTime)
+            .filter((p) => !enqueued[p.pid] && p.at <= atTime + 1e-9)
             .sort(compareArrivalThenPid);
           for (const p of arriving) {
             enqueued[p.pid] = true;
@@ -2862,34 +3007,29 @@
         enqueueArrivals(0);
 
         while (completed < processes.length) {
-          if (!current) {
-            if (queue.length > 0) {
-              current = queue.shift();
-              sliceUsed = 0;
-            } else {
-              blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
-              time += 1;
-              enqueueArrivals(time);
-              continue;
-            }
+          if (queue.length === 0) {
+            const nextAt = Math.min(...processes.filter((p) => !enqueued[p.pid]).map((p) => p.at));
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            time = nextAt;
+            enqueueArrivals(time);
+            continue;
           }
 
-          blocks.push({ label: current.pid, pidNum: current.pidNum, start: time, end: time + 1 });
-          rem[current.pid] -= 1;
-          sliceUsed += 1;
-          time += 1;
+          const current = queue.shift();
+          const run = round2(Math.min(q, rem[current.pid]));
+          const endTime = round2(time + run);
+          blocks.push({ label: current.pid, pidNum: current.pidNum, start: time, end: endTime });
+          rem[current.pid] = round2(rem[current.pid] - run);
+          time = endTime;
 
           enqueueArrivals(time);
 
-          if (rem[current.pid] === 0) {
+          if (rem[current.pid] <= 1e-9) {
+            rem[current.pid] = 0;
             ct[current.pid] = time;
             completed += 1;
-            current = null;
-            sliceUsed = 0;
-          } else if (sliceUsed === q) {
+          } else {
             queue.push(current);
-            current = null;
-            sliceUsed = 0;
           }
         }
 
@@ -2903,7 +3043,7 @@
         let time = 0;
 
         while (done.size < processes.length) {
-          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time);
+          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time + 1e-9);
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
@@ -2912,14 +3052,16 @@
           }
           ready.sort((a, b) => (a.priority - b.priority) || compareArrivalThenPid(a, b));
           const chosen = ready[0];
-          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + chosen.bt });
-          time += chosen.bt;
+          const endT = round2(time + chosen.bt);
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: endT });
+          time = endT;
           ct[chosen.pid] = time;
           done.add(chosen.pid);
         }
         return finalizeSolution(processes, ct, blocks);
       }
 
+      // Event-driven Priority Preemptive: exact for both whole numbers AND decimal AT/BT
       function schedulePriorityPreemptive(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
@@ -2929,18 +3071,26 @@
         let time = 0;
 
         while (completed < processes.length) {
-          const ready = processes.filter((p) => rem[p.pid] > 0 && p.at <= time);
+          const ready = processes.filter((p) => rem[p.pid] > 1e-9 && p.at <= time + 1e-9);
           if (ready.length === 0) {
-            blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
-            time += 1;
+            const nextAt = Math.min(...processes.filter((p) => rem[p.pid] > 1e-9).map((p) => p.at));
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            time = nextAt;
             continue;
           }
           ready.sort((a, b) => (a.priority - b.priority) || compareArrivalThenPid(a, b));
           const chosen = ready[0];
-          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + 1 });
-          rem[chosen.pid] -= 1;
-          time += 1;
-          if (rem[chosen.pid] === 0) {
+          const futureArrivals = processes.filter((p) => rem[p.pid] > 1e-9 && p.at > time + 1e-9).map((p) => p.at);
+          const nextArrival = futureArrivals.length ? Math.min(...futureArrivals) : Infinity;
+          const finishTime = round2(time + rem[chosen.pid]);
+          const nextEvent = Math.min(finishTime, nextArrival);
+          const dt = round2(nextEvent - time);
+
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: nextEvent });
+          rem[chosen.pid] = round2(rem[chosen.pid] - dt);
+          time = nextEvent;
+          if (rem[chosen.pid] <= 1e-9) {
+            rem[chosen.pid] = 0;
             ct[chosen.pid] = time;
             completed += 1;
           }
@@ -3024,36 +3174,58 @@
       }
 
       function clampQuantum() {
-        let q = parseInt(quantumInput.value, 10);
-        if (Number.isNaN(q)) q = 2;
-        q = Math.max(1, Math.min(8, q));
-        quantumInput.value = String(q);
+        let q = Number(quantumInput.value);
+        if (!Number.isFinite(q) || q <= 0) q = 2;
+        q = round2(Math.max(0.5, Math.min(8, q)));
+        quantumInput.value = formatNum(q);
         currentQuantum = q;
         return q;
       }
 
-      function generateRandomProcesses(count) {
+      function generateRandomProcesses(count, withDecimals = useDecimals) {
         const list = [];
         for (let i = 1; i <= count; i++) {
+          const at = withDecimals ? round2(randInt(0, 12) * 0.5) : randInt(0, 6);
+          const bt = withDecimals ? round2(randInt(2, 15) * 0.5) : randInt(1, 8);
           list.push({
             pid: "P" + i,
             pidNum: i,
-            at: randInt(0, 6),
-            bt: randInt(1, 8),
+            at,
+            bt,
             priority: randInt(1, 5)
           });
         }
+        // Guarantee at least 2 processes actually have .5 decimals when Decimal mode is active
+        if (withDecimals && list.length >= 2) {
+          if (Number.isInteger(list[0].bt)) list[0].bt = round2(list[0].bt + 0.5);
+          if (Number.isInteger(list[1].at)) list[1].at = round2(list[1].at + 0.5);
+        }
         return list;
+      }
+
+      function syncDecimalUI() {
+        modeWholeBtn.classList.toggle("active", !useDecimals);
+        modeDecBtn.classList.toggle("active", useDecimals);
+        decimalAskBanner.classList.toggle("hidden", Boolean(player.decimalPrefSet));
+      }
+
+      function setDecimalMode(val, triggerNew = true) {
+        useDecimals = Boolean(val);
+        player.useDecimals = useDecimals;
+        player.decimalPrefSet = true;
+        savePlayer();
+        syncDecimalUI();
+        if (triggerNew) {
+          startNewLevel(true);
+          showToast(useDecimals ? "0.5 Decimal problems ON!" : "123 Whole-number problems ON!");
+        }
       }
 
       function updateAlgoUI() {
         const showPrio = isPriorityAlgo(currentAlgo);
         document.querySelectorAll(".prio-col").forEach((col) => col.classList.toggle("hidden", !showPrio));
         quantumField.classList.toggle("hidden", currentAlgo !== "rr");
-
-        algoGrid.querySelectorAll(".algo-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.algo === currentAlgo);
-        });
+        algoSelect.value = currentAlgo;
 
         algoPill.textContent = algoDisplayLabel(currentAlgo, currentQuantum);
 
@@ -3137,8 +3309,8 @@
         row.innerHTML = `
           <span class="gantt-row-idx">1</span>
           <select class="gantt-label" aria-label="Gantt block process">${options.join("")}</select>
-          <input class="gantt-start" type="text" inputmode="numeric" placeholder="Start" aria-label="Start time" value="${start}" autocomplete="off" />
-          <input class="gantt-end" type="text" inputmode="numeric" placeholder="End" aria-label="End time" value="${end}" autocomplete="off" />
+          <input class="gantt-start" type="text" inputmode="decimal" placeholder="Start" aria-label="Start time" value="${start}" autocomplete="off" />
+          <input class="gantt-end" type="text" inputmode="decimal" placeholder="End" aria-label="End time" value="${end}" autocomplete="off" />
           <button class="gantt-del" type="button" title="Remove block" aria-label="Remove block">&times;</button>
         `;
 
@@ -3815,8 +3987,8 @@
         const idx = simInputBody.rows.length + 1;
         tr.innerHTML = `
           <td><span class="pid-chip" style="background:${pidColor(idx)}">P${idx}</span></td>
-          <td><input class="sim-num sim-at" type="number" min="0" step="1" value="${at}" /></td>
-          <td><input class="sim-num sim-bt" type="number" min="1" step="1" value="${bt}" /></td>
+          <td><input class="sim-num sim-at" type="number" min="0" step="any" value="${at}" /></td>
+          <td><input class="sim-num sim-bt" type="number" min="0.1" step="any" value="${bt}" /></td>
           <td><input class="sim-num sim-pr" type="number" min="1" step="1" value="${prio}" /></td>
           <td><button type="button" class="gantt-del" title="Remove">&times;</button></td>
         `;
@@ -3845,8 +4017,8 @@
         });
 
         for (const p of list) {
-          if (!Number.isInteger(p.at) || p.at < 0) return { err: `${p.pid}: AT must be a whole number ≥ 0.` };
-          if (!Number.isInteger(p.bt) || p.bt < 1) return { err: `${p.pid}: BT must be a whole number ≥ 1.` };
+          if (!Number.isFinite(p.at) || p.at < 0) return { err: `${p.pid}: AT must be a number ≥ 0.` };
+          if (!Number.isFinite(p.bt) || p.bt <= 0) return { err: `${p.pid}: BT must be a number > 0.` };
           if (!Number.isInteger(p.priority) || p.priority < 1) return { err: `${p.pid}: Priority must be a whole number ≥ 1.` };
         }
         return list.length ? { list } : { err: "Add at least one process." };
@@ -3868,8 +4040,8 @@
         }
         const algo = simAlgo.value;
         const q = Number(simQ.value);
-        if (algo === "rr" && (!Number.isInteger(q) || q < 1)) {
-          simErr.textContent = "Quantum must be a whole number ≥ 1.";
+        if (algo === "rr" && (!Number.isFinite(q) || q <= 0)) {
+          simErr.textContent = "Quantum must be greater than 0.";
           return;
         }
         simErr.textContent = "";
@@ -3986,11 +4158,9 @@
         practiceView.classList.add("hidden");
       });
 
-      algoGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest(".algo-btn");
-        if (!btn) return;
+      algoSelect.addEventListener("change", () => {
         playSfx("click");
-        currentAlgo = btn.dataset.algo;
+        currentAlgo = algoSelect.value;
         levelAwarded = false;
         levelRevealed = false;
         hintsUsedThisLevel = 0;
@@ -4012,7 +4182,8 @@
 
       $("#qMinus").addEventListener("click", () => {
         playSfx("click");
-        quantumInput.value = String(Math.max(1, clampQuantum() - 1));
+        const step = useDecimals ? 0.5 : 1;
+        quantumInput.value = formatNum(Math.max(step, round2(clampQuantum() - step)));
         clampQuantum();
         updateAlgoUI();
         clearAnswerValues();
@@ -4020,12 +4191,18 @@
       });
       $("#qPlus").addEventListener("click", () => {
         playSfx("click");
-        quantumInput.value = String(Math.min(8, clampQuantum() + 1));
+        const step = useDecimals ? 0.5 : 1;
+        quantumInput.value = formatNum(Math.min(8, round2(clampQuantum() + step)));
         clampQuantum();
         updateAlgoUI();
         clearAnswerValues();
         clearFeedbackAndSolution();
       });
+
+      askWholeBtn.addEventListener("click", () => setDecimalMode(false, true));
+      askDecimalBtn.addEventListener("click", () => setDecimalMode(true, true));
+      modeWholeBtn.addEventListener("click", () => setDecimalMode(false, true));
+      modeDecBtn.addEventListener("click", () => setDecimalMode(true, true));
       quantumInput.addEventListener("change", () => {
         clampQuantum();
         updateAlgoUI();
@@ -4356,13 +4533,15 @@
           resizeHandle.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             e.stopPropagation();
-            if (panel.classList.contains("is-max")) {
-              panel.classList.remove("is-max");
-              if (maxScratchBtn) maxScratchBtn.textContent = "⛶ FULL";
+            if (panel.classList.contains("is-max") || panel.classList.contains("is-small")) {
+              panel.classList.remove("is-max", "is-small");
+              scratchSizeMode = 1;
+              if (maxScratchBtn) maxScratchBtn.textContent = "▫ SMALL";
             }
-            if (panel.classList.contains("is-big")) {
-              panel.classList.remove("is-big");
-              if (bigCalcBtn) bigCalcBtn.textContent = "⛶ BIG";
+            if (panel.classList.contains("is-big") || panel.classList.contains("is-mini")) {
+              panel.classList.remove("is-big", "is-mini");
+              calcSizeMode = 1;
+              if (bigCalcBtn) bigCalcBtn.textContent = "▫ MINI";
             }
             resizeHandle.setPointerCapture(e.pointerId);
             const r = pinToCoords();
@@ -4398,18 +4577,33 @@
         });
       }
 
+      // 3-step size cycling for phone/tablet convenience:
+      // Scratch Paper: Med (1) -> Small (0) -> Full (2) -> Med (1)
+      let scratchSizeMode = 1;
+      maxScratchBtn.textContent = "▫ SMALL";
       maxScratchBtn.addEventListener("click", () => {
         playSfx("click");
-        const isMax = scratchSheet.classList.toggle("is-max");
-        maxScratchBtn.textContent = isMax ? "🗗 SMALL" : "⛶ FULL";
+        scratchSizeMode = scratchSizeMode === 1 ? 0 : scratchSizeMode === 0 ? 2 : 1;
+        scratchSheet.style.width = "";
+        scratchSheet.style.height = "";
+        scratchSheet.classList.toggle("is-small", scratchSizeMode === 0);
+        scratchSheet.classList.toggle("is-max", scratchSizeMode === 2);
+        maxScratchBtn.textContent =
+          scratchSizeMode === 0 ? "⛶ FULL" : scratchSizeMode === 2 ? "⬜ MED" : "▫ SMALL";
         requestAnimationFrame(resizeScratchCanvas);
       });
 
+      // Calculator: Med (1) -> Mini (0) -> Big (2) -> Med (1)
+      let calcSizeMode = 1;
+      bigCalcBtn.textContent = "▫ MINI";
       bigCalcBtn.addEventListener("click", () => {
         playSfx("click");
-        const isBig = calcPopup.classList.toggle("is-big");
+        calcSizeMode = calcSizeMode === 1 ? 0 : calcSizeMode === 0 ? 2 : 1;
         calcPopup.style.width = "";
-        bigCalcBtn.textContent = isBig ? "🗗 MINI" : "⛶ BIG";
+        calcPopup.classList.toggle("is-mini", calcSizeMode === 0);
+        calcPopup.classList.toggle("is-big", calcSizeMode === 2);
+        bigCalcBtn.textContent =
+          calcSizeMode === 0 ? "⛶ BIG" : calcSizeMode === 2 ? "⬜ MED" : "▫ MINI";
       });
 
       // Track last focused practice input so 1-tap PASTE drops calc results right into it
@@ -4706,15 +4900,15 @@
       });
 
       makeDraggableAndResizable(scratchSheet, $("#scratchDragHead"), $("#scratchResize"), {
-        minW: 290,
-        minH: 290,
+        minW: 210,
+        minH: 185,
         resizeHeight: true,
         onResize: resizeScratchCanvas
       });
 
       makeDraggableAndResizable(calcPopup, $("#calcDragHead"), $("#calcResize"), {
-        minW: 260,
-        minH: 300,
+        minW: 195,
+        minH: 220,
         resizeHeight: false
       });
 
@@ -4894,6 +5088,7 @@
 
       // Initialize app
       applyTheme();
+      syncDecimalUI();
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
         if (!player.theme) applyTheme();
       });
