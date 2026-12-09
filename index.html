@@ -108,38 +108,17 @@
     .topbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      background: var(--panel);
-      border: 3px solid var(--edge);
-      border-radius: 999px;
-      box-shadow: 3px 3px 0 var(--shadow);
-      font-family: var(--pixel);
-      font-size: 8px;
-      color: var(--acc);
-      letter-spacing: 0.02em;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 2px var(--edge);
+      gap: 6px;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     /* Hero */
@@ -1575,17 +1554,17 @@
       border-bottom: 2px dashed var(--line);
     }
 
-    .scratch-sheet.is-write-locked .popup-head {
-      cursor: default;
+    .popup-head:active {
+      cursor: grabbing;
     }
 
-    .scratch-sheet.is-write-locked .resize-handle,
-    .scratch-sheet.is-write-locked .gantt-guide-controls {
+    /* Lock toggle ONLY locks the inner Gantt frame — pop-up itself stays always draggable! */
+    .scratch-sheet.gantt-locked .gantt-guide-controls {
       opacity: 0;
       pointer-events: none;
     }
 
-    .scratch-sheet.is-write-locked .gantt-guide-controls * {
+    .scratch-sheet.gantt-locked .gantt-guide-controls * {
       pointer-events: none !important;
     }
 
@@ -3078,10 +3057,6 @@
   <div class="app">
     <!-- Top Bar -->
     <div class="topbar">
-      <div class="status-pill" id="offlineBadge">
-        <span class="status-dot"></span>
-        <span>CPU ARCADE</span>
-      </div>
       <div class="top-actions">
         <button id="topPdfBtn" class="btn-ghost btn-sm" type="button" title="Save current problem & solution as PDF Notes">📄 PDF</button>
         <button id="installBtn" class="btn-gold btn-sm" type="button" title="Install on Phone">📲 INSTALL</button>
@@ -3449,11 +3424,10 @@
   <div id="pdfNotesSheet" aria-hidden="true"></div>
 
   <!-- Floating Pop-Up Scratch Paper Sheet -->
-  <div id="scratchSheet" class="scratch-sheet is-write-locked hidden" role="dialog" aria-label="Scratch Paper">
+  <div id="scratchSheet" class="scratch-sheet gantt-locked hidden" role="dialog" aria-label="Scratch Paper">
     <div class="popup-head" id="scratchDragHead">
-      <span class="popup-title">✏️ SCRATCH PAPER</span>
+      <span class="popup-title">⠿ ✏️ SCRATCH</span>
       <div class="scratch-tools">
-        <button id="toggleMoveModeBtn" class="btn-sm btn-ok" type="button" title="Switch between Write (locked) and Move/Resize mode">🔒 Write</button>
         <button id="toggleScratchTableBtn" class="btn-sm btn-ghost" type="button" title="Show full Process Table inside Scratch Paper">📊 Table</button>
         <button id="maxScratchBtn" class="btn-sm btn-ghost" type="button" title="Switch Scratch Paper size: Small / Med / Full">▫ SIZE</button>
         <button id="switchToCalcBtn" class="btn-sm btn-gold" type="button" title="Toggle Calculator alongside Scratch Paper">🧮 CALC</button>
@@ -3477,6 +3451,7 @@
       </div>
       <div class="scratch-tools">
         <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button" title="Toggle locked Gantt chart frame (won't be erased by eraser)">📏 GANTT BOX</button>
+        <button id="toggleMoveModeBtn" class="btn-sm btn-ok hidden" type="button" title="Lock Gantt frame while writing, or unlock to move/resize Gantt frame">🔒 Gantt Locked</button>
         <button id="toolbarAddRowBtn" class="btn-sm btn-gold hidden" type="button" title="Add another Gantt row underneath">+ Row</button>
         <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ GRID</button>
         <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ UNDO</button>
@@ -3704,7 +3679,6 @@
 
       // DOM refs
       const $ = (s) => document.querySelector(s);
-      const offlineBadge = $("#offlineBadge");
       const helpBtn = $("#helpBtn");
       const closeHelpBtn = $("#closeHelpBtn");
       const helpModal = $("#helpModal");
@@ -5826,12 +5800,7 @@
       // Service Worker for Offline PWA
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker
-            .register("./sw.js")
-            .then(() => {
-              offlineBadge.innerHTML = '<span class="status-dot"></span><span>OFFLINE READY</span>';
-            })
-            .catch(() => {});
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
       }
 
@@ -5917,8 +5886,8 @@
       let lastFocusedAnswerInput = null;
 
       function syncScratchMoveMode() {
-        scratchSheet.classList.toggle("is-write-locked", !scratchMoveMode);
-        toggleMoveModeBtn.textContent = scratchMoveMode ? "✋ Move ON" : "🔒 Write";
+        scratchSheet.classList.toggle("gantt-locked", !scratchMoveMode);
+        toggleMoveModeBtn.textContent = scratchMoveMode ? "✋ Move Gantt" : "🔒 Gantt Locked";
         toggleMoveModeBtn.classList.toggle("btn-primary", scratchMoveMode);
         toggleMoveModeBtn.classList.toggle("btn-ok", !scratchMoveMode);
       }
@@ -5927,7 +5896,7 @@
         playSfx("click");
         scratchMoveMode = !scratchMoveMode;
         syncScratchMoveMode();
-        showToast(scratchMoveMode ? "✋ Move/Resize unlocked — drag paper or Gantt frame!" : "🔒 Write mode locked — draw freely without accidental drags!");
+        showToast(scratchMoveMode ? "✋ Gantt Box unlocked — drag ⠿ Move or ◢ to resize!" : "🔒 Gantt Box locked — draw freely without moving it!");
       });
       syncScratchMoveMode();
       // Keep Scratch Paper at z-index 55 and Calculator at z-index 58 so Calculator always stays accessible while writing!
@@ -5965,7 +5934,6 @@
         dragHandle.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button")) return;
           if (panel.classList.contains("is-max")) return;
-          if (panel.classList.contains("is-write-locked")) return;
           e.preventDefault();
           dragHandle.setPointerCapture(e.pointerId);
           const r = pinToCoords();
@@ -6496,6 +6464,7 @@
         showGanttGuide = !showGanttGuide;
         ganttGuideLayer.classList.toggle("hidden", !showGanttGuide);
         ganttGuideControls.classList.toggle("hidden", !showGanttGuide);
+        toggleMoveModeBtn.classList.toggle("hidden", !showGanttGuide);
         toolbarAddRowBtn.classList.toggle("hidden", !showGanttGuide);
         stampGanttBtn.classList.toggle("btn-gold", showGanttGuide);
         stampGanttBtn.classList.toggle("btn-ghost", !showGanttGuide);
