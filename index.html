@@ -1483,6 +1483,173 @@
       animation: fall 1.9s linear forwards;
     }
 
+    /* Instagram-Style Bottom Navigation Bar (Phones & Tablets <= 900px) */
+    .ig-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .mode-tabs,
+      .fab-dock {
+        display: none !important;
+      }
+
+      .ig-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 52;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        background: rgba(255, 250, 253, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 2.5px solid var(--edge);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 18px rgba(59, 16, 48, 0.12);
+      }
+
+      :root[data-theme="dark"] .ig-bottom-nav {
+        background: rgba(39, 16, 38, 0.94);
+        box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      body.notes-fullscreen .ig-bottom-nav {
+        display: none !important;
+      }
+
+      .ig-nav-item {
+        min-height: 46px;
+        padding: 4px 2px;
+        border: 0 !important;
+        border-radius: 12px;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--mut);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        position: relative;
+        transition: transform 0.1s ease, color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .ig-nav-item:active {
+        transform: scale(0.92);
+        box-shadow: none !important;
+      }
+
+      .ig-nav-ico {
+        font-size: 1.32rem;
+        line-height: 1;
+        transition: transform 0.15s ease;
+      }
+
+      .ig-nav-lbl {
+        font-family: var(--body);
+        font-size: 0.68rem;
+        font-weight: 900;
+        line-height: 1.1;
+      }
+
+      .ig-nav-item.active {
+        color: var(--acc);
+        background: var(--panel-soft) !important;
+      }
+
+      .ig-nav-item.active .ig-nav-ico {
+        transform: translateY(-1px) scale(1.08);
+      }
+
+      .ig-nav-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        width: 18px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--acc);
+      }
+
+      .calc-popup {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.notes-fullscreen .calc-popup {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media print {
+      .ig-bottom-nav {
+        display: none !important;
+      }
+    }
+
+    /* Notes Pop-Up Mode (floats right over Practice/Simulator — tap ⛶ Full View to expand!) */
+    #scratchView.is-popup {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      width: min(96vw, 680px);
+      height: min(68vh, 520px);
+      min-width: 240px;
+      min-height: 240px;
+      max-width: 98vw;
+      max-height: 82vh;
+      z-index: 54;
+      display: flex !important;
+      flex-direction: column;
+      animation: slideUp 0.16s ease both;
+    }
+
+    @media (min-width: 901px) {
+      #scratchView.is-popup {
+        bottom: 20px;
+      }
+    }
+
+    #scratchView.is-popup .scratch-notebook-card {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0;
+      padding: 10px;
+      border: 3px solid var(--edge);
+      box-shadow: 0 12px 32px rgba(59, 16, 48, 0.34), 6px 6px 0 var(--shadow);
+    }
+
+    #scratchView.is-popup .apple-nav-bar {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+    }
+
+    #scratchView.is-popup .apple-nav-bar:active {
+      cursor: grabbing;
+    }
+
+    #scratchView.is-popup .scratch-canvas-wrap {
+      min-height: 240px;
+    }
+
+    #scratchView:not(.is-popup) .notes-popup-resize {
+      display: none;
+    }
+
     /* Full-Screen Apple Notes Mode: hides outer hero/HUD/tabs so Notes owns 100% of the screen! */
     body.notes-fullscreen {
       padding: calc(8px + env(safe-area-inset-top, 0px)) 8px calc(84px + env(safe-area-inset-bottom, 0px)) !important;
@@ -3740,9 +3907,12 @@
     <main id="scratchView" class="hidden">
       <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked pic-locked"
         aria-label="Apple Notes Study Notebook">
-        <!-- Apple Notes Full-View Top Navigation Bar -->
-        <div class="apple-nav-bar">
-          <button id="backToPracticeBtn" class="apple-back-btn" type="button" title="Back to Practice Arena">‹ Back</button>
+        <!-- Apple Notes Top Navigation Bar (Pop-Up & Full-View!) -->
+        <div class="apple-nav-bar" id="notesNavDragBar">
+          <div class="scratch-tools">
+            <button id="backToPracticeBtn" class="apple-back-btn" type="button" title="Back / Close Notes">‹ Back</button>
+            <button id="notesExpandToggleBtn" class="btn-sm btn-ghost" type="button" title="Switch between Floating Pop-Up and Full-Screen Notes">⛶ Full View</button>
+          </div>
           <div class="scratch-tools">
             <button id="notesOpenCalcBtn" class="btn-sm btn-gold" type="button" title="Open Pocket Calculator">🧮 Calc</button>
             <button id="uploadRefBtn" class="btn-sm btn-ghost" type="button"
@@ -3880,6 +4050,7 @@
             <button id="extendPaperBtn" class="btn-sm btn-primary" type="button">➕ Extend Paper (+300px)</button>
           </div>
         </div>
+        <div class="resize-handle notes-popup-resize" id="notesPopupResize" title="Drag to resize Notes pop-up" aria-label="Resize Notes Pop-up">◢</div>
       </section>
     </main>
 
@@ -4053,6 +4224,30 @@
     <div class="calc-hist" id="calcHist"></div>
     <div class="resize-handle" id="calcResize" title="Drag to resize" aria-label="Resize Calculator">◢</div>
   </div>
+
+  <!-- Instagram-Style Bottom Navigation Bar (Phones & Tablets) -->
+  <nav class="ig-bottom-nav" id="igBottomNav" aria-label="Bottom Navigation">
+    <button id="igPracticeBtn" class="ig-nav-item active" type="button" aria-label="Practice">
+      <span class="ig-nav-ico">🕹</span>
+      <span class="ig-nav-lbl">Practice</span>
+    </button>
+    <button id="igNotesBtn" class="ig-nav-item" type="button" aria-label="Notes">
+      <span class="ig-nav-ico">📝</span>
+      <span class="ig-nav-lbl">Notes</span>
+    </button>
+    <button id="igSimBtn" class="ig-nav-item" type="button" aria-label="Simulator">
+      <span class="ig-nav-ico">⚡</span>
+      <span class="ig-nav-lbl">Sim</span>
+    </button>
+    <button id="igCalcBtn" class="ig-nav-item" type="button" aria-label="Calculator">
+      <span class="ig-nav-ico">🧮</span>
+      <span class="ig-nav-lbl">Calc</span>
+    </button>
+    <button id="igGuideBtn" class="ig-nav-item" type="button" aria-label="Guide">
+      <span class="ig-nav-ico">📖</span>
+      <span class="ig-nav-lbl">Guide</span>
+    </button>
+  </nav>
 
   <!-- Single Compact Floating Quick Menu (auto-hides while drawing!) -->
   <div class="fab-dock" id="fabDock" aria-label="Quick Study Tools">
@@ -4230,6 +4425,11 @@
       const tabPractice = $("#tabPractice");
       const tabScratch = $("#tabScratch");
       const tabSimulator = $("#tabSimulator");
+      const igPracticeBtn = $("#igPracticeBtn");
+      const igNotesBtn = $("#igNotesBtn");
+      const igSimBtn = $("#igSimBtn");
+      const igCalcBtn = $("#igCalcBtn");
+      const igGuideBtn = $("#igGuideBtn");
       const practiceView = $("#practiceView");
       const scratchView = $("#scratchView");
       const simulatorView = $("#simulatorView");
@@ -6143,26 +6343,65 @@
         for (const p of list) addSimRow(p.at, p.bt, p.priority || 2);
       }
 
-      // ==================== MODE TABS ====================
-      function switchMainTab(mode) {
-        tabPractice.classList.toggle("active", mode === "practice");
-        tabScratch.classList.toggle("active", mode === "scratch");
-        tabSimulator.classList.toggle("active", mode === "simulator");
+      // ==================== MODE TABS & NOTES POP-UP / FULL VIEW ====================
+      let activeBaseTab = "practice"; // 'practice' | 'simulator'
+      let notesDisplayMode = "closed"; // 'closed' | 'popup' | 'full'
 
-        practiceView.classList.toggle("hidden", mode !== "practice");
-        scratchView.classList.toggle("hidden", mode !== "scratch");
-        simulatorView.classList.toggle("hidden", mode !== "simulator");
+      function resetNotesPopupInlineCoords() {
+        scratchView.style.left = "";
+        scratchView.style.top = "";
+        scratchView.style.right = "";
+        scratchView.style.bottom = "";
+        scratchView.style.width = "";
+        scratchView.style.height = "";
+        scratchView.style.transform = "";
+      }
 
-        document.body.classList.toggle("notes-fullscreen", mode === "scratch");
+      function syncNotesDisplay() {
+        const isFull = notesDisplayMode === "full";
+        const isPopup = notesDisplayMode === "popup";
+        const isOpen = isFull || isPopup;
 
-        fabScratch.classList.toggle("is-open", mode === "scratch");
-        fabScratch.textContent = mode === "scratch" ? "‹ Back" : "📝 Notes";
+        scratchView.classList.toggle("hidden", !isOpen);
+        scratchView.classList.toggle("is-popup", isPopup);
+        if (!isPopup) resetNotesPopupInlineCoords();
 
-        if (mode === "scratch") {
+        document.body.classList.toggle("notes-fullscreen", isFull);
+
+        practiceView.classList.toggle("hidden", isFull || activeBaseTab !== "practice");
+        simulatorView.classList.toggle("hidden", isFull || activeBaseTab !== "simulator");
+
+        tabPractice.classList.toggle("active", !isFull && activeBaseTab === "practice");
+        tabScratch.classList.toggle("active", isFull);
+        tabSimulator.classList.toggle("active", !isFull && activeBaseTab === "simulator");
+
+        igPracticeBtn.classList.toggle("active", !isOpen && activeBaseTab === "practice");
+        igNotesBtn.classList.toggle("active", isOpen);
+        igSimBtn.classList.toggle("active", !isOpen && activeBaseTab === "simulator");
+
+        fabScratch.classList.toggle("is-open", isOpen);
+        fabScratch.textContent = isOpen ? "✕ Close Notes" : "📝 Notes";
+
+        const expandBtn = $("#notesExpandToggleBtn");
+        if (expandBtn) expandBtn.textContent = isFull ? "🗗 Pop-up" : "⛶ Full View";
+        const backBtn = $("#backToPracticeBtn");
+        if (backBtn) backBtn.textContent = isFull ? "‹ Back" : "✕ Close";
+
+        if (isOpen) {
           updateScratchRefStrip();
-          window.scrollTo({ top: 0, behavior: "instant" });
+          if (isFull) window.scrollTo({ top: 0, behavior: "instant" });
           requestAnimationFrame(resizeScratchCanvas);
         }
+      }
+
+      function switchMainTab(mode) {
+        if (mode === "scratch") {
+          notesDisplayMode = "full";
+        } else {
+          activeBaseTab = mode;
+          notesDisplayMode = "closed";
+        }
+        syncNotesDisplay();
       }
 
       tabPractice.addEventListener("click", () => {
@@ -6178,6 +6417,30 @@
       tabSimulator.addEventListener("click", () => {
         playSfx("click");
         switchMainTab("simulator");
+      });
+
+      igPracticeBtn.addEventListener("click", () => {
+        playSfx("click");
+        switchMainTab("practice");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // IG Notes button toggles the Quick Pop-Up Notes (with 1-tap ⛶ Full View inside!)
+      igNotesBtn.addEventListener("click", () => {
+        playSfx("click");
+        notesDisplayMode = notesDisplayMode === "closed" ? "popup" : "closed";
+        syncNotesDisplay();
+      });
+
+      igSimBtn.addEventListener("click", () => {
+        playSfx("click");
+        switchMainTab("simulator");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      igGuideBtn.addEventListener("click", () => {
+        playSfx("click");
+        helpModal.classList.remove("hidden");
       });
 
       algoSelect.addEventListener("change", () => {
@@ -6549,6 +6812,9 @@
       const toggleMoveModeBtn = $("#toggleMoveModeBtn");
       const toolbarAddRowBtn = $("#toolbarAddRowBtn");
       const backToPracticeBtn = $("#backToPracticeBtn");
+      const notesExpandToggleBtn = $("#notesExpandToggleBtn");
+      const notesNavDragBar = $("#notesNavDragBar");
+      const notesPopupResize = $("#notesPopupResize");
       const notesOpenCalcBtn = $("#notesOpenCalcBtn");
       const scratchPdfBtn = $("#scratchPdfBtn");
       const uploadRefBtn = $("#uploadRefBtn");
@@ -6651,6 +6917,7 @@
         dragHandle.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button, a, input")) return;
           if (panel === refNotesPanel && !refIsFloating) return;
+          if (panel === scratchView && notesDisplayMode !== "popup") return;
           e.preventDefault();
           dragHandle.setPointerCapture(e.pointerId);
           const r = pinToCoords();
@@ -6795,7 +7062,21 @@
 
       backToPracticeBtn.addEventListener("click", () => {
         playSfx("click");
-        switchMainTab("practice");
+        notesDisplayMode = "closed";
+        syncNotesDisplay();
+      });
+
+      notesExpandToggleBtn.addEventListener("click", () => {
+        playSfx("click");
+        notesDisplayMode = notesDisplayMode === "full" ? "popup" : "full";
+        syncNotesDisplay();
+      });
+
+      makeDraggableAndResizable(scratchView, notesNavDragBar, notesPopupResize, {
+        minW: 240,
+        minH: 240,
+        resizeHeight: true,
+        onResize: resizeScratchCanvas
       });
 
       notesOpenCalcBtn.addEventListener("click", () => {
@@ -7107,17 +7388,20 @@
       function syncPopups() {
         calcPopup.classList.toggle("hidden", !showCalc);
         fabCalc.classList.toggle("is-open", showCalc);
+        igCalcBtn.classList.toggle("active", showCalc);
       }
+
+      igCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        showCalc = !showCalc;
+        syncPopups();
+      });
 
       fabScratch.addEventListener("click", () => {
         playSfx("click");
         setFabMenu(false);
-        if (scratchView.classList.contains("hidden")) {
-          switchMainTab("scratch");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          switchMainTab("practice");
-        }
+        notesDisplayMode = notesDisplayMode === "closed" ? "popup" : "closed";
+        syncNotesDisplay();
       });
 
       fabCalc.addEventListener("click", () => {
@@ -7135,7 +7419,10 @@
 
       switchToScratchBtn.addEventListener("click", () => {
         playSfx("click");
-        switchMainTab("scratch");
+        if (notesDisplayMode === "closed") {
+          notesDisplayMode = "popup";
+          syncNotesDisplay();
+        }
       });
 
       document.addEventListener("keydown", (e) => {
