@@ -3695,8 +3695,6 @@
             <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
             <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button"
               title="Toggle Process Table reference">📊 Table</button>
-            <button id="toggleTextNotesBtn" class="btn-sm btn-primary" type="button"
-              title="Show or hide typed notes & checklist">Aa Text</button>
             <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button"
               title="Save Notes, Sketch & Solution as PDF">📄 PDF</button>
           </div>
@@ -3713,24 +3711,6 @@
               placeholder="Note Title (e.g. Round Robin Review)…" autocomplete="off" />
             <button id="delNoteBtn" class="btn-sm btn-ghost" type="button" title="Delete this note">🗑</button>
           </div>
-        </div>
-
-        <!-- Typed Notes + Interactive Checklist (Apple Notes Style) -->
-        <div id="appleTextBox" class="apple-text-box">
-          <div class="apple-fmt-bar">
-            <div class="markup-pill-bar">
-              <button id="addChecklistBtn" class="btn-sm btn-ghost" type="button"
-                title="Add an interactive checklist item">☑ Checklist</button>
-              <button id="addBulletBtn" class="btn-sm btn-ghost" type="button" title="Insert bullet point">•
-                Bullet</button>
-              <button id="pasteLevelToNoteBtn" class="btn-sm btn-gold" type="button"
-                title="Paste current practice level into your notes">📋 Insert Problem</button>
-            </div>
-            <span id="noteSaveStatus" style="font-size:0.74rem;font-weight:800;color:var(--mut);">✓ Saved</span>
-          </div>
-          <textarea id="appleNoteBody" class="apple-textarea"
-            placeholder="Type reminders, formulas, prof's exam tips, or scratch calculations here…"></textarea>
-          <div id="appleChecklist" class="apple-checklist"></div>
         </div>
 
         <!-- User Uploaded Reference Notes (Images & PDFs) -->
@@ -6996,29 +6976,15 @@
       const notesStrip = $("#notesStrip");
       const appleNoteDate = $("#appleNoteDate");
       const appleNoteTitle = $("#appleNoteTitle");
-      const appleNoteBody = $("#appleNoteBody");
-      const appleChecklist = $("#appleChecklist");
-      const appleTextBox = $("#appleTextBox");
-      const toggleTextNotesBtn = $("#toggleTextNotesBtn");
-      const addChecklistBtn = $("#addChecklistBtn");
-      const addBulletBtn = $("#addBulletBtn");
-      const pasteLevelToNoteBtn = $("#pasteLevelToNoteBtn");
       const delNoteBtn = $("#delNoteBtn");
-      const noteSaveStatus = $("#noteSaveStatus");
 
       let notesList = [];
       let activeNoteId = null;
-      let showTextNotes = true;
 
       function createNoteObj(title = "OS Exam Notes") {
         return {
           id: "n-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
           title,
-          body: "",
-          checks: [
-            { text: "Remember: TAT = CT − AT, WT = TAT − BT", done: false },
-            { text: "Round Robin: new arrivals enter queue BEFORE preempted job", done: false }
-          ],
           strokes: [],
           paperHeight: 460,
           showGanttGuide: false,
@@ -7099,9 +7065,9 @@
         if (cur) cur.updated = new Date().toLocaleString();
         try {
           localStorage.setItem(NOTES_KEY, JSON.stringify(notesList));
-          noteSaveStatus.textContent = "✓ Saved";
+          appleNoteDate.textContent = `Updated ${cur ? cur.updated : "now"} · ✓ Auto-saved`;
         } catch (e) {
-          noteSaveStatus.textContent = "⚠️ Storage full";
+          appleNoteDate.textContent = "⚠️ Storage full (sketch kept in session)";
         }
       }
 
@@ -7143,48 +7109,12 @@
         notesStrip.appendChild(addBtn);
       }
 
-      function renderChecklist() {
-        const cur = getActiveNote();
-        appleChecklist.innerHTML = "";
-        (cur.checks || []).forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "apple-check-item" + (item.done ? " is-done" : "");
-          row.innerHTML = `
-            <input type="checkbox" ${item.done ? "checked" : ""} aria-label="Mark checklist item done" />
-            <input type="text" class="apple-check-input" value="${escapeHtmlSafe(item.text)}" placeholder="Checklist item…" />
-            <button type="button" class="gantt-del" style="width:26px;height:26px;min-width:26px;min-height:26px;font-size:13px;" title="Delete item">&times;</button>
-          `;
-          const cb = row.querySelector('input[type="checkbox"]');
-          const txt = row.querySelector(".apple-check-input");
-          const del = row.querySelector(".gantt-del");
-          cb.addEventListener("change", () => {
-            playSfx("click");
-            item.done = cb.checked;
-            row.classList.toggle("is-done", item.done);
-            persistNotes();
-          });
-          txt.addEventListener("input", () => {
-            item.text = txt.value;
-            persistNotes();
-          });
-          del.addEventListener("click", () => {
-            playSfx("click");
-            cur.checks.splice(idx, 1);
-            persistNotes();
-            renderChecklist();
-          });
-          appleChecklist.appendChild(row);
-        });
-      }
-
       function renderActiveNote() {
         const cur = getActiveNote();
         if (!cur) return;
-        appleNoteDate.textContent = `Updated ${cur.updated} · Auto-saved`;
+        appleNoteDate.textContent = `Updated ${cur.updated} · ✓ Auto-saved`;
         appleNoteTitle.value = cur.title || "";
-        appleNoteBody.value = cur.body || "";
         renderNotesStrip();
-        renderChecklist();
       }
 
       appleNoteTitle.addEventListener("input", () => {
@@ -7194,62 +7124,10 @@
         renderNotesStrip();
       });
 
-      appleNoteBody.addEventListener("input", () => {
-        const cur = getActiveNote();
-        cur.body = appleNoteBody.value;
-        persistNotes();
-      });
-
-      addChecklistBtn.addEventListener("click", () => {
-        playSfx("add");
-        const cur = getActiveNote();
-        if (!cur.checks) cur.checks = [];
-        cur.checks.push({ text: "", done: false });
-        persistNotes();
-        renderChecklist();
-        const inputs = appleChecklist.querySelectorAll(".apple-check-input");
-        if (inputs.length) inputs[inputs.length - 1].focus();
-      });
-
-      addBulletBtn.addEventListener("click", () => {
-        playSfx("click");
-        const cur = getActiveNote();
-        const prefix = appleNoteBody.value && !appleNoteBody.value.endsWith("\n") ? "\n• " : "• ";
-        appleNoteBody.value += prefix;
-        cur.body = appleNoteBody.value;
-        persistNotes();
-        appleNoteBody.focus();
-      });
-
-      pasteLevelToNoteBtn.addEventListener("click", () => {
-        if (!currentProcesses.length) return;
-        playSfx("add");
-        const cur = getActiveNote();
-        const showPrio = isPriorityAlgo(currentAlgo);
-        const lines = [
-          `--- ${algoDisplayLabel(currentAlgo, currentQuantum)} ---`,
-          ...currentProcesses.map((p) => `${p.pid}: AT=${p.at}, BT=${p.bt}${showPrio ? `, PR=${p.priority}` : ""}`)
-        ];
-        const block = (appleNoteBody.value ? "\n" : "") + lines.join("\n") + "\n";
-        appleNoteBody.value += block;
-        cur.body = appleNoteBody.value;
-        persistNotes();
-        showToast("📋 Inserted current problem into your note!");
-      });
-
-      toggleTextNotesBtn.addEventListener("click", () => {
-        playSfx("click");
-        showTextNotes = !showTextNotes;
-        appleTextBox.classList.toggle("hidden", !showTextNotes);
-        toggleTextNotesBtn.classList.toggle("btn-primary", showTextNotes);
-        toggleTextNotesBtn.classList.toggle("btn-ghost", !showTextNotes);
-      });
-
       delNoteBtn.addEventListener("click", () => {
         playSfx("click");
         if (notesList.length <= 1) {
           notesList[0] = createNoteObj("OS Exam Notes");
-          notesList[0].checks = [];
           activeNoteId = notesList[0].id;
         } else {
           notesList = notesList.filter((n) => n.id !== activeNoteId);
