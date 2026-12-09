@@ -1175,24 +1175,60 @@
       animation: fall 1.9s linear forwards;
     }
 
-    /* Study Desk: Scratch Paper + Calculator */
-    .study-desk {
-      margin-top: 14px;
+    /* Floating Pop-Up Scratch Paper Sheet & Pocket Calculator */
+    .scratch-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      width: min(96vw, 760px);
+      height: min(68vh, 480px);
+      min-width: 290px;
+      min-height: 290px;
+      max-width: 98vw;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 18px;
       padding: 12px;
-      background: var(--panel-soft);
-      border: 2.5px solid var(--edge);
-      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(59, 16, 48, 0.35), 6px 6px 0 var(--shadow);
+      z-index: 55;
+      animation: slideUp 0.18s ease both;
     }
 
-    .study-desk-head {
+    .scratch-sheet.is-max {
+      left: 1.5vw !important;
+      top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      width: 97vw !important;
+      height: calc(96vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+      max-height: 98vh;
+    }
+
+    .popup-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      padding: 2px 2px 4px;
+      border-bottom: 2px dashed var(--line);
     }
 
-    .study-desk-title {
+    .popup-head:active {
+      cursor: grabbing;
+    }
+
+    .popup-title {
       font-family: var(--pixel);
       font-size: 9px;
       color: var(--acc);
@@ -1201,24 +1237,67 @@
       gap: 6px;
     }
 
-    .desk-body {
-      margin-top: 12px;
+    .drag-hint {
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--mut);
+    }
+
+    .resize-handle {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 24px;
+      height: 24px;
+      cursor: nwse-resize;
+      touch-action: none;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--acc);
+      user-select: none;
+      opacity: 0.85;
+      z-index: 5;
     }
 
-    .desk-body.split {
-      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
-      align-items: start;
+    .resize-handle:hover {
+      opacity: 1;
+      transform: scale(1.15);
     }
 
-    .desk-panel {
+    .scratch-ref-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 7px 8px;
+      margin-bottom: 8px;
+      background: var(--panel-soft);
+      border: 2px dashed var(--acc);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      align-items: center;
+    }
+
+    .ref-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 8px;
       background: var(--panel);
-      border: 2.5px solid var(--edge);
-      border-radius: 14px;
-      padding: 11px;
-      box-shadow: 4px 4px 0 var(--shadow);
+      border: 2px solid var(--edge);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .ref-pill .ref-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .desk-panel-bar {
@@ -1227,20 +1306,20 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .scratch-tools {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .ink-dot {
-      width: 26px;
-      height: 26px;
-      min-width: 26px;
+      width: 25px;
+      height: 25px;
+      min-width: 25px;
       padding: 0;
       border-radius: 50%;
       border: 2.5px solid var(--edge);
@@ -1254,10 +1333,53 @@
       transform: scale(1.08);
     }
 
+    .size-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      background: var(--panel-soft);
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--fg);
+    }
+
+    .size-picker input[type="range"] {
+      width: 68px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      accent-color: var(--acc);
+      cursor: pointer;
+      box-shadow: none !important;
+    }
+
+    .size-preview {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 22px;
+    }
+
+    .size-preview-dot {
+      border-radius: 50%;
+      background: var(--fg);
+      transition: width 0.08s ease, height 0.08s ease;
+    }
+
+    .size-preview-dot.is-eraser {
+      background: #ffffff;
+      border: 2px solid var(--edge);
+    }
+
     .scratch-canvas-wrap {
       position: relative;
+      flex: 1 1 auto;
       width: 100%;
-      height: 240px;
+      min-height: 160px;
       border: 2.5px solid var(--edge);
       border-radius: 12px;
       overflow: hidden;
@@ -1265,10 +1387,6 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-    }
-
-    .scratch-canvas-wrap.tall {
-      height: 360px;
     }
 
     .scratch-canvas-wrap.paper-grid {
@@ -1284,11 +1402,51 @@
     }
 
     .scratch-canvas-wrap canvas {
+      position: relative;
+      z-index: 2;
       display: block;
       width: 100%;
       height: 100%;
       cursor: crosshair;
       touch-action: none;
+    }
+
+    .gantt-guide-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 5%;
+    }
+
+    .gantt-guide-box {
+      width: 100%;
+      height: 62px;
+      border: 2.5px solid rgba(134, 73, 107, 0.72);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.38);
+      position: relative;
+    }
+
+    .gantt-guide-zero {
+      position: absolute;
+      left: -3px;
+      bottom: -20px;
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: rgba(134, 73, 107, 0.85);
+    }
+
+    .gantt-guide-tag {
+      position: absolute;
+      right: 6px;
+      top: -19px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: rgba(134, 73, 107, 0.72);
     }
 
     .scratch-placeholder {
@@ -1304,14 +1462,46 @@
       padding: 12px;
     }
 
-    /* Built-in Retro Calculator */
+    /* Non-blocking Floating Pocket Calculator */
+    .calc-popup {
+      position: fixed;
+      right: 14px;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      width: min(92vw, 315px);
+      min-width: 260px;
+      max-width: 96vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(59, 16, 48, 0.32), 6px 6px 0 var(--shadow);
+      z-index: 56;
+      animation: slideUp 0.18s ease both;
+    }
+
+    .calc-popup.is-big {
+      width: min(94vw, 440px) !important;
+      padding: 16px;
+    }
+
+    .calc-popup.is-big .calc-val {
+      font-size: 22px;
+    }
+
+    .calc-popup.is-big .calc-key {
+      font-size: 1.2rem;
+      padding: 14px 6px;
+    }
+
     .calc-screen {
       background: #fff5fa;
       color: #3b1030;
       border: 2.5px solid var(--edge);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
       text-align: right;
       box-shadow: inset 0 3px 0 rgba(59, 16, 48, 0.08);
     }
@@ -1322,47 +1512,47 @@
     }
 
     .calc-expr {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--mut);
-      min-height: 1.25em;
+      min-height: 1.2em;
       overflow-x: auto;
       white-space: nowrap;
     }
 
     .calc-val {
       font-family: var(--pixel);
-      font-size: clamp(14px, 3.6vw, 18px);
+      font-size: 16px;
       color: var(--acc);
-      margin-top: 4px;
+      margin-top: 3px;
       overflow-x: auto;
       white-space: nowrap;
     }
 
     .calc-shortcuts {
       display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 5px;
+      margin-bottom: 7px;
       flex-wrap: wrap;
     }
 
     .calc-shortcuts button {
       flex: 1 1 auto;
       font-size: 7.5px;
-      padding: 6px 7px;
+      padding: 6px 6px;
     }
 
     .calc-keys {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 7px;
+      gap: 6px;
     }
 
     .calc-key {
       font-family: var(--body);
       font-weight: 900;
       font-size: 1rem;
-      padding: 10px 4px;
+      padding: 9px 4px;
       border-radius: 10px;
       background: var(--panel-soft);
       color: var(--fg);
@@ -1385,38 +1575,39 @@
     }
 
     .calc-hist {
-      margin-top: 8px;
+      margin-top: 7px;
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      min-height: 22px;
+      min-height: 20px;
     }
 
     .calc-hist-chip {
       font-family: var(--body);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--panel-soft);
       border: 1.5px solid var(--edge);
       box-shadow: none;
     }
 
-    /* Floating Quick Toolkit Pill (for when scrolled down) */
+    /* Floating Quick Toolkit Pill */
     .fab-dock {
       position: fixed;
       right: 14px;
       bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       display: flex;
       gap: 8px;
-      z-index: 45;
+      z-index: 50;
     }
 
     .fab-btn {
+      position: relative;
       font-family: var(--pixel);
       font-size: 8px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 999px;
       background: var(--acc);
       color: #ffffff;
@@ -1427,6 +1618,22 @@
     .fab-btn.secondary {
       background: var(--gold);
       color: #3b1030;
+    }
+
+    .fab-btn.is-open {
+      background: var(--fg);
+      color: var(--panel);
+    }
+
+    .ink-badge {
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--ok);
+      border: 2px solid var(--edge);
     }
 
     .install-steps {
@@ -1452,10 +1659,117 @@
       margin-bottom: 5px;
     }
 
-    @media (max-width: 780px) {
-      .desk-body.split {
-        grid-template-columns: 1fr;
-      }
+    .fix-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .gantt-note-head {
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .gantt-note-tip {
+      font-size: 0.86rem;
+      margin-top: 4px;
+    }
+
+    /* Step-by-Step Tutorial Replay Box */
+    .tut-panel {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--panel-soft);
+      border: 3px solid var(--acc);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      animation: slideUp 0.2s ease both;
+    }
+
+    .tut-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tut-step-badge {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: #ffffff;
+      background: var(--acc);
+      border: 2px solid var(--edge);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    .tut-title {
+      font-family: var(--pixel);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--acc);
+      margin: 0 0 8px;
+    }
+
+    .tut-formula {
+      display: inline-block;
+      background: var(--gold);
+      color: #3b1030;
+      border: 2px solid var(--edge);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      margin-bottom: 10px;
+    }
+
+    .tut-body {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--fg);
+      line-height: 1.55;
+    }
+
+    .tut-calc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .tut-calc-item {
+      background: var(--panel);
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .tut-calc-item b {
+      color: var(--acc);
+    }
+
+    .tut-progress {
+      height: 8px;
+      background: var(--bg);
+      border: 2px solid var(--edge);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .tut-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--acc), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .gantt-box.is-future {
+      opacity: 0.22;
+      filter: grayscale(0.7);
     }
 
     footer {
@@ -1554,6 +1868,17 @@
 
       .btn-row > button {
         flex: 1 1 calc(50% - 6px);
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--edge);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
       }
     }
   </style>
@@ -1712,87 +2037,6 @@
           </table>
         </div>
 
-        <!-- Study Desk: Built-in Scratch Paper + Calculator -->
-        <div class="study-desk" id="studyDesk" aria-label="Scratch Paper and Calculator">
-          <div class="study-desk-head">
-            <span class="study-desk-title">🧰 STUDY DESK · SCRATCH PAPER &amp; CALC</span>
-            <div class="btn-row">
-              <button id="toggleScratchBtn" class="btn-sm btn-ghost" type="button">✏️ SCRATCH PAPER</button>
-              <button id="toggleCalcBtn" class="btn-sm btn-ghost" type="button">🧮 CALCULATOR</button>
-              <button id="toggleBothBtn" class="btn-sm btn-ghost" type="button">📌 BOTH</button>
-            </div>
-          </div>
-
-          <div class="desk-body hidden" id="deskBody">
-            <!-- Scratch Paper Pad -->
-            <div class="desk-panel hidden" id="scratchPanel">
-              <div class="desk-panel-bar">
-                <div class="scratch-tools">
-                  <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
-                  <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
-                  <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
-                  <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
-                  <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 ERASE</button>
-                  <button id="penSizeBtn" class="btn-sm btn-ghost" type="button" title="Pen Size">● MED</button>
-                </div>
-                <div class="scratch-tools">
-                  <button id="stampGanttBtn" class="btn-sm btn-gold" type="button" title="Draw a starter Gantt chart box">📏 GANTT BOX</button>
-                  <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ GRID</button>
-                  <button id="tallPaperBtn" class="btn-sm btn-ghost" type="button" title="Expand Paper Height">↕ TALL</button>
-                  <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ UNDO</button>
-                  <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Scratch Paper">🗑 CLEAR</button>
-                </div>
-              </div>
-              <div class="scratch-canvas-wrap paper-grid" id="scratchWrap">
-                <canvas id="scratchCanvas"></canvas>
-                <div class="scratch-placeholder" id="scratchPlaceholder">
-                  ✏️ Draw your Gantt chart or scratch math here with your finger, stylus, or mouse!<br />Tip: Tap 📏 GANTT BOX to stamp a timeline frame.
-                </div>
-              </div>
-            </div>
-
-            <!-- Built-in Arcade Calculator -->
-            <div class="desk-panel hidden" id="calcPanel">
-              <div class="calc-screen">
-                <div class="calc-expr" id="calcExpr">0</div>
-                <div class="calc-val" id="calcVal">0</div>
-              </div>
-              <div class="calc-shortcuts">
-                <button id="calcDivN" class="btn-gold" type="button" title="Divide by current process count">÷ N (AVG)</button>
-                <button id="calcPct" class="btn-ghost" type="button" title="Multiply by 100 for CPU %">×100%</button>
-                <button id="calcCopy" class="btn-ok" type="button" title="Copy answer">📋 COPY</button>
-              </div>
-              <div class="calc-keys" id="calcKeys">
-                <button type="button" class="calc-key clr" data-k="C">C</button>
-                <button type="button" class="calc-key op" data-k="BS">⌫</button>
-                <button type="button" class="calc-key op" data-k="(">(</button>
-                <button type="button" class="calc-key op" data-k=")">)</button>
-
-                <button type="button" class="calc-key" data-k="7">7</button>
-                <button type="button" class="calc-key" data-k="8">8</button>
-                <button type="button" class="calc-key" data-k="9">9</button>
-                <button type="button" class="calc-key op" data-k="/">÷</button>
-
-                <button type="button" class="calc-key" data-k="4">4</button>
-                <button type="button" class="calc-key" data-k="5">5</button>
-                <button type="button" class="calc-key" data-k="6">6</button>
-                <button type="button" class="calc-key op" data-k="*">×</button>
-
-                <button type="button" class="calc-key" data-k="1">1</button>
-                <button type="button" class="calc-key" data-k="2">2</button>
-                <button type="button" class="calc-key" data-k="3">3</button>
-                <button type="button" class="calc-key op" data-k="-">−</button>
-
-                <button type="button" class="calc-key" data-k="0">0</button>
-                <button type="button" class="calc-key" data-k=".">.</button>
-                <button type="button" class="calc-key eq" data-k="=">=</button>
-                <button type="button" class="calc-key op" data-k="+">+</button>
-              </div>
-              <div class="calc-hist" id="calcHist"></div>
-            </div>
-          </div>
-        </div>
-
         <div class="summary-grid">
           <div class="summary-box">
             <label for="avgCT">AVG CT</label>
@@ -1854,12 +2098,13 @@
         <div id="scoreBanner" class="score-banner hidden" role="status" aria-live="polite"></div>
       </section>
 
-      <!-- Stage 3: Solution Gantt Chart -->
+      <!-- Stage 3: Solution Gantt Chart & Tutorial Replay -->
       <section class="card hidden" id="ganttSection" aria-label="Solution Gantt Chart">
         <div class="card-head">
           <h2>🏆 SOLUTION TIMELINE</h2>
           <div class="btn-row">
             <span class="badge accent" id="ganttSummaryPill"></span>
+            <button id="tutorialReplayBtn" class="btn-sm btn-gold" type="button">🎓 TUTORIAL REPLAY</button>
             <button id="replayPracticeGantt" class="btn-sm btn-ghost" type="button">▶ REPLAY</button>
           </div>
         </div>
@@ -1867,6 +2112,24 @@
           <div id="ganttTrack" class="gantt-track"></div>
         </div>
         <div id="ganttMeta" class="gantt-detail"></div>
+
+        <!-- Step-by-Step Formula & Timeline Tutorial Box -->
+        <div id="tutorialPanel" class="tut-panel hidden" aria-live="polite">
+          <div class="tut-head">
+            <span class="tut-step-badge" id="tutStepBadge">STEP 1 / 1</span>
+            <div class="btn-row">
+              <button id="tutPrevBtn" class="btn-sm btn-ghost" type="button">◀ PREV</button>
+              <button id="tutAutoBtn" class="btn-sm btn-primary" type="button">▶ AUTO</button>
+              <button id="tutNextBtn" class="btn-sm btn-primary" type="button">NEXT ▶</button>
+              <button id="tutCloseBtn" class="btn-sm btn-danger" type="button">✕</button>
+            </div>
+          </div>
+          <div class="tut-progress"><div class="tut-progress-fill" id="tutProgressFill"></div></div>
+          <div class="tut-title" id="tutTitle"></div>
+          <div class="tut-formula hidden" id="tutFormula"></div>
+          <div class="tut-body" id="tutBody"></div>
+          <div class="tut-calc-list hidden" id="tutCalcList"></div>
+        </div>
       </section>
     </main>
 
@@ -1977,10 +2240,106 @@
     </footer>
   </div>
 
+  <!-- Floating Pop-Up Scratch Paper Sheet -->
+  <div id="scratchSheet" class="scratch-sheet hidden" role="dialog" aria-label="Scratch Paper">
+    <div class="popup-head" id="scratchDragHead">
+      <span class="popup-title">⠿ ✏️ SCRATCH PAPER <span class="drag-hint">(drag)</span></span>
+      <div class="scratch-tools">
+        <button id="maxScratchBtn" class="btn-sm btn-ghost" type="button" title="Expand or shrink Scratch Paper">⛶ FULL</button>
+        <button id="switchToCalcBtn" class="btn-sm btn-gold" type="button" title="Toggle Calculator alongside Scratch Paper">🧮 CALC</button>
+        <button id="closeScratchBtn" class="btn-sm btn-danger" type="button">✕ DONE</button>
+      </div>
+    </div>
+    <div id="scratchRefStrip" class="scratch-ref-strip" aria-label="Current Level Processes"></div>
+    <div class="desk-panel-bar">
+      <div class="scratch-tools">
+        <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
+        <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
+        <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
+        <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+        <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 ERASE</button>
+        <label class="size-picker" title="Adjust pencil or eraser size">
+          <span class="size-preview"><span class="size-preview-dot" id="sizePreviewDot"></span></span>
+          <input id="brushSizeSlider" type="range" min="1" max="14" step="1" value="3" aria-label="Pencil or eraser size" />
+          <span id="brushSizeLabel">3px</span>
+        </label>
+      </div>
+      <div class="scratch-tools">
+        <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button" title="Toggle locked Gantt chart frame (won't be erased by eraser)">📏 GANTT BOX</button>
+        <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ GRID</button>
+        <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ UNDO</button>
+        <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑 CLEAR</button>
+      </div>
+    </div>
+    <div class="scratch-canvas-wrap paper-grid" id="scratchWrap">
+      <div class="gantt-guide-layer hidden" id="ganttGuideLayer" aria-hidden="true">
+        <div class="gantt-guide-box">
+          <span class="gantt-guide-tag">🔒 Locked Gantt Frame (tap 📏 GANTT BOX to remove)</span>
+          <span class="gantt-guide-zero">0</span>
+        </div>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+      <div class="scratch-placeholder" id="scratchPlaceholder">
+        ✏️ Sketch your Gantt chart or scratch work here!<br />Drag the top bar to move · Drag ◢ corner or tap ⛶ FULL to resize!
+      </div>
+    </div>
+    <div class="resize-handle" id="scratchResize" title="Drag to resize" aria-label="Resize Scratch Paper">◢</div>
+  </div>
+
+  <!-- Non-Blocking Floating Pocket Calculator -->
+  <div id="calcPopup" class="calc-popup hidden" role="dialog" aria-label="Quick Calculator">
+    <div class="popup-head" id="calcDragHead">
+      <span class="popup-title">⠿ 🧮 CALC <span class="drag-hint">(drag)</span></span>
+      <div class="scratch-tools">
+        <button id="bigCalcBtn" class="btn-sm btn-ghost" type="button" title="Make calculator bigger">⛶ BIG</button>
+        <button id="switchToScratchBtn" class="btn-sm btn-gold" type="button" title="Toggle Scratch Paper alongside Calculator">✏️ PAPER</button>
+        <button id="closeCalcBtn" class="btn-sm btn-danger" type="button">✕</button>
+      </div>
+    </div>
+    <div class="calc-screen">
+      <div class="calc-expr" id="calcExpr">0</div>
+      <div class="calc-val" id="calcVal">0</div>
+    </div>
+    <div class="calc-shortcuts">
+      <button id="calcDivN" class="btn-gold" type="button" title="Divide by current process count">÷ N</button>
+      <button id="calcPct" class="btn-ghost" type="button" title="Multiply by 100 for CPU %">×100%</button>
+      <button id="calcPaste" class="btn-primary" type="button" title="Paste into last tapped answer box">➜ PASTE</button>
+      <button id="calcCopy" class="btn-ok" type="button" title="Copy answer">📋</button>
+    </div>
+    <div class="calc-keys" id="calcKeys">
+      <button type="button" class="calc-key clr" data-k="C" aria-label="Clear">C</button>
+      <button type="button" class="calc-key op" data-k="BS" aria-label="Backspace">⌫</button>
+      <button type="button" class="calc-key op" data-k="(" aria-label="Open parenthesis">(</button>
+      <button type="button" class="calc-key op" data-k=")" aria-label="Close parenthesis">)</button>
+
+      <button type="button" class="calc-key" data-k="7">7</button>
+      <button type="button" class="calc-key" data-k="8">8</button>
+      <button type="button" class="calc-key" data-k="9">9</button>
+      <button type="button" class="calc-key op" data-k="/" aria-label="Divide">÷</button>
+
+      <button type="button" class="calc-key" data-k="4">4</button>
+      <button type="button" class="calc-key" data-k="5">5</button>
+      <button type="button" class="calc-key" data-k="6">6</button>
+      <button type="button" class="calc-key op" data-k="*" aria-label="Multiply">×</button>
+
+      <button type="button" class="calc-key" data-k="1">1</button>
+      <button type="button" class="calc-key" data-k="2">2</button>
+      <button type="button" class="calc-key" data-k="3">3</button>
+      <button type="button" class="calc-key op" data-k="-" aria-label="Subtract">−</button>
+
+      <button type="button" class="calc-key" data-k="0">0</button>
+      <button type="button" class="calc-key" data-k="." aria-label="Decimal point">.</button>
+      <button type="button" class="calc-key eq" data-k="=" aria-label="Equals">=</button>
+      <button type="button" class="calc-key op" data-k="+" aria-label="Add">+</button>
+    </div>
+    <div class="calc-hist" id="calcHist"></div>
+    <div class="resize-handle" id="calcResize" title="Drag to resize" aria-label="Resize Calculator">◢</div>
+  </div>
+
   <!-- Floating Quick Access Dock -->
   <div class="fab-dock" aria-label="Quick Study Tools">
-    <button id="fabScratch" class="fab-btn secondary" type="button" title="Jump to Scratch Paper">✏️ SCRATCH</button>
-    <button id="fabCalc" class="fab-btn" type="button" title="Open Quick Calculator">🧮 CALC</button>
+    <button id="fabScratch" class="fab-btn secondary" type="button" title="Open Scratch Paper">✏️ SCRATCH<span id="inkBadge" class="ink-badge hidden"></span></button>
+    <button id="fabCalc" class="fab-btn" type="button" title="Open Pocket Calculator">🧮 CALC</button>
   </div>
 
   <!-- Toast -->
@@ -2109,7 +2468,7 @@
         streak: 0,
         best: 0,
         sound: true,
-        theme: "light"
+        theme: null
       };
 
       try {
@@ -2164,6 +2523,18 @@
       const ganttSummaryPill = $("#ganttSummaryPill");
       const ganttMeta = $("#ganttMeta");
       const replayPracticeGantt = $("#replayPracticeGantt");
+      const tutorialReplayBtn = $("#tutorialReplayBtn");
+      const tutorialPanel = $("#tutorialPanel");
+      const tutStepBadge = $("#tutStepBadge");
+      const tutProgressFill = $("#tutProgressFill");
+      const tutTitle = $("#tutTitle");
+      const tutFormula = $("#tutFormula");
+      const tutBody = $("#tutBody");
+      const tutCalcList = $("#tutCalcList");
+      const tutPrevBtn = $("#tutPrevBtn");
+      const tutNextBtn = $("#tutNextBtn");
+      const tutAutoBtn = $("#tutAutoBtn");
+      const tutCloseBtn = $("#tutCloseBtn");
 
       // Simulator DOM refs
       const simAlgo = $("#simAlgo");
@@ -2189,6 +2560,9 @@
 
       let lastPracticeSol = null;
       let lastSimSol = null;
+      let tutSteps = [];
+      let tutIdx = 0;
+      let tutAutoTimer = null;
 
       // ==================== 8-BIT SYNTH AUDIO ====================
       let audioCtx = null;
@@ -2330,8 +2704,9 @@
       }
 
       function applyTheme() {
-        document.documentElement.setAttribute("data-theme", player.theme);
-        themeBtn.textContent = player.theme === "dark" ? "☀️ LIGHT" : "🌙 DARK";
+        const eff = player.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", eff);
+        themeBtn.textContent = eff === "dark" ? "☀️ LIGHT" : "🌙 DARK";
         soundBtn.textContent = player.sound ? "🔊 SFX" : "🔇 MUTE";
       }
 
@@ -2835,6 +3210,8 @@
         scoreBanner.classList.add("hidden");
         scoreBanner.classList.remove("perfect", "partial", "info");
         scoreBanner.innerHTML = "";
+        stopTutorialAuto();
+        tutorialPanel.classList.add("hidden");
         ganttSection.classList.add("hidden");
         ganttTrack.innerHTML = "";
       }
@@ -2887,8 +3264,195 @@
         return ok;
       }
 
+      // ==================== STEP-BY-STEP TUTORIAL REPLAY ====================
+      function stopTutorialAuto() {
+        if (tutAutoTimer) {
+          clearInterval(tutAutoTimer);
+          tutAutoTimer = null;
+        }
+        if (tutAutoBtn) tutAutoBtn.textContent = "▶ AUTO";
+      }
+
+      function buildTutorialSteps(sol, algo, quantum) {
+        const steps = [];
+        const showPrio = isPriorityAlgo(algo);
+        const algoName = algoDisplayLabel(algo, quantum);
+
+        const ruleText = {
+          fcfs: "Pick whichever arrived process has the earliest Arrival Time (AT). Run it to completion (non-preemptive). Ties → lower PID.",
+          sjf: "Look at all processes that already arrived (AT ≤ current time) and pick the one with the SMALLEST Burst Time (BT). Run it to completion.",
+          srtf: "Preemptive! At every time unit, check who has arrived (AT ≤ t) and run the one with the SMALLEST remaining BT. Switch immediately if a shorter job arrives!",
+          rr: `Each process gets up to Q = ${quantum} time units per turn in a FIFO queue. Newly arrived jobs enter the queue BEFORE a preempted job goes to the back.`,
+          "prio-np": "Look at all arrived processes (AT ≤ t) and pick the LOWEST priority number (1 = highest). Run it to completion.",
+          "prio-p": "Preemptive! Always run the arrived process with the LOWEST priority number (1 = highest). Switch right away if a higher-priority process arrives!"
+        }[algo];
+
+        // Step 1: Rule Overview
+        steps.push({
+          title: `STEP 1 · KNOW THE RULE (${algoName})`,
+          formula: showPrio ? "RULE: 1 = HIGHEST PRIORITY" : algo === "rr" ? `RULE: QUANTUM Q = ${quantum}` : "RULE: TIE-BREAK → EARLIER AT, LOWER PID",
+          body: ruleText + " Always start at t = 0 and build the Gantt chart from left to right!",
+          calcs: sol.rows.map((r) => `<b>${r.pid}</b>: AT = ${r.at}, BT = ${r.bt}${showPrio ? `, Prio = ${r.priority}` : ""}`),
+          ganttUpTo: -1
+        });
+
+        // Timeline steps: one per Gantt block with real context!
+        const remBefore = {};
+        sol.rows.forEach((r) => (remBefore[r.pid] = r.bt));
+
+        sol.gantt.forEach((seg, idx) => {
+          const dur = seg.end - seg.start;
+          const arrived = sol.rows.filter((r) => r.at <= seg.start && remBefore[r.pid] > 0);
+          const readyList = arrived.map((r) =>
+            `<b>${r.pid}</b> (AT ${r.at}, rem ${remBefore[r.pid]}${showPrio ? `, PR ${r.priority}` : ""})`
+          );
+
+          let why = "";
+          if (seg.label === "IDLE") {
+            const nextArr = Math.min(...sol.rows.filter((r) => remBefore[r.pid] > 0).map((r) => r.at));
+            why = `At t = ${seg.start}, no unfinished process has arrived yet (next arrival is at t = ${nextArr}). So the CPU waits IDLE from ${seg.start} → ${seg.end}.`;
+          } else {
+            const p = sol.rows.find((r) => r.pid === seg.label);
+            const before = remBefore[seg.label];
+            const after = before - dur;
+            if (algo === "fcfs") {
+              why = `At t = ${seg.start}, ${seg.label} is the earliest-arrived waiting job (AT = ${p.at}). Run its full BT (${dur}): ${seg.start} + ${dur} = ${seg.end}.`;
+            } else if (algo === "sjf") {
+              why = `At t = ${seg.start}, among ready jobs, ${seg.label} has the smallest BT (${p.bt}). Run it non-stop: ${seg.start} + ${dur} = ${seg.end}.`;
+            } else if (algo === "srtf") {
+              why = `At t = ${seg.start}, ${seg.label} has the shortest remaining time (${before}). It runs for ${dur} unit${dur === 1 ? "" : "s"} (${seg.start} → ${seg.end})${after > 0 ? `, leaving ${after} remaining (preempted at t = ${seg.end}!).` : " and FINISHES!"}`;
+            } else if (algo === "rr") {
+              why = `At t = ${seg.start}, ${seg.label} is at the front of the queue (rem ${before}). Run min(Q=${quantum}, rem=${before}) = ${dur} unit${dur === 1 ? "" : "s"} → ${seg.start} + ${dur} = ${seg.end}.${after > 0 ? ` ${after} left, so ${seg.label} rejoins the back of the queue.` : ` ${seg.label} FINISHES!`}`;
+            } else if (algo === "prio-np") {
+              why = `At t = ${seg.start}, ${seg.label} has the highest priority (PR = ${p.priority}) among ready jobs. Run its full BT (${dur}): ${seg.start} + ${dur} = ${seg.end}.`;
+            } else {
+              why = `At t = ${seg.start}, ${seg.label} has the highest priority (PR = ${p.priority}) among ready jobs. It runs ${seg.start} → ${seg.end}${after > 0 ? ` (${after} left, preempted by higher priority at t = ${seg.end}!).` : " and FINISHES!"}`;
+            }
+            remBefore[seg.label] = after;
+          }
+
+          steps.push({
+            title: `GANTT BLOCK #${idx + 1}: ${seg.label} (${seg.start} → ${seg.end})`,
+            formula: `${seg.start} + ${dur} = ${seg.end} (${dur} unit${dur === 1 ? "" : "s"})`,
+            body: why,
+            calcs: readyList.length ? readyList : [`CPU Idle from <b>${seg.start}</b> to <b>${seg.end}</b>`],
+            ganttUpTo: idx
+          });
+        });
+
+        // Formula Step: CT
+        steps.push({
+          title: "FORMULA 1 · COMPLETION TIME (CT)",
+          formula: "CT = Last time a process finishes on the Gantt chart",
+          body: "Scan the Gantt chart from RIGHT to LEFT and read the ending time of each process's very last block!",
+          calcs: sol.rows.map((r) => `<b>${r.pid}</b> finishes at <b>CT = ${r.ct}</b>`),
+          ganttUpTo: sol.gantt.length
+        });
+
+        // Formula Step: TAT
+        steps.push({
+          title: "FORMULA 2 · TURNAROUND TIME (TAT)",
+          formula: "TAT = CT − AT",
+          body: "Subtract each process's Arrival Time (AT) from its Completion Time (CT):",
+          calcs: sol.rows.map((r) => `<b>${r.pid}</b>: ${r.ct} − ${r.at} = <b>${r.tat}</b>`),
+          ganttUpTo: sol.gantt.length
+        });
+
+        // Formula Step: WT
+        steps.push({
+          title: "FORMULA 3 · WAITING TIME (WT)",
+          formula: "WT = TAT − BT",
+          body: "Subtract each process's Burst Time (BT) from its Turnaround Time (TAT):",
+          calcs: sol.rows.map((r) => `<b>${r.pid}</b>: ${r.tat} − ${r.bt} = <b>${r.wt}</b>`),
+          ganttUpTo: sol.gantt.length
+        });
+
+        // Formula Step: Averages + CPU Utilization
+        const n = sol.rows.length;
+        const sumCT = sol.rows.map((r) => r.ct).join(" + ");
+        const sumTAT = sol.rows.map((r) => r.tat).join(" + ");
+        const sumWT = sol.rows.map((r) => r.wt).join(" + ");
+        steps.push({
+          title: "FORMULA 4 · AVERAGES & CPU UTILIZATION",
+          formula: "Avg = Sum ÷ N  ·  CPU % = (Total BT ÷ Last CT) × 100",
+          body: `Add each column and divide by N = ${n} processes. For CPU Utilization, divide Total Busy Time (${sol.totalBT}) by Last CT (${sol.lastCT}) then multiply by 100!`,
+          calcs: [
+            `<b>Avg CT</b> = (${sumCT}) ÷ ${n} = <b>${formatNum(sol.avgCT)}</b>`,
+            `<b>Avg TAT</b> = (${sumTAT}) ÷ ${n} = <b>${formatNum(sol.avgTAT)}</b>`,
+            `<b>Avg WT</b> = (${sumWT}) ÷ ${n} = <b>${formatNum(sol.avgWT)}</b>`,
+            `<b>CPU Util</b> = (${sol.totalBT} ÷ ${sol.lastCT}) × 100 = <b>${formatNum(sol.cpuUtil)}%</b>`
+          ],
+          ganttUpTo: sol.gantt.length
+        });
+
+        return steps;
+      }
+
+      function renderTutorialStep() {
+        if (!tutSteps.length) return;
+        const s = tutSteps[tutIdx];
+        tutStepBadge.textContent = `STEP ${tutIdx + 1} / ${tutSteps.length}`;
+        tutProgressFill.style.width = `${Math.round(((tutIdx + 1) / tutSteps.length) * 100)}%`;
+        tutTitle.textContent = s.title;
+        if (s.formula) {
+          tutFormula.textContent = s.formula;
+          tutFormula.classList.remove("hidden");
+        } else {
+          tutFormula.classList.add("hidden");
+        }
+        tutBody.textContent = s.body;
+
+        if (s.calcs && s.calcs.length) {
+          tutCalcList.innerHTML = s.calcs.map((c) => `<div class="tut-calc-item">${c}</div>`).join("");
+          tutCalcList.classList.remove("hidden");
+        } else {
+          tutCalcList.classList.add("hidden");
+        }
+
+        // Spotlight Gantt blocks to match the tutorial step!
+        const boxes = ganttTrack.querySelectorAll(".gantt-box");
+        boxes.forEach((box, i) => {
+          box.classList.remove("is-highlight", "is-future");
+          if (s.ganttUpTo >= 0 && s.ganttUpTo < boxes.length) {
+            if (i === s.ganttUpTo) box.classList.add("is-highlight");
+            else if (i > s.ganttUpTo) box.classList.add("is-future");
+          }
+        });
+
+        tutPrevBtn.disabled = tutIdx === 0;
+        tutNextBtn.textContent = tutIdx === tutSteps.length - 1 ? "↺ RESTART" : "NEXT ▶";
+      }
+
+      function openTutorialReplay(autoStart = false) {
+        if (!lastPracticeSol) return;
+        stopTutorialAuto();
+        tutSteps = buildTutorialSteps(lastPracticeSol, currentAlgo, currentQuantum);
+        tutIdx = 0;
+        tutorialPanel.classList.remove("hidden");
+        renderTutorialStep();
+        tutorialPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (autoStart) startTutorialAuto();
+      }
+
+      function startTutorialAuto() {
+        stopTutorialAuto();
+        tutAutoBtn.textContent = "⏸ PAUSE";
+        tutAutoTimer = setInterval(() => {
+          if (tutIdx < tutSteps.length - 1) {
+            tutIdx++;
+            playSfx("click");
+            renderTutorialStep();
+          } else {
+            stopTutorialAuto();
+            showToast("🎓 Tutorial complete! Ready for the next level!");
+          }
+        }, 3200);
+      }
+
       function showSolutionGantt(sol) {
         lastPracticeSol = sol;
+        stopTutorialAuto();
+        tutorialPanel.classList.add("hidden");
         renderGanttTrack(ganttTrack, sol.gantt, {
           animateDelay: 0.06,
           onSelect: (seg) => {
@@ -2897,13 +3461,128 @@
         });
         const idleTime = sol.lastCT - sol.totalBT;
         ganttSummaryPill.textContent = `${algoDisplayLabel(currentAlgo, currentQuantum)} · ${formatNum(sol.cpuUtil)}% CPU`;
-        ganttMeta.textContent = `Busy ${sol.totalBT} of ${sol.lastCT} units (Idle ${idleTime}) · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)} · Tap any block to inspect!`;
+        ganttMeta.textContent = `Busy ${sol.totalBT} of ${sol.lastCT} units (Idle ${idleTime}) · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)} · Tap 🎓 TUTORIAL REPLAY for step-by-step formulas!`;
         ganttSection.classList.remove("hidden");
+      }
+
+      function escapeHtmlSafe(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      // Order-free Gantt grading with plain-language tips
+      function gradeGantt(sol) {
+        const status = new Map();
+        const parsed = [];
+        let invalid = 0;
+        for (const el of ganttAnswerList.querySelectorAll(".gantt-answer-row")) {
+          const label = el.querySelector(".gantt-label").value;
+          const rawS = el.querySelector(".gantt-start").value.trim();
+          const rawE = el.querySelector(".gantt-end").value.trim();
+          if (!label && rawS === "" && rawE === "") continue;
+          const st = parseUserNumber(rawS), en = parseUserNumber(rawE);
+          if (!label) { status.set(el, { ok: false, msg: "Pick a process (or IDLE) for this block." }); invalid++; }
+          else if (Number.isNaN(st) || Number.isNaN(en)) { status.set(el, { ok: false, msg: "Fill in both a start and an end time." }); invalid++; }
+          else if (en <= st) { status.set(el, { ok: false, msg: `End must be after start (you wrote ${rawS} → ${rawE}).` }); invalid++; }
+          else parsed.push({ label, start: st, end: en, rows: [el] });
+        }
+        parsed.sort((a, b) => a.start - b.start || a.end - b.end);
+        const user = [];
+        for (const b of parsed) {
+          const prev = user[user.length - 1];
+          if (prev && prev.label === b.label && round2(prev.end) === round2(b.start)) {
+            prev.end = b.end;
+            prev.rows.push(...b.rows);
+          } else {
+            user.push(b);
+          }
+        }
+
+        const same = (a, b) => round2(a.start) === round2(b.start) && round2(a.end) === round2(b.end);
+        const used = new Set();
+        const exactFor = sol.gantt.map((e) => {
+          const u = user.find((x) => x.label === e.label && same(x, e));
+          if (u) used.add(u);
+          return u || null;
+        });
+        const exactSet = new Set(exactFor.filter(Boolean));
+        const tips = [];
+        let matched = 0;
+        const expOk = sol.gantt.map((e, i) => {
+          if (exactFor[i]) { matched++; return true; }
+          const near = user.find((u) => !used.has(u) && u.label === e.label &&
+            (round2(u.start) === round2(e.start) || round2(u.end) === round2(e.end)));
+          if (near) {
+            used.add(near);
+            const what = round2(near.start) !== round2(e.start) ? `start at ${e.start}` : `end at ${e.end}`;
+            const msg = `${e.label} should ${what} (you wrote ${near.start} → ${near.end}).`;
+            near.rows.forEach((el) => status.set(el, { ok: false, msg }));
+            tips.push(msg);
+          } else {
+            tips.push(`Missing: ${e.label} from ${e.start} → ${e.end}${e.label === "IDLE" ? " (CPU idle)" : ""}.`);
+          }
+          return false;
+        });
+        let extras = invalid;
+        for (const u of user) {
+          if (exactSet.has(u)) {
+            u.rows.forEach((el) => status.set(el, { ok: true, msg: "" }));
+          } else if (!used.has(u)) {
+            const msg = `${u.label} ${u.start} → ${u.end} isn't part of the solution.`;
+            u.rows.forEach((el) => status.set(el, { ok: false, msg }));
+            tips.push(msg);
+            extras++;
+          }
+        }
+        return { matched, expected: sol.gantt.length, extras, total: sol.gantt.length + extras, expOk, status, tips };
+      }
+
+      function applyGanttStatus(res) {
+        for (const el of ganttAnswerList.querySelectorAll(".gantt-answer-row")) {
+          el.classList.remove("is-correct", "is-wrong");
+          el.removeAttribute("title");
+          const s = res.status.get(el);
+          if (s) {
+            el.classList.add(s.ok ? "is-correct" : "is-wrong");
+            if (s.msg) el.title = s.msg;
+          }
+        }
+      }
+
+      function showGanttFeedback(res) {
+        const perfect = res.matched === res.expected && res.extras === 0;
+        ganttAnswerNote.classList.remove("hidden", "is-correct", "is-wrong");
+        ganttAnswerNote.classList.add(perfect ? "is-correct" : "is-wrong");
+        ganttAnswerNote.replaceChildren();
+        const head = document.createElement("div");
+        head.className = "gantt-note-head";
+        head.textContent = perfect
+          ? `✔ Gantt chart perfect! All ${res.expected} blocks are in place.`
+          : `✖ Gantt: ${res.matched} of ${res.expected} blocks in place${res.extras ? `, ${res.extras} extra` : ""}.`;
+        ganttAnswerNote.appendChild(head);
+        if (perfect) return;
+        for (const t of res.tips.slice(0, 4)) {
+          const d = document.createElement("div");
+          d.className = "gantt-note-tip";
+          d.textContent = "• " + t;
+          ganttAnswerNote.appendChild(d);
+        }
+        if (res.tips.length > 4) {
+          const more = document.createElement("div");
+          more.className = "gantt-note-tip";
+          more.textContent = `…and ${res.tips.length - 4} more. Fix the first ones, then check again.`;
+          ganttAnswerNote.appendChild(more);
+        }
+        const tip = document.createElement("div");
+        tip.className = "gantt-note-tip";
+        tip.textContent = "Tip: blocks can be in any order, and one process can be split into touching blocks.";
+        ganttAnswerNote.appendChild(tip);
       }
 
       function handleCheck() {
         if (currentProcesses.length === 0) return;
         const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
+        const names = { ct: "CT", tat: "TAT", wt: "WT" };
+        const tips = [];
         let tableOk = 0, tableTotal = 0;
         let avgOk = 0, avgTotal = 0;
 
@@ -2911,58 +3590,37 @@
           for (const field of ["ct", "tat", "wt"]) {
             const inp = processTableBody.querySelector(`input[data-pid="${row.pid}"][data-field="${field}"]`);
             tableTotal++;
-            if (checkInput(inp, row[field])) tableOk++;
+            if (checkInput(inp, row[field])) {
+              tableOk++;
+            } else {
+              const typed = inp.value.trim();
+              tips.push(`${row.pid} ${names[field]}: ${typed ? `you wrote ${escapeHtmlSafe(typed)}` : "blank"}, correct is ${formatNum(row[field])}.`);
+            }
           }
         }
 
         const summaryChecks = [
-          [avgCTInput, sol.avgCT],
-          [avgTATInput, sol.avgTAT],
-          [avgWTInput, sol.avgWT],
-          [cpuUtilInput, sol.cpuUtil]
+          [avgCTInput, "Average CT", sol.avgCT],
+          [avgTATInput, "Average TAT", sol.avgTAT],
+          [avgWTInput, "Average WT", sol.avgWT],
+          [cpuUtilInput, "CPU utilization", sol.cpuUtil]
         ];
-        for (const [inp, expected] of summaryChecks) {
+        for (const [inp, label, expected] of summaryChecks) {
           avgTotal++;
-          if (checkInput(inp, expected)) avgOk++;
+          if (checkInput(inp, expected)) {
+            avgOk++;
+          } else {
+            const typed = inp.value.trim();
+            tips.push(`${label}: ${typed ? `you wrote ${escapeHtmlSafe(typed)}` : "blank"}, correct is ${formatNum(expected)}.`);
+          }
         }
 
-        const userRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
-        const expectedGantt = sol.gantt;
-        const maxBlocks = Math.max(userRows.length, expectedGantt.length);
-        let ganttOk = 0;
+        const res = gradeGantt(sol);
+        applyGanttStatus(res);
+        showGanttFeedback(res);
 
-        for (let i = 0; i < userRows.length; i++) {
-          const rowEl = userRows[i];
-          const lbl = rowEl.querySelector(".gantt-label").value;
-          const st = parseUserNumber(rowEl.querySelector(".gantt-start").value);
-          const en = parseUserNumber(rowEl.querySelector(".gantt-end").value);
-          const exp = expectedGantt[i];
-
-          const match = Boolean(
-            exp &&
-            lbl === exp.label &&
-            !Number.isNaN(st) &&
-            !Number.isNaN(en) &&
-            round2(st) === round2(exp.start) &&
-            round2(en) === round2(exp.end)
-          );
-
-          rowEl.classList.remove("is-correct", "is-wrong");
-          rowEl.classList.add(match ? "is-correct" : "is-wrong");
-          if (match) ganttOk++;
-        }
-
-        ganttAnswerNote.classList.remove("hidden", "is-correct", "is-wrong");
-        if (ganttOk === expectedGantt.length && userRows.length === expectedGantt.length) {
-          ganttAnswerNote.classList.add("is-correct");
-          ganttAnswerNote.textContent = `✔ Gantt chart: ${ganttOk} / ${expectedGantt.length} blocks perfect!`;
-        } else {
-          ganttAnswerNote.classList.add("is-wrong");
-          ganttAnswerNote.textContent = `✖ Gantt chart: ${ganttOk} / ${maxBlocks} blocks match (solution has ${expectedGantt.length} merged block${expectedGantt.length === 1 ? "" : "s"}).`;
-        }
-
-        const total = tableTotal + avgTotal + maxBlocks;
-        const correct = tableOk + avgOk + ganttOk;
+        const total = tableTotal + avgTotal + res.total;
+        const correct = tableOk + avgOk + res.matched;
         const isPerfect = correct === total;
 
         scoreBanner.classList.remove("hidden", "perfect", "partial", "info");
@@ -2989,7 +3647,7 @@
           scoreBanner.innerHTML = `
             <div>
               <div class="score-title">★ LEVEL CLEAR! ${correct} / ${total} PERFECT ★</div>
-              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${ganttOk}/${expectedGantt.length}</div>
+              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${res.matched}/${res.expected}</div>
             </div>
             <span class="badge accent">${xpMsg}</span>
           `;
@@ -3000,11 +3658,13 @@
             savePlayer();
             renderHud();
           }
+          const fix = tips.slice(0, 4).map((t) => `<li>${t}</li>`).join("");
           scoreBanner.classList.add("partial");
           scoreBanner.innerHTML = `
             <div>
               <div class="score-title">KEEP GOING! ${correct} / ${total} CORRECT</div>
-              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${ganttOk}/${maxBlocks} — Green = right, Red = retry!</div>
+              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${res.matched}/${res.expected}${res.extras ? ` (+${res.extras} extra)` : ""} — Green = right, Red = retry!</div>
+              ${fix ? `<ul class="fix-list">${fix}</ul>` : ""}
             </div>
             <span class="badge">Need a nudge? Tap 💡 HINT</span>
           `;
@@ -3016,33 +3676,30 @@
         const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
         playSfx("hint");
 
-        // 1. First help with next incomplete or wrong Gantt block
-        const userRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
-        for (let i = 0; i < sol.gantt.length; i++) {
-          const exp = sol.gantt[i];
-          const rowEl = userRows[i];
-          if (!rowEl) {
-            const created = createGanttAnswerRow(exp.label, String(exp.start), String(exp.end));
-            created.classList.add("is-correct");
-            hintsUsedThisLevel++;
-            updateLiveGanttPreview();
-            showToast(`💡 HINT: Block #${i + 1} is ${exp.label} (${exp.start} → ${exp.end})`);
-            return;
-          }
-          const lbl = rowEl.querySelector(".gantt-label").value;
-          const st = parseUserNumber(rowEl.querySelector(".gantt-start").value);
-          const en = parseUserNumber(rowEl.querySelector(".gantt-end").value);
-          if (lbl !== exp.label || round2(st) !== round2(exp.start) || round2(en) !== round2(exp.end)) {
-            rowEl.querySelector(".gantt-label").value = exp.label;
-            rowEl.querySelector(".gantt-start").value = String(exp.start);
-            rowEl.querySelector(".gantt-end").value = String(exp.end);
-            rowEl.classList.remove("is-wrong");
-            rowEl.classList.add("is-correct");
-            hintsUsedThisLevel++;
-            updateLiveGanttPreview();
-            showToast(`💡 HINT: Block #${i + 1} is ${exp.label} (${exp.start} → ${exp.end})`);
-            return;
-          }
+        // 1. Order-free Gantt hint
+        const res = gradeGantt(sol);
+        const missing = res.expOk.indexOf(false);
+        if (missing !== -1) {
+          const exp = sol.gantt[missing];
+          const rowEls = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
+          const badEl = rowEls.find((el) => res.status.get(el) && !res.status.get(el).ok);
+          const rowEl = badEl || createGanttAnswerRow();
+          rowEl.querySelector(".gantt-label").value = exp.label;
+          rowEl.querySelector(".gantt-start").value = String(exp.start);
+          rowEl.querySelector(".gantt-end").value = String(exp.end);
+          rowEl.classList.remove("is-wrong");
+          rowEl.classList.add("is-correct");
+          rowEl.removeAttribute("title");
+          hintsUsedThisLevel++;
+          updateLiveGanttPreview();
+          showToast(`💡 HINT: ${exp.label} goes from ${exp.start} → ${exp.end}`);
+          return;
+        }
+        const extraTip = res.tips.find((t) => t.includes("isn't part of the solution"));
+        if (extraTip) {
+          hintsUsedThisLevel++;
+          showToast(`💡 HINT: ${extraTip} Delete that row.`);
+          return;
         }
 
         // 2. Next help with first empty or wrong CT/TAT/WT cell
@@ -3135,6 +3792,7 @@
         `;
 
         showSolutionGantt(sol);
+        openTutorialReplay(false);
       }
 
       // ==================== SIMULATOR & COMPARE ====================
@@ -3431,6 +4089,45 @@
         renderGanttTrack(ganttTrack, lastPracticeSol.gantt, { animateDelay: 0.14 });
       });
 
+      tutorialReplayBtn.addEventListener("click", () => {
+        playSfx("hint");
+        openTutorialReplay(false);
+      });
+
+      tutPrevBtn.addEventListener("click", () => {
+        stopTutorialAuto();
+        if (tutIdx > 0) {
+          playSfx("click");
+          tutIdx--;
+          renderTutorialStep();
+        }
+      });
+
+      tutNextBtn.addEventListener("click", () => {
+        stopTutorialAuto();
+        playSfx("click");
+        tutIdx = tutIdx < tutSteps.length - 1 ? tutIdx + 1 : 0;
+        renderTutorialStep();
+      });
+
+      tutAutoBtn.addEventListener("click", () => {
+        playSfx("click");
+        if (tutAutoTimer) {
+          stopTutorialAuto();
+        } else {
+          if (tutIdx >= tutSteps.length - 1) tutIdx = 0;
+          renderTutorialStep();
+          startTutorialAuto();
+        }
+      });
+
+      tutCloseBtn.addEventListener("click", () => {
+        playSfx("click");
+        stopTutorialAuto();
+        tutorialPanel.classList.add("hidden");
+        ganttTrack.querySelectorAll(".gantt-box").forEach((b) => b.classList.remove("is-highlight", "is-future"));
+      });
+
       // Simulator events
       simAlgo.addEventListener("change", updateSimAlgoUI);
       simQ.addEventListener("change", updateSimAlgoUI);
@@ -3472,7 +4169,7 @@
 
       themeBtn.addEventListener("click", () => {
         playSfx("click");
-        player.theme = player.theme === "dark" ? "light" : "dark";
+        player.theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         savePlayer();
         applyTheme();
       });
@@ -3574,75 +4271,228 @@
         if (e.target === installModal) installModal.classList.add("hidden");
       });
 
-      // ==================== STUDY DESK (SCRATCH PAPER + CALC) ====================
-      const deskBody = $("#deskBody");
-      const scratchPanel = $("#scratchPanel");
-      const calcPanel = $("#calcPanel");
-      const toggleScratchBtn = $("#toggleScratchBtn");
-      const toggleCalcBtn = $("#toggleCalcBtn");
-      const toggleBothBtn = $("#toggleBothBtn");
+      // ==================== POP-UP SCRATCH PAPER & POCKET CALC ====================
+      const scratchSheet = $("#scratchSheet");
+      const calcPopup = $("#calcPopup");
+      const scratchRefStrip = $("#scratchRefStrip");
+      const closeScratchBtn = $("#closeScratchBtn");
+      const closeCalcBtn = $("#closeCalcBtn");
+      const switchToCalcBtn = $("#switchToCalcBtn");
+      const switchToScratchBtn = $("#switchToScratchBtn");
       const fabScratch = $("#fabScratch");
       const fabCalc = $("#fabCalc");
+      const inkBadge = $("#inkBadge");
+      const calcPaste = $("#calcPaste");
+      const maxScratchBtn = $("#maxScratchBtn");
+      const bigCalcBtn = $("#bigCalcBtn");
 
       let showScratch = false;
       let showCalc = false;
+      let lastFocusedAnswerInput = null;
+      // Keep Scratch Paper at z-index 55 and Calculator at z-index 58 so Calculator always stays accessible while writing!
+      scratchSheet.style.zIndex = "55";
+      calcPopup.style.zIndex = "58";
 
-      function syncStudyDesk() {
-        deskBody.classList.toggle("hidden", !showScratch && !showCalc);
-        deskBody.classList.toggle("split", showScratch && showCalc);
-        scratchPanel.classList.toggle("hidden", !showScratch);
-        calcPanel.classList.toggle("hidden", !showCalc);
+      function bringToFront() {}
 
-        toggleScratchBtn.classList.toggle("btn-primary", showScratch && !showCalc);
-        toggleScratchBtn.classList.toggle("btn-ghost", !(showScratch && !showCalc));
-        toggleCalcBtn.classList.toggle("btn-primary", showCalc && !showScratch);
-        toggleCalcBtn.classList.toggle("btn-ghost", !(showCalc && !showScratch));
-        toggleBothBtn.classList.toggle("btn-primary", showScratch && showCalc);
-        toggleBothBtn.classList.toggle("btn-ghost", !(showScratch && showCalc));
+      // Helper: Make any floating popup draggable by its header & resizable by its corner handle
+      function makeDraggableAndResizable(panel, dragHandle, resizeHandle, opts = {}) {
+        const { minW = 260, minH = 240, onResize = null, resizeHeight = true } = opts;
+
+        function pinToCoords() {
+          const r = panel.getBoundingClientRect();
+          panel.style.left = r.left + "px";
+          panel.style.top = r.top + "px";
+          panel.style.right = "auto";
+          panel.style.bottom = "auto";
+          panel.style.transform = "none";
+          return r;
+        }
+
+        function clampPosition() {
+          const r = panel.getBoundingClientRect();
+          const maxL = Math.max(4, window.innerWidth - Math.min(r.width, 80));
+          const minL = Math.min(4, -(r.width - 80));
+          const maxT = Math.max(4, window.innerHeight - 54);
+          const clampedL = Math.max(minL, Math.min(maxL, r.left));
+          const clampedT = Math.max(4, Math.min(maxT, r.top));
+          panel.style.left = clampedL + "px";
+          panel.style.top = clampedT + "px";
+        }
+
+        let dragState = null;
+        dragHandle.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          if (panel.classList.contains("is-max")) return;
+          e.preventDefault();
+          dragHandle.setPointerCapture(e.pointerId);
+          const r = pinToCoords();
+          dragState = { sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top };
+        });
+
+        dragHandle.addEventListener("pointermove", (e) => {
+          if (!dragState) return;
+          e.preventDefault();
+          const nx = dragState.ox + (e.clientX - dragState.sx);
+          const ny = dragState.oy + (e.clientY - dragState.sy);
+          const r = panel.getBoundingClientRect();
+          const minL = Math.min(4, -(r.width - 80));
+          const maxL = Math.max(4, window.innerWidth - 80);
+          const maxT = Math.max(4, window.innerHeight - 54);
+          panel.style.left = Math.max(minL, Math.min(maxL, nx)) + "px";
+          panel.style.top = Math.max(4, Math.min(maxT, ny)) + "px";
+        });
+
+        const stopDrag = (e) => {
+          if (!dragState) return;
+          dragState = null;
+          try { dragHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        dragHandle.addEventListener("pointerup", stopDrag);
+        dragHandle.addEventListener("pointercancel", stopDrag);
+
+        if (resizeHandle) {
+          let resState = null;
+          resizeHandle.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (panel.classList.contains("is-max")) {
+              panel.classList.remove("is-max");
+              if (maxScratchBtn) maxScratchBtn.textContent = "⛶ FULL";
+            }
+            if (panel.classList.contains("is-big")) {
+              panel.classList.remove("is-big");
+              if (bigCalcBtn) bigCalcBtn.textContent = "⛶ BIG";
+            }
+            resizeHandle.setPointerCapture(e.pointerId);
+            const r = pinToCoords();
+            resState = { sx: e.clientX, sy: e.clientY, w: r.width, h: r.height };
+          });
+
+          resizeHandle.addEventListener("pointermove", (e) => {
+            if (!resState) return;
+            e.preventDefault();
+            const nw = Math.max(minW, Math.min(window.innerWidth - 12, resState.w + (e.clientX - resState.sx)));
+            panel.style.width = nw + "px";
+            if (resizeHeight) {
+              const nh = Math.max(minH, Math.min(window.innerHeight - 16, resState.h + (e.clientY - resState.sy)));
+              panel.style.height = nh + "px";
+            }
+            if (onResize) onResize();
+          });
+
+          const stopResize = (e) => {
+            if (!resState) return;
+            resState = null;
+            try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+            if (onResize) onResize();
+          };
+          resizeHandle.addEventListener("pointerup", stopResize);
+          resizeHandle.addEventListener("pointercancel", stopResize);
+        }
+
+        window.addEventListener("resize", () => {
+          if (!panel.classList.contains("hidden") && panel.style.left) {
+            clampPosition();
+          }
+        });
+      }
+
+      maxScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        const isMax = scratchSheet.classList.toggle("is-max");
+        maxScratchBtn.textContent = isMax ? "🗗 SMALL" : "⛶ FULL";
+        requestAnimationFrame(resizeScratchCanvas);
+      });
+
+      bigCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        const isBig = calcPopup.classList.toggle("is-big");
+        calcPopup.style.width = "";
+        bigCalcBtn.textContent = isBig ? "🗗 MINI" : "⛶ BIG";
+      });
+
+      // Track last focused practice input so 1-tap PASTE drops calc results right into it
+      practiceSection.addEventListener("focusin", (e) => {
+        if (e.target && e.target.tagName === "INPUT") {
+          lastFocusedAnswerInput = e.target;
+        }
+      });
+
+      function updateScratchRefStrip() {
+        if (!scratchRefStrip) return;
+        const showPrio = isPriorityAlgo(currentAlgo);
+        const algoTag = `<span class="ref-pill" style="background:var(--acc);color:#fff;">${algoDisplayLabel(currentAlgo, currentQuantum)}</span>`;
+        const pills = currentProcesses
+          .map(
+            (p) =>
+              `<span class="ref-pill"><span class="ref-dot" style="background:${pidColor(p.pidNum)}"></span>${p.pid}: AT ${p.at}, BT ${p.bt}${showPrio ? `, PR ${p.priority}` : ""}</span>`
+          )
+          .join("");
+        scratchRefStrip.innerHTML = algoTag + pills;
+      }
+
+      function syncPopups() {
+        scratchSheet.classList.toggle("hidden", !showScratch);
+        calcPopup.classList.toggle("hidden", !showCalc);
+        fabScratch.classList.toggle("is-open", showScratch);
+        fabCalc.classList.toggle("is-open", showCalc);
+        switchToCalcBtn.classList.toggle("btn-primary", showCalc);
+        switchToCalcBtn.classList.toggle("btn-gold", !showCalc);
+        switchToScratchBtn.classList.toggle("btn-primary", showScratch);
+        switchToScratchBtn.classList.toggle("btn-gold", !showScratch);
 
         if (showScratch) {
+          updateScratchRefStrip();
           requestAnimationFrame(resizeScratchCanvas);
         }
       }
 
-      toggleScratchBtn.addEventListener("click", () => {
-        playSfx("click");
-        showScratch = !showScratch;
-        syncStudyDesk();
-      });
-
-      toggleCalcBtn.addEventListener("click", () => {
-        playSfx("click");
-        showCalc = !showCalc;
-        syncStudyDesk();
-      });
-
-      toggleBothBtn.addEventListener("click", () => {
-        playSfx("click");
-        if (showScratch && showCalc) {
-          showScratch = false;
-          showCalc = false;
-        } else {
-          showScratch = true;
-          showCalc = true;
-        }
-        syncStudyDesk();
-      });
-
       fabScratch.addEventListener("click", () => {
         playSfx("click");
-        if (practiceView.classList.contains("hidden")) tabPractice.click();
-        showScratch = true;
-        syncStudyDesk();
-        $("#studyDesk").scrollIntoView({ behavior: "smooth", block: "center" });
+        showScratch = !showScratch;
+        if (showScratch) bringToFront(scratchSheet);
+        syncPopups();
       });
 
       fabCalc.addEventListener("click", () => {
         playSfx("click");
-        if (practiceView.classList.contains("hidden")) tabPractice.click();
-        showCalc = true;
-        syncStudyDesk();
-        $("#studyDesk").scrollIntoView({ behavior: "smooth", block: "center" });
+        showCalc = !showCalc;
+        if (showCalc) bringToFront(calcPopup);
+        syncPopups();
+      });
+
+      closeScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        showScratch = false;
+        syncPopups();
+      });
+
+      closeCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        showCalc = false;
+        syncPopups();
+      });
+
+      switchToCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        showCalc = !showCalc;
+        if (showCalc) bringToFront(calcPopup);
+        syncPopups();
+      });
+
+      switchToScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        showScratch = !showScratch;
+        if (showScratch) bringToFront(scratchSheet);
+        syncPopups();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (showScratch) { showScratch = false; syncPopups(); }
+          if (showCalc) { showCalc = false; syncPopups(); }
+        }
       });
 
       // ---- Scratch Paper Drawing Canvas ----
@@ -3651,18 +4501,15 @@
       const scratchPlaceholder = $("#scratchPlaceholder");
       const ctx = scratchCanvas.getContext("2d");
       const eraserBtn = $("#eraserBtn");
-      const penSizeBtn = $("#penSizeBtn");
+      const brushSizeSlider = $("#brushSizeSlider");
+      const brushSizeLabel = $("#brushSizeLabel");
+      const sizePreviewDot = $("#sizePreviewDot");
       const stampGanttBtn = $("#stampGanttBtn");
+      const ganttGuideLayer = $("#ganttGuideLayer");
       const paperStyleBtn = $("#paperStyleBtn");
-      const tallPaperBtn = $("#tallPaperBtn");
       const undoScratchBtn = $("#undoScratchBtn");
       const clearScratchBtn = $("#clearScratchBtn");
 
-      const PEN_SIZES = [
-        { label: "● THIN", w: 2 },
-        { label: "● MED", w: 3.5 },
-        { label: "● BOLD", w: 6 }
-      ];
       const PAPER_STYLES = [
         { cls: "paper-grid", label: "▦ GRID" },
         { cls: "paper-lined", label: "☰ LINED" },
@@ -3671,8 +4518,34 @@
 
       let penColor = "#3b1030";
       let isEraser = false;
-      let penSizeIdx = 1;
+      let penWidth = 3;
+      let eraserWidth = 16;
       let paperStyleIdx = 0;
+      let showGanttGuide = false;
+
+      function syncBrushSizeUI() {
+        if (isEraser) {
+          brushSizeSlider.min = "6";
+          brushSizeSlider.max = "40";
+          brushSizeSlider.value = String(eraserWidth);
+          brushSizeLabel.textContent = eraserWidth + "px";
+          const dotPx = Math.max(6, Math.min(20, Math.round(eraserWidth * 0.5)));
+          sizePreviewDot.style.width = dotPx + "px";
+          sizePreviewDot.style.height = dotPx + "px";
+          sizePreviewDot.style.background = "#ffffff";
+          sizePreviewDot.classList.add("is-eraser");
+        } else {
+          brushSizeSlider.min = "1";
+          brushSizeSlider.max = "14";
+          brushSizeSlider.value = String(penWidth);
+          brushSizeLabel.textContent = penWidth + "px";
+          const dotPx = Math.max(4, Math.min(18, penWidth + 2));
+          sizePreviewDot.style.width = dotPx + "px";
+          sizePreviewDot.style.height = dotPx + "px";
+          sizePreviewDot.style.background = penColor;
+          sizePreviewDot.classList.remove("is-eraser");
+        }
+      }
       let drawing = false;
       let strokes = []; // Each stroke: { type: 'path'|'stamp', color, width, eraser, points: [{x,y}] } (normalized 0..1)
       let activeStroke = null;
@@ -3691,50 +4564,39 @@
         const w = scratchWrap.clientWidth;
         const h = scratchWrap.clientHeight;
         ctx.clearRect(0, 0, w, h);
-        scratchPlaceholder.classList.toggle("hidden", strokes.length > 0);
+        scratchPlaceholder.classList.toggle("hidden", strokes.length > 0 || showGanttGuide);
+        inkBadge.classList.toggle("hidden", strokes.length === 0 && !showGanttGuide);
 
         for (const s of strokes) {
+          if (!s.points || s.points.length === 0) continue;
           ctx.save();
-          if (s.type === "stamp") {
-            ctx.strokeStyle = "#86496b";
-            ctx.lineWidth = 2;
-            const padX = Math.max(16, w * 0.05);
-            const boxW = w - padX * 2;
-            const boxY = Math.round(h * 0.3);
-            const boxH = 54;
-            ctx.strokeRect(padX, boxY, boxW, boxH);
-            ctx.font = "700 11px Nunito, sans-serif";
-            ctx.fillStyle = "#86496b";
-            ctx.fillText("0", padX - 2, boxY + boxH + 16);
-          } else if (s.points.length > 0) {
-            ctx.lineCap = "round";
-            ctx.lineJoin = "round";
-            ctx.lineWidth = s.eraser ? s.width * 4 : s.width;
-            if (s.eraser) {
-              ctx.globalCompositeOperation = "destination-out";
-              ctx.strokeStyle = "rgba(0,0,0,1)";
-            } else {
-              ctx.globalCompositeOperation = "source-over";
-              ctx.strokeStyle = s.color;
-            }
-            ctx.beginPath();
-            const p0 = s.points[0];
-            ctx.moveTo(p0.x * w, p0.y * h);
-            if (s.points.length === 1) {
-              ctx.lineTo(p0.x * w + 0.1, p0.y * h + 0.1);
-            } else {
-              for (let i = 1; i < s.points.length; i++) {
-                const prev = s.points[i - 1];
-                const curr = s.points[i];
-                const midX = ((prev.x + curr.x) / 2) * w;
-                const midY = ((prev.y + curr.y) / 2) * h;
-                ctx.quadraticCurveTo(prev.x * w, prev.y * h, midX, midY);
-              }
-              const last = s.points[s.points.length - 1];
-              ctx.lineTo(last.x * w, last.y * h);
-            }
-            ctx.stroke();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = s.width;
+          if (s.eraser) {
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.strokeStyle = "rgba(0,0,0,1)";
+          } else {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.strokeStyle = s.color;
           }
+          ctx.beginPath();
+          const p0 = s.points[0];
+          ctx.moveTo(p0.x * w, p0.y * h);
+          if (s.points.length === 1) {
+            ctx.lineTo(p0.x * w + 0.1, p0.y * h + 0.1);
+          } else {
+            for (let i = 1; i < s.points.length; i++) {
+              const prev = s.points[i - 1];
+              const curr = s.points[i];
+              const midX = ((prev.x + curr.x) / 2) * w;
+              const midY = ((prev.y + curr.y) / 2) * h;
+              ctx.quadraticCurveTo(prev.x * w, prev.y * h, midX, midY);
+            }
+            const last = s.points[s.points.length - 1];
+            ctx.lineTo(last.x * w, last.y * h);
+          }
+          ctx.stroke();
           ctx.restore();
         }
       }
@@ -3754,7 +4616,7 @@
         activeStroke = {
           type: "path",
           color: penColor,
-          width: PEN_SIZES[penSizeIdx].w,
+          width: isEraser ? eraserWidth : penWidth,
           eraser: isEraser,
           points: [getNormPoint(e)]
         };
@@ -3787,6 +4649,7 @@
           eraserBtn.classList.add("btn-ghost");
           document.querySelectorAll(".ink-dot").forEach((d) => d.classList.remove("active"));
           dot.classList.add("active");
+          syncBrushSizeUI();
         });
       });
 
@@ -3795,17 +4658,24 @@
         isEraser = !isEraser;
         eraserBtn.classList.toggle("btn-primary", isEraser);
         eraserBtn.classList.toggle("btn-ghost", !isEraser);
+        syncBrushSizeUI();
       });
 
-      penSizeBtn.addEventListener("click", () => {
-        playSfx("click");
-        penSizeIdx = (penSizeIdx + 1) % PEN_SIZES.length;
-        penSizeBtn.textContent = PEN_SIZES[penSizeIdx].label;
+      brushSizeSlider.addEventListener("input", () => {
+        const val = Number(brushSizeSlider.value);
+        if (isEraser) eraserWidth = val;
+        else penWidth = val;
+        syncBrushSizeUI();
       });
+      syncBrushSizeUI();
 
       stampGanttBtn.addEventListener("click", () => {
         playSfx("add");
-        strokes.push({ type: "stamp" });
+        showGanttGuide = !showGanttGuide;
+        ganttGuideLayer.classList.toggle("hidden", !showGanttGuide);
+        stampGanttBtn.classList.toggle("btn-gold", showGanttGuide);
+        stampGanttBtn.classList.toggle("btn-ghost", !showGanttGuide);
+        stampGanttBtn.textContent = showGanttGuide ? "✕ REMOVE GANTT" : "📏 GANTT BOX";
         redrawScratch();
       });
 
@@ -3815,13 +4685,6 @@
         paperStyleIdx = (paperStyleIdx + 1) % PAPER_STYLES.length;
         scratchWrap.classList.add(PAPER_STYLES[paperStyleIdx].cls);
         paperStyleBtn.textContent = PAPER_STYLES[paperStyleIdx].label;
-      });
-
-      tallPaperBtn.addEventListener("click", () => {
-        playSfx("click");
-        const isTall = scratchWrap.classList.toggle("tall");
-        tallPaperBtn.textContent = isTall ? "↕ COMPACT" : "↕ TALL";
-        requestAnimationFrame(resizeScratchCanvas);
       });
 
       undoScratchBtn.addEventListener("click", () => {
@@ -3840,6 +4703,19 @@
 
       window.addEventListener("resize", () => {
         if (showScratch) resizeScratchCanvas();
+      });
+
+      makeDraggableAndResizable(scratchSheet, $("#scratchDragHead"), $("#scratchResize"), {
+        minW: 290,
+        minH: 290,
+        resizeHeight: true,
+        onResize: resizeScratchCanvas
+      });
+
+      makeDraggableAndResizable(calcPopup, $("#calcDragHead"), $("#calcResize"), {
+        minW: 260,
+        minH: 300,
+        resizeHeight: false
       });
 
       // ---- Built-in Safe Arcade Calculator ----
@@ -3982,6 +4858,18 @@
         updateCalcDisplay(true);
       });
 
+      calcPaste.addEventListener("click", () => {
+        playSfx("add");
+        if (lastFocusedAnswerInput && document.body.contains(lastFocusedAnswerInput)) {
+          lastFocusedAnswerInput.value = calcLastResult;
+          lastFocusedAnswerInput.dispatchEvent(new Event("input", { bubbles: true }));
+          lastFocusedAnswerInput.focus();
+          showToast(`➜ Pasted ${calcLastResult}!`);
+        } else {
+          showToast("Tap any CT / TAT / WT / Avg box first, then tap ➜ PASTE!");
+        }
+      });
+
       calcCopy.addEventListener("click", () => {
         playSfx("add");
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3990,16 +4878,25 @@
         showToast(`📋 Copied ${calcLastResult}!`);
       });
 
-      // Keep ÷ N label updated whenever a new level starts
+      // Keep ÷ N label and Scratch Paper Process Reference Strip updated on new level / algo change
       const origStartNewLevel = startNewLevel;
       startNewLevel = function (playSound = true) {
         origStartNewLevel(playSound);
         updateCalcDisplay(false);
+        updateScratchRefStrip();
+      };
+      const origUpdateAlgoUI = updateAlgoUI;
+      updateAlgoUI = function () {
+        origUpdateAlgoUI();
+        updateScratchRefStrip();
       };
       updateCalcDisplay(false);
 
       // Initialize app
       applyTheme();
+      matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
+        if (!player.theme) applyTheme();
+      });
       renderHud();
       startNewLevel(false);
       seedSimTable([
