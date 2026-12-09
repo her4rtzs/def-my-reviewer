@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -14,7 +15,8 @@
   <title>CPU Scheduler Arcade · Practice & Simulator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Press+Start+2P&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #fde9f3;
@@ -904,6 +906,7 @@
       -webkit-appearance: none;
       margin: 0;
     }
+
     input[type="number"] {
       -moz-appearance: textfield;
     }
@@ -1299,13 +1302,11 @@
     }
 
     .gantt-box.is-idle {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--idle),
-        var(--idle) 7px,
-        var(--idle-stripe) 7px,
-        var(--idle-stripe) 14px
-      ) !important;
+      background: repeating-linear-gradient(-45deg,
+          var(--idle),
+          var(--idle) 7px,
+          var(--idle-stripe) 7px,
+          var(--idle-stripe) 14px) !important;
       color: var(--fg);
     }
 
@@ -2427,10 +2428,12 @@
       font-size: 0.9rem;
       font-weight: 800;
     }
+
     .gantt-note-head {
       font-weight: 900;
       margin-bottom: 4px;
     }
+
     .peek-order-bar {
       margin-bottom: 10px;
       padding: 8px 10px;
@@ -2576,6 +2579,7 @@
         transform: scaleY(0.25);
         opacity: 0;
       }
+
       to {
         transform: scaleY(1);
         opacity: 1;
@@ -2587,6 +2591,7 @@
         transform: translateY(10px);
         opacity: 0;
       }
+
       to {
         transform: translateY(0);
         opacity: 1;
@@ -2601,6 +2606,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       *,
       *::before,
       *::after {
@@ -2805,7 +2811,7 @@
         gap: 8px;
       }
 
-      .action-bar > button {
+      .action-bar>button {
         width: 100%;
         padding: 10px 8px;
         font-size: 0.82rem;
@@ -3355,12 +3361,14 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app">
     <!-- Top Bar -->
     <div class="topbar">
       <div class="top-actions">
-        <button id="topPdfBtn" class="btn-ghost btn-sm" type="button" title="Save current problem & solution as PDF Notes">📄 PDF</button>
+        <button id="topPdfBtn" class="btn-ghost btn-sm" type="button"
+          title="Save current problem & solution as PDF Notes">📄 PDF</button>
         <button id="installBtn" class="btn-gold btn-sm" type="button" title="Install on Phone">📲 INSTALL</button>
         <button id="helpBtn" class="btn-ghost btn-sm" type="button" title="Formulas & Rules">? GUIDE</button>
         <button id="soundBtn" class="btn-ghost btn-sm" type="button" title="Toggle 8-bit Sound Effects">🔊 SFX</button>
@@ -3371,7 +3379,8 @@
     <!-- Header -->
     <header class="hero">
       <h1>🎮 CPU SCHEDULER</h1>
-      <p class="tagline">Level up your OS exam skills — solve levels by hand, build Gantt charts, and battle all 6 algorithms!</p>
+      <p class="tagline">Level up your OS exam skills — solve levels by hand, build Gantt charts, and battle all 6
+        algorithms!</p>
     </header>
 
     <!-- Player HUD -->
@@ -3425,7 +3434,8 @@
 
         <!-- Friendly Question Banner: Whole Numbers or Decimals? -->
         <div class="decimal-ask-banner" id="decimalAskBanner">
-          <span>💬 Want problems with <strong>decimals</strong> (like <code>1.4</code>, <code>2.7</code>) or <strong>whole numbers</strong>?</span>
+          <span>💬 Want problems with <strong>decimals</strong> (like <code>1.4</code>, <code>2.7</code>) or
+            <strong>whole numbers</strong>?</span>
           <div class="btn-row">
             <button id="askWholeBtn" class="btn-sm btn-ghost" type="button">123 Whole</button>
             <button id="askDecimalBtn" class="btn-sm btn-primary" type="button">0.x With Decimals</button>
@@ -3483,8 +3493,10 @@
         <div class="card-head">
           <h2>★ STAGE 2 · SOLVE THE LEVEL</h2>
           <div class="btn-row">
-            <button id="examTimerBtn" class="btn-sm btn-ghost timer-pill-btn" type="button" title="Tap to toggle Stopwatch / 5-Min Exam Countdown / Off">⏱️ Timer</button>
-            <button id="editProfBtn" class="btn-sm btn-ghost" type="button" title="Type in your professor's exact AT, BT, and Priority values">📋 Edit Prof's Problem</button>
+            <button id="examTimerBtn" class="btn-sm btn-ghost timer-pill-btn" type="button"
+              title="Tap to toggle Stopwatch / 5-Min Exam Countdown / Off">⏱️ Timer</button>
+            <button id="editProfBtn" class="btn-sm btn-ghost" type="button"
+              title="Type in your professor's exact AT, BT, and Priority values">📋 Edit Prof's Problem</button>
             <button id="addPracticeRowBtn" class="btn-sm btn-gold hidden" type="button">+ Add Process</button>
             <span class="badge" id="ruleBadge">Tie-break: earlier AT → lower PID</span>
           </div>
@@ -3544,10 +3556,12 @@
           <div class="gantt-builder-head">
             <div>
               <strong>🧱 BUILD YOUR GANTT CHART</strong>
-              <span class="gantt-builder-sub">Tap a process chip to quick-add a block, or edit Start &amp; End times below.</span>
+              <span class="gantt-builder-sub">Tap a process chip to quick-add a block, or edit Start &amp; End times
+                below.</span>
             </div>
             <div class="btn-row">
-              <button id="peekOrderBtn" class="btn-gold btn-sm" type="button" title="See ONLY the process sequence without spoiling timestamps!">👀 Peek Order</button>
+              <button id="peekOrderBtn" class="btn-gold btn-sm" type="button"
+                title="See ONLY the process sequence without spoiling timestamps!">👀 Peek Order</button>
               <button id="addGanttRowBtn" class="btn-ghost btn-sm" type="button">+ Block</button>
               <button id="clearGanttBtn" class="btn-ghost btn-sm" type="button">↺ Reset</button>
             </div>
@@ -3587,7 +3601,8 @@
           <div class="btn-row">
             <span class="badge accent" id="ganttSummaryPill"></span>
             <button id="tutorialReplayBtn" class="btn-sm btn-gold" type="button">🎓 Tutorial Replay</button>
-            <button id="savePracticePdfBtn" class="btn-sm btn-ok" type="button" title="Save solved worksheet & steps as PDF Notes">📄 Save PDF</button>
+            <button id="savePracticePdfBtn" class="btn-sm btn-ok" type="button"
+              title="Save solved worksheet & steps as PDF Notes">📄 Save PDF</button>
             <button id="replayPracticeGantt" class="btn-sm btn-ghost" type="button">▶ Replay</button>
           </div>
         </div>
@@ -3607,7 +3622,9 @@
               <button id="tutCloseBtn" class="btn-sm btn-danger" type="button">✕</button>
             </div>
           </div>
-          <div class="tut-progress"><div class="tut-progress-fill" id="tutProgressFill"></div></div>
+          <div class="tut-progress">
+            <div class="tut-progress-fill" id="tutProgressFill"></div>
+          </div>
           <div class="tut-title" id="tutTitle"></div>
           <div class="tut-formula hidden" id="tutFormula"></div>
           <div class="tut-body" id="tutBody"></div>
@@ -3619,7 +3636,8 @@
 
     <!-- ==================== FULL-VIEW APPLE NOTES & SCRATCH TAB ==================== -->
     <main id="scratchView" class="hidden">
-      <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked" aria-label="Apple Notes Study Notebook">
+      <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked"
+        aria-label="Apple Notes Study Notebook">
         <!-- Saved Notes Switcher Strip -->
         <div class="notes-strip" id="notesStrip" aria-label="My Notes"></div>
 
@@ -3627,15 +3645,20 @@
         <div class="apple-note-header">
           <div class="apple-note-date" id="appleNoteDate">Today · Auto-saved</div>
           <div class="apple-note-title-row">
-            <input id="appleNoteTitle" class="apple-note-title" type="text" placeholder="Note Title (e.g. Round Robin Review)…" autocomplete="off" />
+            <input id="appleNoteTitle" class="apple-note-title" type="text"
+              placeholder="Note Title (e.g. Round Robin Review)…" autocomplete="off" />
             <button id="delNoteBtn" class="btn-sm btn-ghost" type="button" title="Delete this note">🗑</button>
           </div>
           <div class="btn-row" style="margin-top:4px;">
-            <button id="uploadRefBtn" class="btn-sm btn-gold" type="button" title="Open your own PDF notes or screenshot/picture">📎 Add Pic / PDF</button>
+            <button id="uploadRefBtn" class="btn-sm btn-gold" type="button"
+              title="Open your own PDF notes or screenshot/picture">📎 Add Pic / PDF</button>
             <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
-            <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button" title="Toggle Process Table reference">📊 Table</button>
-            <button id="toggleTextNotesBtn" class="btn-sm btn-primary" type="button" title="Show or hide typed notes & checklist">Aa Notes</button>
-            <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button" title="Save Notes, Sketch & Solution as PDF">📄 PDF</button>
+            <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button"
+              title="Toggle Process Table reference">📊 Table</button>
+            <button id="toggleTextNotesBtn" class="btn-sm btn-primary" type="button"
+              title="Show or hide typed notes & checklist">Aa Notes</button>
+            <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button"
+              title="Save Notes, Sketch & Solution as PDF">📄 PDF</button>
             <button id="backToPracticeBtn" class="btn-sm btn-ghost" type="button">← Practice</button>
           </div>
         </div>
@@ -3644,13 +3667,17 @@
         <div id="appleTextBox" class="apple-text-box">
           <div class="apple-fmt-bar">
             <div class="markup-pill-bar">
-              <button id="addChecklistBtn" class="btn-sm btn-ghost" type="button" title="Add an interactive checklist item">☑ Checklist</button>
-              <button id="addBulletBtn" class="btn-sm btn-ghost" type="button" title="Insert bullet point">• Bullet</button>
-              <button id="pasteLevelToNoteBtn" class="btn-sm btn-gold" type="button" title="Paste current practice level into your notes">📋 Insert Problem</button>
+              <button id="addChecklistBtn" class="btn-sm btn-ghost" type="button"
+                title="Add an interactive checklist item">☑ Checklist</button>
+              <button id="addBulletBtn" class="btn-sm btn-ghost" type="button" title="Insert bullet point">•
+                Bullet</button>
+              <button id="pasteLevelToNoteBtn" class="btn-sm btn-gold" type="button"
+                title="Paste current practice level into your notes">📋 Insert Problem</button>
             </div>
             <span id="noteSaveStatus" style="font-size:0.74rem;font-weight:800;color:var(--mut);">✓ Saved</span>
           </div>
-          <textarea id="appleNoteBody" class="apple-textarea" placeholder="Type reminders, formulas, prof's exam tips, or scratch calculations here…"></textarea>
+          <textarea id="appleNoteBody" class="apple-textarea"
+            placeholder="Type reminders, formulas, prof's exam tips, or scratch calculations here…"></textarea>
           <div id="appleChecklist" class="apple-checklist"></div>
         </div>
 
@@ -3659,12 +3686,17 @@
           <div class="ref-notes-bar">
             <div class="ref-file-tabs" id="refFileTabs"></div>
             <div class="scratch-tools">
-              <button id="refTraceBtn" class="btn-sm btn-ghost hidden" type="button" title="Place this image on the Scratch Paper background so you can write directly on top of it!">🎨 Write On Pic</button>
+              <button id="refTraceBtn" class="btn-sm btn-ghost hidden" type="button"
+                title="Place this image on the Scratch Paper background so you can write directly on top of it!">🎨
+                Write On Pic</button>
               <button id="refZoomOutBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom out image">−</button>
               <button id="refZoomInBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom in image">+</button>
-              <a id="refOpenPdfLink" class="hidden" target="_blank" rel="noopener" style="text-decoration:none;"><button class="btn-sm btn-primary" type="button">↗ Open PDF</button></a>
-              <button id="refTallBtn" class="btn-sm btn-ghost" type="button" title="Expand or shrink notes viewer">↕ Tall</button>
-              <button id="refHideViewerBtn" class="btn-sm btn-ghost" type="button" title="Hide or show viewer">👁️ Hide</button>
+              <a id="refOpenPdfLink" class="hidden" target="_blank" rel="noopener" style="text-decoration:none;"><button
+                  class="btn-sm btn-primary" type="button">↗ Open PDF</button></a>
+              <button id="refTallBtn" class="btn-sm btn-ghost" type="button" title="Expand or shrink notes viewer">↕
+                Tall</button>
+              <button id="refHideViewerBtn" class="btn-sm btn-ghost" type="button" title="Hide or show viewer">👁️
+                Hide</button>
               <button id="refRemoveBtn" class="btn-sm btn-danger" type="button" title="Remove this file">✕</button>
             </div>
           </div>
@@ -3678,19 +3710,26 @@
         <div class="desk-panel-bar">
           <div class="scratch-tools">
             <button id="penToolBtn" class="btn-sm btn-primary" type="button" title="Pen Tool">🖊️ Pen</button>
-            <button id="highlighterToolBtn" class="btn-sm btn-ghost" type="button" title="Translucent Highlighter">🖍️ Highlight</button>
+            <button id="highlighterToolBtn" class="btn-sm btn-ghost" type="button" title="Translucent Highlighter">🖍️
+              Highlight</button>
             <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 Erase</button>
             <div class="color-pop-wrap" id="colorPopWrap">
-              <button id="colorPopBtn" class="color-trigger-btn" type="button" title="Choose ink or highlighter color" aria-haspopup="true" aria-expanded="false">
+              <button id="colorPopBtn" class="color-trigger-btn" type="button" title="Choose ink or highlighter color"
+                aria-haspopup="true" aria-expanded="false">
                 <span class="color-trigger-swatch" id="colorTriggerSwatch"></span>
                 <span>Color ▾</span>
               </button>
               <div id="colorPopMenu" class="color-pop-menu hidden" role="menu" aria-label="Ink Colors">
-                <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
-                <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
-                <button type="button" class="ink-dot" data-color="#f59e0b" style="background:#facc15" title="Yellow Highlighter / Ink" aria-label="Yellow Ink"></button>
-                <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
-                <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+                <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030"
+                  title="Plum Ink" aria-label="Plum Ink"></button>
+                <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink"
+                  aria-label="Pink Ink"></button>
+                <button type="button" class="ink-dot" data-color="#f59e0b" style="background:#facc15"
+                  title="Yellow Highlighter / Ink" aria-label="Yellow Ink"></button>
+                <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink"
+                  aria-label="Blue Ink"></button>
+                <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink"
+                  aria-label="Green Ink"></button>
               </div>
             </div>
             <label class="size-picker" title="Adjust pen, highlighter, or eraser size">
@@ -3700,12 +3739,17 @@
             </label>
           </div>
           <div class="scratch-tools">
-            <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button" title="Toggle eraser-proof Gantt chart frame">📏 Gantt Box</button>
-            <button id="toggleMoveModeBtn" class="btn-sm btn-ok hidden" type="button" title="Lock Gantt frame while writing, or unlock to move/resize Gantt frame">🔒 Gantt Locked</button>
-            <button id="toolbarAddRowBtn" class="btn-sm btn-gold hidden" type="button" title="Continue Gantt chart on another row below">+ Row</button>
-            <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ Grid</button>
+            <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button"
+              title="Toggle eraser-proof Gantt chart frame">📏 Gantt Box</button>
+            <button id="toggleMoveModeBtn" class="btn-sm btn-ok hidden" type="button"
+              title="Lock Gantt frame while writing, or unlock to move/resize Gantt frame">🔒 Gantt Locked</button>
+            <button id="toolbarAddRowBtn" class="btn-sm btn-gold hidden" type="button"
+              title="Continue Gantt chart on another row below">+ Row</button>
+            <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦
+              Grid</button>
             <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ Undo</button>
-            <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑 Clear</button>
+            <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑
+              Clear</button>
           </div>
         </div>
 
@@ -3718,13 +3762,17 @@
           <div class="gantt-guide-controls hidden" id="ganttGuideControls">
             <div class="gantt-guide-bar" id="ganttGuideBar">
               <div class="gantt-guide-drag" id="ganttGuideDrag" title="Drag Gantt frame anywhere">⠿ Move</div>
-              <button type="button" class="gantt-row-btn" id="ganttAddRowBtn" title="Continue Gantt chart on another row below">+ Row</button>
-              <button type="button" class="gantt-row-btn" id="ganttRemRowBtn" title="Remove bottom Gantt row">− Row</button>
+              <button type="button" class="gantt-row-btn" id="ganttAddRowBtn"
+                title="Continue Gantt chart on another row below">+ Row</button>
+              <button type="button" class="gantt-row-btn" id="ganttRemRowBtn" title="Remove bottom Gantt row">−
+                Row</button>
             </div>
-            <div class="gantt-guide-resize" id="ganttGuideResize" title="Drag to make Gantt frame bigger or smaller">◢</div>
+            <div class="gantt-guide-resize" id="ganttGuideResize" title="Drag to make Gantt frame bigger or smaller">◢
+            </div>
           </div>
           <div class="scratch-placeholder" id="scratchPlaceholder">
-            ✏️ Full-page Scratch Notebook!<br />Draw your Gantt chart &amp; scratch math here — tap <strong>➕ Extend Paper</strong> below whenever you need more space!
+            ✏️ Full-page Scratch Notebook!<br />Draw your Gantt chart &amp; scratch math here — tap <strong>➕ Extend
+              Paper</strong> below whenever you need more space!
           </div>
         </div>
 
@@ -3760,9 +3808,11 @@
               </select>
               <div class="pretty-dd" id="simAlgoDD"></div>
             </div>
-            <label id="simQWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.88rem;">
+            <label id="simQWrap" class="hidden"
+              style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.88rem;">
               Q
-              <input id="simQ" type="number" min="0.5" max="10" step="any" value="2" style="width:68px;text-align:center;" />
+              <input id="simQ" type="number" min="0.5" max="10" step="any" value="2"
+                style="width:68px;text-align:center;" />
             </label>
           </div>
 
@@ -3800,7 +3850,8 @@
           <h2>📊 COMPUTED RESULTS</h2>
           <div class="btn-row">
             <span class="badge accent" id="simResBadge"></span>
-            <button id="saveSimPdfBtn" class="btn-sm btn-ok" type="button" title="Save simulated results as PDF Notes">📄 Save PDF</button>
+            <button id="saveSimPdfBtn" class="btn-sm btn-ok" type="button"
+              title="Save simulated results as PDF Notes">📄 Save PDF</button>
             <button id="replaySimGantt" class="btn-sm btn-ghost" type="button">▶ Replay</button>
           </div>
         </div>
@@ -3829,7 +3880,8 @@
         <div class="gantt-scroll">
           <div id="simGanttTrack" class="gantt-track"></div>
         </div>
-        <div id="simGanttInspect" class="gantt-detail" style="margin-top:8px;">Tap or hover any Gantt block to inspect its start time, end time, and duration.</div>
+        <div id="simGanttInspect" class="gantt-detail" style="margin-top:8px;">Tap or hover any Gantt block to inspect
+          its start time, end time, and duration.</div>
       </section>
 
       <section class="card hidden" id="simCompareCard">
@@ -3844,7 +3896,8 @@
     </main>
 
     <footer>
-      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: 1 = highest &bull; Press Enter to check!
+      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: 1 = highest &bull; Press Enter to
+      check!
     </footer>
   </div>
 
@@ -3856,8 +3909,10 @@
     <div class="popup-head" id="calcDragHead">
       <span class="popup-title">⠿ 🧮 CALC <span class="drag-hint">(drag)</span></span>
       <div class="scratch-tools">
-        <button id="bigCalcBtn" class="btn-sm btn-ghost" type="button" title="Switch Calculator size: Mini / Med / Big">▫ MINI</button>
-        <button id="switchToScratchBtn" class="btn-sm btn-gold" type="button" title="Toggle Scratch Paper alongside Calculator">✏️ PAPER</button>
+        <button id="bigCalcBtn" class="btn-sm btn-ghost" type="button"
+          title="Switch Calculator size: Mini / Med / Big">▫ MINI</button>
+        <button id="switchToScratchBtn" class="btn-sm btn-gold" type="button"
+          title="Toggle Scratch Paper alongside Calculator">✏️ PAPER</button>
         <button id="closeCalcBtn" class="btn-sm btn-danger" type="button">✕</button>
       </div>
     </div>
@@ -3868,7 +3923,8 @@
     <div class="calc-shortcuts">
       <button id="calcDivN" class="btn-gold" type="button" title="Divide by current process count">÷ N</button>
       <button id="calcPct" class="btn-ghost" type="button" title="Multiply by 100 for CPU %">×100%</button>
-      <button id="calcPaste" class="btn-primary" type="button" title="Paste into last tapped answer box">➜ PASTE</button>
+      <button id="calcPaste" class="btn-primary" type="button" title="Paste into last tapped answer box">➜
+        PASTE</button>
       <button id="calcCopy" class="btn-ok" type="button" title="Copy answer">📋</button>
     </div>
     <div class="calc-keys" id="calcKeys">
@@ -3904,10 +3960,12 @@
   <!-- Single Compact Floating Quick Menu (auto-hides while drawing!) -->
   <div class="fab-dock" id="fabDock" aria-label="Quick Study Tools">
     <div class="fab-menu hidden" id="fabMenu">
-      <button id="fabScratch" class="fab-btn secondary" type="button" title="Switch to Notes / Practice">📝 Notes</button>
+      <button id="fabScratch" class="fab-btn secondary" type="button" title="Switch to Notes / Practice">📝
+        Notes</button>
       <button id="fabCalc" class="fab-btn" type="button" title="Open Pocket Calculator">🧮 Calc</button>
     </div>
-    <button id="fabToggleBtn" class="fab-main-btn" type="button" title="Quick Tools (Notes & Calculator)" aria-haspopup="true" aria-expanded="false">🧰</button>
+    <button id="fabToggleBtn" class="fab-main-btn" type="button" title="Quick Tools (Notes & Calculator)"
+      aria-haspopup="true" aria-expanded="false">🧰</button>
   </div>
 
   <!-- Toast -->
@@ -3921,10 +3979,12 @@
         <button id="closeInstallBtn" class="btn-sm btn-danger" type="button">✕ CLOSE</button>
       </div>
       <p style="margin:0 0 10px;font-size:0.9rem;">
-        Install <strong>CPU Scheduler Arcade</strong> on your home screen so it opens full-screen like a real app and works <strong>100% offline</strong>!
+        Install <strong>CPU Scheduler Arcade</strong> on your home screen so it opens full-screen like a real app and
+        works <strong>100% offline</strong>!
       </p>
       <div id="nativeInstallWrap" class="hidden" style="margin-bottom:12px;">
-        <button id="triggerNativeInstall" class="btn-primary" type="button" style="width:100%;">✨ INSTALL APP NOW</button>
+        <button id="triggerNativeInstall" class="btn-primary" type="button" style="width:100%;">✨ INSTALL APP
+          NOW</button>
       </div>
       <div class="install-steps">
         <div class="install-step-box">
@@ -3981,7 +4041,8 @@
       </div>
 
       <p style="font-size:0.84rem;color:var(--mut);margin:8px 0 0;">
-        <b>Tip:</b> In Practice Arena, tap the colorful <code>+ P1</code>, <code>+ P2</code> chips to build your Gantt chart fast — each new block automatically starts where the previous one ended!
+        <b>Tip:</b> In Practice Arena, tap the colorful <code>+ P1</code>, <code>+ P2</code> chips to build your Gantt
+        chart fast — each new block automatically starts where the previous one ended!
       </p>
     </div>
   </div>
@@ -4057,7 +4118,7 @@
         if (saved && typeof saved === "object") {
           player = { ...player, ...saved };
         }
-      } catch (e) {}
+      } catch (e) { }
       useDecimals = Boolean(player.useDecimals);
 
       // DOM refs
@@ -4202,14 +4263,14 @@
             tone(783.99, 0.18, 0.09, "square", 0.05);
             tone(1046.5, 0.27, 0.24, "square", 0.06);
           }
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // ==================== HELPERS ====================
       function savePlayer() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(player));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       function randInt(min, max) {
@@ -5170,8 +5231,8 @@
           timerMode === "stopwatch"
             ? "⏱️ Stopwatch started! Beat your fastest solve time."
             : timerMode === "countdown"
-            ? "⏳ 5-Minute Exam Countdown started!"
-            : "⏱️ Exam Timer turned off."
+              ? "⏳ 5-Minute Exam Countdown started!"
+              : "⏱️ Exam Timer turned off."
         );
       });
 
@@ -5367,8 +5428,8 @@
             const reqRow = tr.requeued
               ? `<div class="queue-row"><span>↩️ Re-queued at back:</span>${pillHtml(tr.requeued, "is-requeue")}</div>`
               : tr.label !== "IDLE"
-              ? `<div class="queue-row"><span>✅ Finished:</span>${pillHtml(tr.label)}</div>`
-              : "";
+                ? `<div class="queue-row"><span>✅ Finished:</span>${pillHtml(tr.label)}</div>`
+                : "";
 
             tutQueueBox.innerHTML = `
               <div class="queue-row"><span>📥 Ready Queue at t=${tr.start}:</span>${before}</div>
@@ -5719,8 +5780,8 @@
                 field === "ct"
                   ? `${row.pid} finishes at t = ${row.ct}`
                   : field === "tat"
-                  ? `${row.pid} TAT = CT(${row.ct}) − AT(${row.at}) = ${row.tat}`
-                  : `${row.pid} WT = TAT(${row.tat}) − BT(${row.bt}) = ${row.wt}`;
+                    ? `${row.pid} TAT = CT(${row.ct}) − AT(${row.at}) = ${row.tat}`
+                    : `${row.pid} WT = TAT(${row.tat}) − BT(${row.bt}) = ${row.wt}`;
               showToast(`💡 HINT: ${reason}`);
               return;
             }
@@ -5963,8 +6024,8 @@
           </thead>
           <tbody>
             ${results
-              .map(
-                (r) => `
+            .map(
+              (r) => `
               <tr>
                 <td><strong>${algoDisplayLabel(r.a, q)}</strong></td>
                 ${cell(r.sol.avgCT, round2(r.sol.avgCT) === minCT)}
@@ -5972,8 +6033,8 @@
                 ${cell(r.sol.avgWT, round2(r.sol.avgWT) === minWT)}
                 ${cell(r.sol.cpuUtil, round2(r.sol.cpuUtil) === maxUtil, "%")}
               </tr>`
-              )
-              .join("")}
+            )
+            .join("")}
           </tbody>
         `;
         simCompareCard.classList.remove("hidden");
@@ -6319,7 +6380,7 @@
       // Service Worker for Offline PWA
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+          navigator.serviceWorker.register("./sw.js").catch(() => { });
         });
       }
 
@@ -6502,7 +6563,7 @@
         const stopDrag = (e) => {
           if (!dragState) return;
           dragState = null;
-          try { dragHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+          try { dragHandle.releasePointerCapture(e.pointerId); } catch (err) { }
         };
         dragHandle.addEventListener("pointerup", stopDrag);
         dragHandle.addEventListener("pointercancel", stopDrag);
@@ -6537,7 +6598,7 @@
           const stopResize = (e) => {
             if (!resState) return;
             resState = null;
-            try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+            try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { }
             if (onResize) onResize();
           };
           resizeHandle.addEventListener("pointerup", stopResize);
@@ -6596,16 +6657,16 @@
               </thead>
               <tbody>
                 ${currentProcesses
-                  .map(
-                    (p) => `
+              .map(
+                (p) => `
                   <tr>
                     <td><span class="pid-chip" style="background:${pidColor(p.pidNum)};min-width:30px;padding:2px 6px;font-size:7.5px;">${p.pid}</span></td>
                     <td><strong>${p.at}</strong></td>
                     <td><strong>${p.bt}</strong></td>
                     ${showPrio ? `<td><strong>${p.priority}</strong></td>` : ""}
                   </tr>`
-                  )
-                  .join("")}
+              )
+              .join("")}
               </tbody>
             </table>
           `;
@@ -6792,7 +6853,7 @@
         playSfx("click");
         const [removed] = refFiles.splice(activeRefIdx, 1);
         if (removed && removed.url) {
-          try { URL.revokeObjectURL(removed.url); } catch (e) {}
+          try { URL.revokeObjectURL(removed.url); } catch (e) { }
         }
         if (removed && removed.id === tracedImgId) tracedImgId = null;
         activeRefIdx = Math.min(activeRefIdx, refFiles.length - 1);
@@ -6908,7 +6969,7 @@
       try {
         const raw = JSON.parse(localStorage.getItem(NOTES_KEY) || "null");
         if (Array.isArray(raw) && raw.length) notesList = raw;
-      } catch (e) {}
+      } catch (e) { }
       if (!notesList.length) notesList = [createNoteObj("OS Exam Notes")];
       activeNoteId = notesList[0].id;
 
@@ -7259,7 +7320,7 @@
       const endGDrag = (e) => {
         if (!gDrag) return;
         gDrag = null;
-        try { ganttGuideDrag.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { ganttGuideDrag.releasePointerCapture(e.pointerId); } catch (err) { }
         saveSketchIntoActiveNote();
       };
       ganttGuideDrag.addEventListener("pointerup", endGDrag);
@@ -7286,7 +7347,7 @@
       const endGRes = (e) => {
         if (!gRes) return;
         gRes = null;
-        try { ganttGuideResize.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { ganttGuideResize.releasePointerCapture(e.pointerId); } catch (err) { }
         saveSketchIntoActiveNote();
       };
       ganttGuideResize.addEventListener("pointerup", endGRes);
@@ -7445,7 +7506,7 @@
         drawing = false;
         document.body.classList.remove("is-drawing");
         activeStroke = null;
-        try { scratchCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { scratchCanvas.releasePointerCapture(e.pointerId); } catch (err) { }
         saveSketchIntoActiveNote();
       }
       scratchCanvas.addEventListener("pointerup", endDraw);
@@ -7710,7 +7771,7 @@
       calcCopy.addEventListener("click", () => {
         playSfx("add");
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(calcLastResult).catch(() => {});
+          navigator.clipboard.writeText(calcLastResult).catch(() => { });
         }
         showToast(`📋 Copied ${calcLastResult}!`);
       });
@@ -7907,9 +7968,9 @@
                <div class="pdf-step is-wide" style="margin-bottom:10px;white-space:pre-wrap;">
                  ${curNote.body?.trim() ? `<div>${escapeHtmlSafe(curNote.body.trim())}</div>` : ""}
                  ${(curNote.checks || [])
-                   .filter((c) => c.text.trim())
-                   .map((c) => `<div>${c.done ? "☑" : "☐"} ${escapeHtmlSafe(c.text)}</div>`)
-                   .join("")}
+              .filter((c) => c.text.trim())
+              .map((c) => `<div>${c.done ? "☑" : "☐"} ${escapeHtmlSafe(c.text)}</div>`)
+              .join("")}
                </div>`
             : "";
 
@@ -8013,7 +8074,7 @@
       ];
 
       function mountPrettyDropdown(container, nativeSelect, includeMixed = false) {
-        if (!container || !nativeSelect) return { sync: () => {} };
+        if (!container || !nativeSelect) return { sync: () => { } };
         const opts = includeMixed ? ALGO_OPTIONS : ALGO_OPTIONS.filter((o) => o.val !== "mixed");
 
         const btn = document.createElement("button");
@@ -8138,4 +8199,5 @@
     })();
   </script>
 </body>
+
 </html>
