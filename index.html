@@ -2323,6 +2323,7 @@
       position: relative;
       width: 100%;
       height: 460px;
+      flex-shrink: 0;
       border: 3px solid var(--edge);
       border-radius: 14px;
       overflow: hidden;
@@ -2331,7 +2332,6 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: height 0.18s ease;
     }
 
     .scratch-canvas-wrap.paper-grid {
@@ -7619,10 +7619,14 @@
           width: s.width,
           eraser: Boolean(s.eraser),
           highlighter: Boolean(s.highlighter),
-          points: (s.points || []).map((pt) => ({
-            x: Math.round(pt.x * 1000) / 1000,
-            yPx: Math.round(pt.yPx * 10) / 10
-          }))
+          points: (s.points || []).map((pt) => {
+            const out = {
+              x: Math.round(pt.x * 1000) / 1000,
+              yPx: Math.round(pt.yPx * 10) / 10
+            };
+            if (typeof pt.xPx === "number") out.xPx = Math.round(pt.xPx * 10) / 10;
+            return out;
+          })
         }));
       }
 
@@ -7757,6 +7761,7 @@
         paperHeightMeta.textContent = `📄 Paper height: ${paperHeight}px`;
         resetPaperHeightBtn.classList.toggle("hidden", paperHeight <= 460);
         extendPaperBtn.textContent = paperHeight >= 2260 ? "Max Length" : "➕ Extend Paper (+300px)";
+        resizeScratchCanvas();
         requestAnimationFrame(resizeScratchCanvas);
       }
 
@@ -7962,15 +7967,27 @@
       let activeStroke = null;
 
       function resizeScratchCanvas() {
-        const rect = scratchWrap.getBoundingClientRect();
-        if (rect.width < 10 || rect.height < 10) return;
+        const w = scratchWrap.clientWidth;
+        const h = scratchWrap.clientHeight;
+        if (w < 10 || h < 10) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        scratchCanvas.width = Math.round(rect.width * dpr);
-        scratchCanvas.height = Math.round(rect.height * dpr);
+        const bw = Math.round(w * dpr);
+        const bh = Math.round(h * dpr);
+        if (scratchCanvas.width !== bw || scratchCanvas.height !== bh) {
+          scratchCanvas.width = bw;
+          scratchCanvas.height = bh;
+        }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (showGanttGuide) syncGanttGuideBox();
         if (tracedImgId) syncPicGuideBox();
         redrawScratch();
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        const scratchRO = new ResizeObserver(() => {
+          if (!scratchView.classList.contains("hidden")) resizeScratchCanvas();
+        });
+        scratchRO.observe(scratchWrap);
       }
 
       function redrawScratch() {
@@ -7979,6 +7996,8 @@
         ctx.clearRect(0, 0, w, h);
         const hasNotes = strokes.length > 0 || showGanttGuide || Boolean(tracedImgId);
         scratchPlaceholder.classList.toggle("hidden", hasNotes);
+
+        const getX = (pt) => (typeof pt.xPx === "number" ? pt.xPx : pt.x * w);
 
         for (const s of strokes) {
           if (!s.points || s.points.length === 0) continue;
@@ -7997,31 +8016,37 @@
           }
           ctx.beginPath();
           const p0 = s.points[0];
-          ctx.moveTo(p0.x * w, p0.yPx);
+          const p0x = getX(p0);
+          ctx.moveTo(p0x, p0.yPx);
           if (s.points.length === 1) {
-            ctx.lineTo(p0.x * w + 0.1, p0.yPx + 0.1);
+            ctx.lineTo(p0x + 0.1, p0.yPx + 0.1);
           } else {
             for (let i = 1; i < s.points.length; i++) {
               const prev = s.points[i - 1];
               const curr = s.points[i];
-              const midX = ((prev.x + curr.x) / 2) * w;
+              const px = getX(prev);
+              const cx = getX(curr);
+              const midX = (px + cx) / 2;
               const midY = (prev.yPx + curr.yPx) / 2;
-              ctx.quadraticCurveTo(prev.x * w, prev.yPx, midX, midY);
+              ctx.quadraticCurveTo(px, prev.yPx, midX, midY);
             }
             const last = s.points[s.points.length - 1];
-            ctx.lineTo(last.x * w, last.yPx);
+            ctx.lineTo(getX(last), last.yPx);
           }
           ctx.stroke();
           ctx.restore();
         }
       }
 
-      // Store x normalized (0..1) and y in pixels (yPx) so extending paper below never stretches old handwriting!
+      // Store xPx and yPx in true CSS pixels (plus normalized x fallback) so extending or resizing paper NEVER stretches handwriting!
       function getNormPoint(e) {
         const rect = scratchCanvas.getBoundingClientRect();
+        const xPx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const yPx = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
         return {
-          x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
-          yPx: Math.max(0, Math.min(rect.height, e.clientY - rect.top))
+          x: rect.width > 0 ? xPx / rect.width : 0,
+          xPx,
+          yPx
         };
       }
 
@@ -8347,7 +8372,7 @@
         const traced = refFiles.find((f) => f.id === tracedImgId && f.type === "image");
         if (!strokes.length && !showGanttGuide && !traced) return null;
         try {
-          const w = Math.max(640, scratchWrap.clientWidth || 720);
+          const w = Math.max(320, scratchWrap.clientWidth || 680);
           const h = Math.max(300, paperHeight || 460);
           const tmp = document.createElement("canvas");
           tmp.width = w;
@@ -8389,6 +8414,7 @@
               tctx.fillText(r === 0 ? "0" : "↪", gx - 2, ry + rowH + 15);
             }
           }
+          const getPdfX = (pt) => (typeof pt.xPx === "number" ? pt.xPx : pt.x * w);
           for (const s of strokes) {
             if (!s.points || !s.points.length) continue;
             tctx.save();
@@ -8398,13 +8424,18 @@
             tctx.strokeStyle = s.eraser ? "#fffdf7" : s.color;
             tctx.globalAlpha = s.highlighter ? 0.34 : 1;
             tctx.beginPath();
-            tctx.moveTo(s.points[0].x * w, s.points[0].yPx);
-            for (let i = 1; i < s.points.length; i++) {
-              const prev = s.points[i - 1], curr = s.points[i];
-              tctx.quadraticCurveTo(prev.x * w, prev.yPx, ((prev.x + curr.x) / 2) * w, (prev.yPx + curr.yPx) / 2);
+            tctx.moveTo(getPdfX(s.points[0]), s.points[0].yPx);
+            if (s.points.length === 1) {
+              tctx.lineTo(getPdfX(s.points[0]) + 0.1, s.points[0].yPx + 0.1);
+            } else {
+              for (let i = 1; i < s.points.length; i++) {
+                const prev = s.points[i - 1], curr = s.points[i];
+                const px = getPdfX(prev), cx = getPdfX(curr);
+                tctx.quadraticCurveTo(px, prev.yPx, (px + cx) / 2, (prev.yPx + curr.yPx) / 2);
+              }
+              const last = s.points[s.points.length - 1];
+              tctx.lineTo(getPdfX(last), last.yPx);
             }
-            const last = s.points[s.points.length - 1];
-            tctx.lineTo(last.x * w, last.yPx);
             tctx.stroke();
             tctx.restore();
           }
