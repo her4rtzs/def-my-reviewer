@@ -403,10 +403,10 @@
       color: #3b1030;
     }
 
-    /* Mode Tabs — Native App Segmented Control */
+    /* Mode Tabs — Native App Segmented Control (3 Tabs) */
     .mode-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       padding: 6px;
       background: var(--panel);
@@ -416,11 +416,12 @@
     }
 
     .mode-tab {
+      position: relative;
       font-family: var(--body);
       font-weight: 900;
-      font-size: 0.94rem;
-      line-height: 1.3;
-      padding: 11px 12px;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      padding: 10px 8px;
       border: 2px solid transparent;
       border-radius: 13px;
       background: transparent;
@@ -430,7 +431,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 5px;
       transition: transform 0.1s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
@@ -1481,62 +1482,18 @@
       animation: fall 1.9s linear forwards;
     }
 
-    /* Floating Pop-Up Scratch Paper Sheet & Pocket Calculator */
-    .scratch-sheet {
-      position: fixed;
-      left: 50%;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      width: min(96vw, 720px);
-      height: min(62vh, 450px);
-      min-width: 210px;
-      min-height: 200px;
-      max-width: 98vw;
-      max-height: 94vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      background: var(--panel);
-      border: 3px solid var(--edge);
-      border-radius: 18px;
-      padding: 10px;
-      box-shadow: 0 10px 30px rgba(59, 16, 48, 0.35), 6px 6px 0 var(--shadow);
-      z-index: 55;
-      animation: slideUp 0.18s ease both;
+    /* Full-Tab Extendable Scratch Paper Notebook */
+    .scratch-notebook-card {
+      padding: 14px;
     }
 
-    .scratch-sheet.is-small {
-      width: min(92vw, 340px) !important;
-      height: 255px !important;
-      padding: 8px;
+    .scratch-notebook-card.gantt-locked .gantt-guide-controls {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .scratch-sheet.is-small .scratch-ref-strip {
-      display: none;
-    }
-
-    .scratch-sheet.is-small .desk-panel-bar {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 6px;
-      padding-bottom: 2px;
-    }
-
-    .scratch-sheet.is-small .scratch-tools {
-      flex-wrap: nowrap;
-      flex-shrink: 0;
-    }
-
-    .scratch-sheet.is-max {
-      left: 1.5vw !important;
-      top: calc(10px + env(safe-area-inset-top, 0px)) !important;
-      right: auto !important;
-      bottom: auto !important;
-      transform: none !important;
-      width: 97vw !important;
-      height: calc(96vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
-      max-height: 98vh;
+    .scratch-notebook-card.gantt-locked .gantt-guide-controls * {
+      pointer-events: none !important;
     }
 
     .popup-head {
@@ -1558,14 +1515,114 @@
       cursor: grabbing;
     }
 
-    /* Lock toggle ONLY locks the inner Gantt frame — pop-up itself stays always draggable! */
-    .scratch-sheet.gantt-locked .gantt-guide-controls {
-      opacity: 0;
-      pointer-events: none;
+    .scratch-extend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 2px dashed var(--line);
     }
 
-    .scratch-sheet.gantt-locked .gantt-guide-controls * {
-      pointer-events: none !important;
+    .scratch-size-meta {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--mut);
+    }
+
+    /* Reference Notes (Uploaded Images & PDFs) inside Scratch Notebook */
+    .ref-notes-panel {
+      margin-bottom: 10px;
+      padding: 10px;
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
+      border-radius: 13px;
+    }
+
+    .ref-notes-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ref-file-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ref-file-chip {
+      min-height: 28px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--fg);
+      border: 2px solid var(--edge);
+      box-shadow: 0 2px 0 var(--shadow);
+    }
+
+    .ref-file-chip.active {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    .ref-viewer-box {
+      width: 100%;
+      max-height: 360px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 2px solid var(--edge);
+      border-radius: 10px;
+      background: var(--panel);
+      text-align: center;
+    }
+
+    .ref-viewer-box.is-tall {
+      max-height: 540px;
+    }
+
+    .ref-viewer-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      transition: width 0.15s ease;
+    }
+
+    .ref-viewer-pdf {
+      display: block;
+      width: 100%;
+      height: 350px;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .ref-viewer-box.is-tall .ref-viewer-pdf {
+      height: 520px;
+    }
+
+    .scratch-bg-img-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+    }
+
+    .scratch-bg-img-layer img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0.85;
     }
 
     .popup-title {
@@ -1718,16 +1775,17 @@
 
     .scratch-canvas-wrap {
       position: relative;
-      flex: 1 1 0;
       width: 100%;
-      min-height: 0;
-      border: 2.5px solid var(--edge);
-      border-radius: 12px;
+      height: 460px;
+      border: 3px solid var(--edge);
+      border-radius: 14px;
       overflow: hidden;
       background-color: #fffdf7;
+      box-shadow: inset 0 2px 8px rgba(59, 16, 48, 0.06);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      transition: height 0.18s ease;
     }
 
     .scratch-canvas-wrap.paper-grid {
@@ -2423,13 +2481,15 @@
       }
 
       .mode-tabs {
-        grid-template-columns: 1fr 1fr;
-        padding: 5px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 4px;
+        gap: 4px;
       }
 
       .mode-tab {
-        font-size: 0.82rem;
-        padding: 9px 6px;
+        font-size: 0.76rem;
+        padding: 9px 4px;
+        gap: 3px;
       }
 
       .summary-grid {
@@ -3107,8 +3167,9 @@
 
     <!-- Mode Switcher -->
     <nav class="mode-tabs" aria-label="App Modes">
-      <button id="tabPractice" class="mode-tab active" type="button">🕹 PRACTICE ARENA</button>
-      <button id="tabSimulator" class="mode-tab" type="button">⚡ SIMULATOR &amp; COMPARE</button>
+      <button id="tabPractice" class="mode-tab active" type="button">🕹 Practice</button>
+      <button id="tabScratch" class="mode-tab" type="button">✏️ Scratch<span id="tabInkDot" class="ink-badge hidden" style="position:static;width:8px;height:8px;border-width:1.5px;"></span></button>
+      <button id="tabSimulator" class="mode-tab" type="button">⚡ Simulator</button>
     </nav>
 
     <!-- ==================== PRACTICE ARENA ==================== -->
@@ -3310,6 +3371,92 @@
       </section>
     </main>
 
+    <!-- ==================== FULL-VIEW SCRATCH PAPER TAB ==================== -->
+    <main id="scratchView" class="hidden">
+      <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked" aria-label="Scratch Paper Notebook">
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2>✏️ SCRATCH NOTEBOOK</h2>
+          <div class="btn-row">
+            <button id="uploadRefBtn" class="btn-sm btn-gold" type="button" title="Open your own PDF notes or screenshot/picture">📎 Add Pic / PDF</button>
+            <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
+            <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button" title="Toggle Process Table reference">📊 Table</button>
+            <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button" title="Save Notes & Solution as PDF">📄 PDF</button>
+            <button id="backToPracticeBtn" class="btn-sm btn-ghost" type="button">← Practice</button>
+          </div>
+        </div>
+
+        <!-- User Uploaded Reference Notes (Images & PDFs) -->
+        <div id="refNotesPanel" class="ref-notes-panel hidden" aria-label="My Uploaded Reference Notes">
+          <div class="ref-notes-bar">
+            <div class="ref-file-tabs" id="refFileTabs"></div>
+            <div class="scratch-tools">
+              <button id="refTraceBtn" class="btn-sm btn-ghost hidden" type="button" title="Place this image on the Scratch Paper background so you can write directly on top of it!">🎨 Write On Pic</button>
+              <button id="refZoomOutBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom out image">−</button>
+              <button id="refZoomInBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom in image">+</button>
+              <a id="refOpenPdfLink" class="hidden" target="_blank" rel="noopener" style="text-decoration:none;"><button class="btn-sm btn-primary" type="button">↗ Open PDF</button></a>
+              <button id="refTallBtn" class="btn-sm btn-ghost" type="button" title="Expand or shrink notes viewer">↕ Tall</button>
+              <button id="refHideViewerBtn" class="btn-sm btn-ghost" type="button" title="Hide or show viewer">👁️ Hide</button>
+              <button id="refRemoveBtn" class="btn-sm btn-danger" type="button" title="Remove this file">✕</button>
+            </div>
+          </div>
+          <div id="refViewerBox" class="ref-viewer-box"></div>
+        </div>
+
+        <div id="scratchRefStrip" class="scratch-ref-strip hidden" aria-label="Current Level Processes"></div>
+        <div id="scratchTableWrap" class="scratch-table-wrap" aria-label="Process Table Reference"></div>
+
+        <div class="desk-panel-bar">
+          <div class="scratch-tools">
+            <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
+            <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
+            <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
+            <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+            <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 Erase</button>
+            <label class="size-picker" title="Adjust pencil or eraser size">
+              <span class="size-preview"><span class="size-preview-dot" id="sizePreviewDot"></span></span>
+              <input id="brushSizeSlider" type="range" min="1" max="14" step="1" value="3" aria-label="Pencil or eraser size" />
+              <span id="brushSizeLabel">3px</span>
+            </label>
+          </div>
+          <div class="scratch-tools">
+            <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button" title="Toggle eraser-proof Gantt chart frame">📏 Gantt Box</button>
+            <button id="toggleMoveModeBtn" class="btn-sm btn-ok hidden" type="button" title="Lock Gantt frame while writing, or unlock to move/resize Gantt frame">🔒 Gantt Locked</button>
+            <button id="toolbarAddRowBtn" class="btn-sm btn-gold hidden" type="button" title="Continue Gantt chart on another row below">+ Row</button>
+            <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ Grid</button>
+            <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ Undo</button>
+            <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑 Clear</button>
+          </div>
+        </div>
+
+        <div class="scratch-canvas-wrap paper-grid" id="scratchWrap">
+          <div class="scratch-bg-img-layer hidden" id="scratchBgImgLayer" aria-hidden="true"></div>
+          <div class="gantt-guide-layer hidden" id="ganttGuideLayer" aria-hidden="true">
+            <div class="gantt-guide-box" id="ganttGuideBox"></div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+          <div class="gantt-guide-controls hidden" id="ganttGuideControls">
+            <div class="gantt-guide-bar" id="ganttGuideBar">
+              <div class="gantt-guide-drag" id="ganttGuideDrag" title="Drag Gantt frame anywhere">⠿ Move</div>
+              <button type="button" class="gantt-row-btn" id="ganttAddRowBtn" title="Continue Gantt chart on another row below">+ Row</button>
+              <button type="button" class="gantt-row-btn" id="ganttRemRowBtn" title="Remove bottom Gantt row">− Row</button>
+            </div>
+            <div class="gantt-guide-resize" id="ganttGuideResize" title="Drag to make Gantt frame bigger or smaller">◢</div>
+          </div>
+          <div class="scratch-placeholder" id="scratchPlaceholder">
+            ✏️ Full-page Scratch Notebook!<br />Draw your Gantt chart &amp; scratch math here — tap <strong>➕ Extend Paper</strong> below whenever you need more space!
+          </div>
+        </div>
+
+        <div class="scratch-extend-bar">
+          <span class="scratch-size-meta" id="paperHeightMeta">📄 Paper height: 460px</span>
+          <div class="btn-row">
+            <button id="resetPaperHeightBtn" class="btn-sm btn-ghost hidden" type="button">↺ Compact</button>
+            <button id="extendPaperBtn" class="btn-sm btn-primary" type="button">➕ Extend Paper (+300px)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <!-- ==================== SIMULATOR & COMPARE ==================== -->
     <main id="simulatorView" class="hidden">
       <section class="card" style="margin-bottom: 16px;">
@@ -3422,61 +3569,6 @@
 
   <!-- Printable PDF Notes Sheet (used when Save PDF is tapped) -->
   <div id="pdfNotesSheet" aria-hidden="true"></div>
-
-  <!-- Floating Pop-Up Scratch Paper Sheet -->
-  <div id="scratchSheet" class="scratch-sheet gantt-locked hidden" role="dialog" aria-label="Scratch Paper">
-    <div class="popup-head" id="scratchDragHead">
-      <span class="popup-title">⠿ ✏️ SCRATCH</span>
-      <div class="scratch-tools">
-        <button id="toggleScratchTableBtn" class="btn-sm btn-ghost" type="button" title="Show full Process Table inside Scratch Paper">📊 Table</button>
-        <button id="maxScratchBtn" class="btn-sm btn-ghost" type="button" title="Switch Scratch Paper size: Small / Med / Full">▫ SIZE</button>
-        <button id="switchToCalcBtn" class="btn-sm btn-gold" type="button" title="Toggle Calculator alongside Scratch Paper">🧮 CALC</button>
-        <button id="closeScratchBtn" class="btn-sm btn-danger" type="button">✕ DONE</button>
-      </div>
-    </div>
-    <div id="scratchRefStrip" class="scratch-ref-strip" aria-label="Current Level Processes"></div>
-    <div id="scratchTableWrap" class="scratch-table-wrap hidden" aria-label="Process Table Reference"></div>
-    <div class="desk-panel-bar">
-      <div class="scratch-tools">
-        <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
-        <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
-        <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
-        <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
-        <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 ERASE</button>
-        <label class="size-picker" title="Adjust pencil or eraser size">
-          <span class="size-preview"><span class="size-preview-dot" id="sizePreviewDot"></span></span>
-          <input id="brushSizeSlider" type="range" min="1" max="14" step="1" value="3" aria-label="Pencil or eraser size" />
-          <span id="brushSizeLabel">3px</span>
-        </label>
-      </div>
-      <div class="scratch-tools">
-        <button id="stampGanttBtn" class="btn-sm btn-ghost" type="button" title="Toggle locked Gantt chart frame (won't be erased by eraser)">📏 GANTT BOX</button>
-        <button id="toggleMoveModeBtn" class="btn-sm btn-ok hidden" type="button" title="Lock Gantt frame while writing, or unlock to move/resize Gantt frame">🔒 Gantt Locked</button>
-        <button id="toolbarAddRowBtn" class="btn-sm btn-gold hidden" type="button" title="Add another Gantt row underneath">+ Row</button>
-        <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ GRID</button>
-        <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ UNDO</button>
-        <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑 CLEAR</button>
-      </div>
-    </div>
-    <div class="scratch-canvas-wrap paper-grid" id="scratchWrap">
-      <div class="gantt-guide-layer hidden" id="ganttGuideLayer" aria-hidden="true">
-        <div class="gantt-guide-box" id="ganttGuideBox"></div>
-      </div>
-      <canvas id="scratchCanvas"></canvas>
-      <div class="gantt-guide-controls hidden" id="ganttGuideControls">
-        <div class="gantt-guide-bar" id="ganttGuideBar">
-          <div class="gantt-guide-drag" id="ganttGuideDrag" title="Drag Gantt frame anywhere">⠿ Move</div>
-          <button type="button" class="gantt-row-btn" id="ganttAddRowBtn" title="Continue Gantt chart on another row below">+ Row</button>
-          <button type="button" class="gantt-row-btn" id="ganttRemRowBtn" title="Remove bottom Gantt row">− Row</button>
-        </div>
-        <div class="gantt-guide-resize" id="ganttGuideResize" title="Drag to make Gantt frame bigger or smaller">◢</div>
-      </div>
-      <div class="scratch-placeholder" id="scratchPlaceholder">
-        ✏️ Sketch your Gantt chart or scratch work here!<br />Drag the top bar to move · Drag ◢ corner or tap ⛶ FULL to resize!
-      </div>
-    </div>
-    <div class="resize-handle" id="scratchResize" title="Drag to resize" aria-label="Resize Scratch Paper">◢</div>
-  </div>
 
   <!-- Non-Blocking Floating Pocket Calculator -->
   <div id="calcPopup" class="calc-popup hidden" role="dialog" aria-label="Quick Calculator">
@@ -3687,9 +3779,12 @@
       const toastEl = $("#toast");
 
       const tabPractice = $("#tabPractice");
+      const tabScratch = $("#tabScratch");
       const tabSimulator = $("#tabSimulator");
       const practiceView = $("#practiceView");
+      const scratchView = $("#scratchView");
       const simulatorView = $("#simulatorView");
+      const tabInkDot = $("#tabInkDot");
 
       const algoSelect = $("#algoSelect");
       const algoPill = $("#algoPill");
@@ -5511,21 +5606,38 @@
         for (const p of list) addSimRow(p.at, p.bt, p.priority || 2);
       }
 
-      // ==================== EVENTS ====================
+      // ==================== MODE TABS ====================
+      function switchMainTab(mode) {
+        tabPractice.classList.toggle("active", mode === "practice");
+        tabScratch.classList.toggle("active", mode === "scratch");
+        tabSimulator.classList.toggle("active", mode === "simulator");
+
+        practiceView.classList.toggle("hidden", mode !== "practice");
+        scratchView.classList.toggle("hidden", mode !== "scratch");
+        simulatorView.classList.toggle("hidden", mode !== "simulator");
+
+        fabScratch.classList.toggle("is-open", mode === "scratch");
+        fabScratch.childNodes[0].textContent = mode === "scratch" ? "🕹 PRACTICE" : "✏️ SCRATCH";
+
+        if (mode === "scratch") {
+          updateScratchRefStrip();
+          requestAnimationFrame(resizeScratchCanvas);
+        }
+      }
+
       tabPractice.addEventListener("click", () => {
         playSfx("click");
-        tabPractice.classList.add("active");
-        tabSimulator.classList.remove("active");
-        practiceView.classList.remove("hidden");
-        simulatorView.classList.add("hidden");
+        switchMainTab("practice");
+      });
+
+      tabScratch.addEventListener("click", () => {
+        playSfx("click");
+        switchMainTab("scratch");
       });
 
       tabSimulator.addEventListener("click", () => {
         playSfx("click");
-        tabSimulator.classList.add("active");
-        tabPractice.classList.remove("active");
-        simulatorView.classList.remove("hidden");
-        practiceView.classList.add("hidden");
+        switchMainTab("simulator");
       });
 
       algoSelect.addEventListener("change", () => {
@@ -5860,33 +5972,49 @@
         if (e.target === installModal) installModal.classList.add("hidden");
       });
 
-      // ==================== POP-UP SCRATCH PAPER & POCKET CALC ====================
-      const scratchSheet = $("#scratchSheet");
+      // ==================== FULL-TAB SCRATCH NOTEBOOK & POCKET CALC ====================
+      const scratchNotebook = $("#scratchNotebook");
       const calcPopup = $("#calcPopup");
       const scratchRefStrip = $("#scratchRefStrip");
       const scratchTableWrap = $("#scratchTableWrap");
       const toggleScratchTableBtn = $("#toggleScratchTableBtn");
       const toggleMoveModeBtn = $("#toggleMoveModeBtn");
       const toolbarAddRowBtn = $("#toolbarAddRowBtn");
-      const closeScratchBtn = $("#closeScratchBtn");
+      const backToPracticeBtn = $("#backToPracticeBtn");
+      const scratchPdfBtn = $("#scratchPdfBtn");
+      const uploadRefBtn = $("#uploadRefBtn");
+      const refFileInput = $("#refFileInput");
+      const refNotesPanel = $("#refNotesPanel");
+      const refFileTabs = $("#refFileTabs");
+      const refViewerBox = $("#refViewerBox");
+      const refTraceBtn = $("#refTraceBtn");
+      const refZoomOutBtn = $("#refZoomOutBtn");
+      const refZoomInBtn = $("#refZoomInBtn");
+      const refOpenPdfLink = $("#refOpenPdfLink");
+      const refTallBtn = $("#refTallBtn");
+      const refHideViewerBtn = $("#refHideViewerBtn");
+      const refRemoveBtn = $("#refRemoveBtn");
+      const scratchBgImgLayer = $("#scratchBgImgLayer");
+      const extendPaperBtn = $("#extendPaperBtn");
+      const resetPaperHeightBtn = $("#resetPaperHeightBtn");
+      const paperHeightMeta = $("#paperHeightMeta");
       const closeCalcBtn = $("#closeCalcBtn");
-      const switchToCalcBtn = $("#switchToCalcBtn");
       const switchToScratchBtn = $("#switchToScratchBtn");
       const fabScratch = $("#fabScratch");
       const fabCalc = $("#fabCalc");
       const inkBadge = $("#inkBadge");
       const calcPaste = $("#calcPaste");
-      const maxScratchBtn = $("#maxScratchBtn");
       const bigCalcBtn = $("#bigCalcBtn");
 
-      let showScratch = false;
       let showCalc = false;
-      let showScratchTable = false;
+      let showScratchTable = true;
       let scratchMoveMode = false;
+      let paperHeight = 460;
       let lastFocusedAnswerInput = null;
+      calcPopup.style.zIndex = "58";
 
       function syncScratchMoveMode() {
-        scratchSheet.classList.toggle("gantt-locked", !scratchMoveMode);
+        scratchNotebook.classList.toggle("gantt-locked", !scratchMoveMode);
         toggleMoveModeBtn.textContent = scratchMoveMode ? "✋ Move Gantt" : "🔒 Gantt Locked";
         toggleMoveModeBtn.classList.toggle("btn-primary", scratchMoveMode);
         toggleMoveModeBtn.classList.toggle("btn-ok", !scratchMoveMode);
@@ -5899,15 +6027,9 @@
         showToast(scratchMoveMode ? "✋ Gantt Box unlocked — drag ⠿ Move or ◢ to resize!" : "🔒 Gantt Box locked — draw freely without moving it!");
       });
       syncScratchMoveMode();
-      // Keep Scratch Paper at z-index 55 and Calculator at z-index 58 so Calculator always stays accessible while writing!
-      scratchSheet.style.zIndex = "55";
-      calcPopup.style.zIndex = "58";
 
-      function bringToFront() {}
-
-      // Helper: Make any floating popup draggable by its header & resizable by its corner handle
       function makeDraggableAndResizable(panel, dragHandle, resizeHandle, opts = {}) {
-        const { minW = 260, minH = 240, onResize = null, resizeHeight = true } = opts;
+        const { minW = 195, minH = 220, onResize = null, resizeHeight = false } = opts;
 
         function pinToCoords() {
           const r = panel.getBoundingClientRect();
@@ -5924,16 +6046,13 @@
           const maxL = Math.max(4, window.innerWidth - Math.min(r.width, 80));
           const minL = Math.min(4, -(r.width - 80));
           const maxT = Math.max(4, window.innerHeight - 54);
-          const clampedL = Math.max(minL, Math.min(maxL, r.left));
-          const clampedT = Math.max(4, Math.min(maxT, r.top));
-          panel.style.left = clampedL + "px";
-          panel.style.top = clampedT + "px";
+          panel.style.left = Math.max(minL, Math.min(maxL, r.left)) + "px";
+          panel.style.top = Math.max(4, Math.min(maxT, r.top)) + "px";
         }
 
         let dragState = null;
         dragHandle.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button")) return;
-          if (panel.classList.contains("is-max")) return;
           e.preventDefault();
           dragHandle.setPointerCapture(e.pointerId);
           const r = pinToCoords();
@@ -5966,11 +6085,6 @@
           resizeHandle.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             e.stopPropagation();
-            if (panel.classList.contains("is-max") || panel.classList.contains("is-small")) {
-              panel.classList.remove("is-max", "is-small");
-              scratchSizeMode = 1;
-              if (maxScratchBtn) maxScratchBtn.textContent = "▫ SMALL";
-            }
             if (panel.classList.contains("is-big") || panel.classList.contains("is-mini")) {
               panel.classList.remove("is-big", "is-mini");
               calcSizeMode = 1;
@@ -6009,22 +6123,6 @@
           }
         });
       }
-
-      // 3-step size cycling for phone/tablet convenience:
-      // Scratch Paper: Med (1) -> Small (0) -> Full (2) -> Med (1)
-      let scratchSizeMode = 1;
-      maxScratchBtn.textContent = "▫ SMALL";
-      maxScratchBtn.addEventListener("click", () => {
-        playSfx("click");
-        scratchSizeMode = scratchSizeMode === 1 ? 0 : scratchSizeMode === 0 ? 2 : 1;
-        scratchSheet.style.width = "";
-        scratchSheet.style.height = "";
-        scratchSheet.classList.toggle("is-small", scratchSizeMode === 0);
-        scratchSheet.classList.toggle("is-max", scratchSizeMode === 2);
-        maxScratchBtn.textContent =
-          scratchSizeMode === 0 ? "⛶ FULL" : scratchSizeMode === 2 ? "⬜ MED" : "▫ SMALL";
-        requestAnimationFrame(resizeScratchCanvas);
-      });
 
       // Calculator: Med (1) -> Mini (0) -> Big (2) -> Med (1)
       let calcSizeMode = 1;
@@ -6095,42 +6193,203 @@
         toggleScratchTableBtn.classList.toggle("btn-primary", showScratchTable);
         toggleScratchTableBtn.classList.toggle("btn-ghost", !showScratchTable);
         if (showScratchTable) updateScratchRefStrip();
-        requestAnimationFrame(resizeScratchCanvas);
+      });
+
+      backToPracticeBtn.addEventListener("click", () => {
+        playSfx("click");
+        switchMainTab("practice");
+      });
+
+      scratchPdfBtn.addEventListener("click", () => exportPdfNotes("practice"));
+
+      // ==================== USER REFERENCE NOTES (IMAGES & PDFS) ====================
+      let refFiles = []; // { id, name, type: 'image'|'pdf', url, imgEl? }
+      let activeRefIdx = -1;
+      let refImgZoom = 100;
+      let refViewerHidden = false;
+      let tracedImgId = null;
+
+      function syncTracedBgImage() {
+        const traced = refFiles.find((f) => f.id === tracedImgId && f.type === "image");
+        if (traced) {
+          scratchBgImgLayer.innerHTML = `<img src="${traced.url}" alt="${escapeHtmlSafe(traced.name)}" />`;
+          scratchBgImgLayer.classList.remove("hidden");
+        } else {
+          tracedImgId = null;
+          scratchBgImgLayer.innerHTML = "";
+          scratchBgImgLayer.classList.add("hidden");
+        }
+        const active = refFiles[activeRefIdx];
+        const isTraced = Boolean(active && active.id === tracedImgId);
+        refTraceBtn.classList.toggle("btn-primary", isTraced);
+        refTraceBtn.classList.toggle("btn-ghost", !isTraced);
+        refTraceBtn.textContent = isTraced ? "🎨 On Paper ✔" : "🎨 Write On Pic";
+        redrawScratch();
+      }
+
+      function renderRefNotes() {
+        if (refFiles.length === 0) {
+          refNotesPanel.classList.add("hidden");
+          activeRefIdx = -1;
+          tracedImgId = null;
+          syncTracedBgImage();
+          return;
+        }
+        if (activeRefIdx < 0 || activeRefIdx >= refFiles.length) activeRefIdx = refFiles.length - 1;
+        refNotesPanel.classList.remove("hidden");
+
+        refFileTabs.innerHTML = "";
+        refFiles.forEach((f, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ref-file-chip" + (idx === activeRefIdx ? " active" : "");
+          const shortName = f.name.length > 20 ? f.name.slice(0, 17) + "…" : f.name;
+          btn.textContent = `${f.type === "pdf" ? "📕" : "🖼️"} ${shortName}`;
+          btn.title = f.name;
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            activeRefIdx = idx;
+            refImgZoom = 100;
+            refViewerHidden = false;
+            renderRefNotes();
+          });
+          refFileTabs.appendChild(btn);
+        });
+
+        const cur = refFiles[activeRefIdx];
+        const isImg = cur.type === "image";
+        refTraceBtn.classList.toggle("hidden", !isImg);
+        refZoomOutBtn.classList.toggle("hidden", !isImg);
+        refZoomInBtn.classList.toggle("hidden", !isImg);
+        refOpenPdfLink.classList.toggle("hidden", isImg);
+        if (!isImg) refOpenPdfLink.href = cur.url;
+
+        refViewerBox.classList.toggle("hidden", refViewerHidden);
+        refHideViewerBtn.textContent = refViewerHidden ? "👁️ Show" : "👁️ Hide";
+
+        if (!refViewerHidden) {
+          if (isImg) {
+            refViewerBox.innerHTML = `<img class="ref-viewer-img" src="${cur.url}" alt="${escapeHtmlSafe(cur.name)}" style="width:${refImgZoom}%" />`;
+          } else {
+            refViewerBox.innerHTML = `<iframe class="ref-viewer-pdf" src="${cur.url}" title="${escapeHtmlSafe(cur.name)}"></iframe>`;
+          }
+        }
+        syncTracedBgImage();
+      }
+
+      uploadRefBtn.addEventListener("click", () => {
+        playSfx("click");
+        refFileInput.value = "";
+        refFileInput.click();
+      });
+
+      refFileInput.addEventListener("change", () => {
+        const files = Array.from(refFileInput.files || []);
+        if (!files.length) return;
+        let added = 0;
+        for (const file of files) {
+          const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+          const isImg = file.type.startsWith("image/");
+          if (!isPdf && !isImg) continue;
+          const url = URL.createObjectURL(file);
+          const entry = {
+            id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            name: file.name,
+            type: isPdf ? "pdf" : "image",
+            url,
+            imgEl: null
+          };
+          if (isImg) {
+            const img = new Image();
+            img.src = url;
+            entry.imgEl = img;
+          }
+          refFiles.push(entry);
+          activeRefIdx = refFiles.length - 1;
+          added++;
+        }
+        if (added > 0) {
+          playSfx("add");
+          refViewerHidden = false;
+          refImgZoom = 100;
+          renderRefNotes();
+          showToast(`📎 Loaded ${added} reference file${added === 1 ? "" : "s"}!`);
+        } else {
+          showToast("⚠️ Please pick an image (PNG/JPG) or PDF file.");
+        }
+      });
+
+      refTraceBtn.addEventListener("click", () => {
+        const cur = refFiles[activeRefIdx];
+        if (!cur || cur.type !== "image") return;
+        playSfx("add");
+        tracedImgId = tracedImgId === cur.id ? null : cur.id;
+        if (tracedImgId) {
+          refViewerHidden = true;
+          renderRefNotes();
+          showToast("🎨 Pic placed on paper — draw & highlight right on top of it!");
+        } else {
+          refViewerHidden = false;
+          renderRefNotes();
+        }
+      });
+
+      refZoomInBtn.addEventListener("click", () => {
+        playSfx("click");
+        refImgZoom = Math.min(220, refImgZoom + 20);
+        const img = refViewerBox.querySelector(".ref-viewer-img");
+        if (img) img.style.width = refImgZoom + "%";
+      });
+
+      refZoomOutBtn.addEventListener("click", () => {
+        playSfx("click");
+        refImgZoom = Math.max(50, refImgZoom - 20);
+        const img = refViewerBox.querySelector(".ref-viewer-img");
+        if (img) img.style.width = refImgZoom + "%";
+      });
+
+      refTallBtn.addEventListener("click", () => {
+        playSfx("click");
+        const tall = refViewerBox.classList.toggle("is-tall");
+        refTallBtn.textContent = tall ? "↕ Short" : "↕ Tall";
+      });
+
+      refHideViewerBtn.addEventListener("click", () => {
+        playSfx("click");
+        refViewerHidden = !refViewerHidden;
+        renderRefNotes();
+      });
+
+      refRemoveBtn.addEventListener("click", () => {
+        if (activeRefIdx < 0 || !refFiles[activeRefIdx]) return;
+        playSfx("click");
+        const [removed] = refFiles.splice(activeRefIdx, 1);
+        if (removed && removed.url) {
+          try { URL.revokeObjectURL(removed.url); } catch (e) {}
+        }
+        if (removed && removed.id === tracedImgId) tracedImgId = null;
+        activeRefIdx = Math.min(activeRefIdx, refFiles.length - 1);
+        renderRefNotes();
       });
 
       function syncPopups() {
-        scratchSheet.classList.toggle("hidden", !showScratch);
         calcPopup.classList.toggle("hidden", !showCalc);
-        fabScratch.classList.toggle("is-open", showScratch);
         fabCalc.classList.toggle("is-open", showCalc);
-        switchToCalcBtn.classList.toggle("btn-primary", showCalc);
-        switchToCalcBtn.classList.toggle("btn-gold", !showCalc);
-        switchToScratchBtn.classList.toggle("btn-primary", showScratch);
-        switchToScratchBtn.classList.toggle("btn-gold", !showScratch);
-
-        if (showScratch) {
-          updateScratchRefStrip();
-          requestAnimationFrame(resizeScratchCanvas);
-        }
       }
 
       fabScratch.addEventListener("click", () => {
         playSfx("click");
-        showScratch = !showScratch;
-        if (showScratch) bringToFront(scratchSheet);
-        syncPopups();
+        if (scratchView.classList.contains("hidden")) {
+          switchMainTab("scratch");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          switchMainTab("practice");
+        }
       });
 
       fabCalc.addEventListener("click", () => {
         playSfx("click");
         showCalc = !showCalc;
-        if (showCalc) bringToFront(calcPopup);
-        syncPopups();
-      });
-
-      closeScratchBtn.addEventListener("click", () => {
-        playSfx("click");
-        showScratch = false;
         syncPopups();
       });
 
@@ -6140,24 +6399,15 @@
         syncPopups();
       });
 
-      switchToCalcBtn.addEventListener("click", () => {
-        playSfx("click");
-        showCalc = !showCalc;
-        if (showCalc) bringToFront(calcPopup);
-        syncPopups();
-      });
-
       switchToScratchBtn.addEventListener("click", () => {
         playSfx("click");
-        showScratch = !showScratch;
-        if (showScratch) bringToFront(scratchSheet);
-        syncPopups();
+        switchMainTab("scratch");
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          if (showScratch) { showScratch = false; syncPopups(); }
-          if (showCalc) { showCalc = false; syncPopups(); }
+        if (e.key === "Escape" && showCalc) {
+          showCalc = false;
+          syncPopups();
         }
       });
 
@@ -6183,9 +6433,35 @@
       const undoScratchBtn = $("#undoScratchBtn");
       const clearScratchBtn = $("#clearScratchBtn");
 
-      // Normalized (0..1) rect + row count (1..4) for multi-row draggable & resizable Gantt Guide
-      const ganttRect = { x: 0.04, y: 0.22, w: 0.92, h: 0.34 };
+      // Gantt Guide position uses normalized x/w (0..1) and pixel y/h so extending paper NEVER stretches it!
+      const ganttRect = { x: 0.04, yPx: 38, w: 0.92, hPx: 88 };
       let ganttGuideRows = 1;
+
+      function syncPaperHeight() {
+        scratchWrap.style.height = paperHeight + "px";
+        paperHeightMeta.textContent = `📄 Paper height: ${paperHeight}px`;
+        resetPaperHeightBtn.classList.toggle("hidden", paperHeight <= 460);
+        extendPaperBtn.textContent = paperHeight >= 2260 ? "Max Length" : "➕ Extend Paper (+300px)";
+        requestAnimationFrame(resizeScratchCanvas);
+      }
+
+      extendPaperBtn.addEventListener("click", () => {
+        playSfx("add");
+        if (paperHeight >= 2260) {
+          showToast("Max notebook length reached!");
+          return;
+        }
+        paperHeight = Math.min(2260, paperHeight + 300);
+        syncPaperHeight();
+        showToast(`📄 Paper extended to ${paperHeight}px!`);
+      });
+
+      resetPaperHeightBtn.addEventListener("click", () => {
+        playSfx("click");
+        paperHeight = 460;
+        if (ganttRect.yPx + ganttRect.hPx > paperHeight - 20) ganttRect.yPx = 38;
+        syncPaperHeight();
+      });
 
       function renderGanttGuideRows() {
         ganttGuideBox.innerHTML = "";
@@ -6196,17 +6472,16 @@
           ganttGuideBox.appendChild(rowDiv);
         }
         ganttRemRowBtn.classList.toggle("hidden", ganttGuideRows <= 1);
-        ganttAddRowBtn.textContent = ganttGuideRows >= 4 ? "MAX 4" : `+ Row (${ganttGuideRows})`;
+        ganttAddRowBtn.textContent = ganttGuideRows >= 6 ? "MAX 6" : `+ Row (${ganttGuideRows})`;
       }
 
       function syncGanttGuideBox() {
         const cw = scratchWrap.clientWidth || 1;
-        const ch = scratchWrap.clientHeight || 1;
         const leftPx = Math.round(ganttRect.x * cw);
-        const topPx = Math.round(ganttRect.y * ch);
+        const topPx = Math.round(ganttRect.yPx);
         const widthPx = Math.max(90, Math.round(ganttRect.w * cw));
-        const minH = ganttGuideRows * 48 + (ganttGuideRows - 1) * 24;
-        const heightPx = Math.max(minH, Math.round(ganttRect.h * ch));
+        const minH = ganttGuideRows * 56 + (ganttGuideRows - 1) * 24;
+        const heightPx = Math.max(minH, Math.round(ganttRect.hPx));
 
         ganttGuideBox.style.left = leftPx + "px";
         ganttGuideBox.style.top = topPx + "px";
@@ -6221,13 +6496,17 @@
 
       function addGanttGuideRow() {
         playSfx("add");
-        if (ganttGuideRows >= 4) {
-          showToast("Max 4 Gantt rows!");
+        if (ganttGuideRows >= 6) {
+          showToast("Max 6 Gantt rows!");
           return;
         }
         ganttGuideRows += 1;
-        ganttRect.h = Math.min(0.84, round2(ganttRect.h + 0.24));
-        if (ganttRect.y + ganttRect.h > 0.94) ganttRect.y = Math.max(0.08, round2(0.94 - ganttRect.h));
+        ganttRect.hPx += 86;
+        // Auto-extend paper if the new Gantt row goes near the bottom!
+        if (ganttRect.yPx + ganttRect.hPx + 60 > paperHeight) {
+          paperHeight = Math.min(2260, ganttRect.yPx + ganttRect.hPx + 140);
+          syncPaperHeight();
+        }
         renderGanttGuideRows();
         syncGanttGuideBox();
       }
@@ -6243,7 +6522,7 @@
         playSfx("click");
         if (ganttGuideRows <= 1) return;
         ganttGuideRows -= 1;
-        ganttRect.h = Math.max(0.28, round2(ganttRect.h - 0.22));
+        ganttRect.hPx = Math.max(80, ganttRect.hPx - 86);
         renderGanttGuideRows();
         syncGanttGuideBox();
       });
@@ -6255,7 +6534,7 @@
         e.preventDefault();
         e.stopPropagation();
         ganttGuideDrag.setPointerCapture(e.pointerId);
-        gDrag = { sx: e.clientX, sy: e.clientY, ox: ganttRect.x, oy: ganttRect.y };
+        gDrag = { sx: e.clientX, sy: e.clientY, ox: ganttRect.x, oy: ganttRect.yPx };
       });
       ganttGuideDrag.addEventListener("pointermove", (e) => {
         if (!gDrag) return;
@@ -6263,7 +6542,7 @@
         const cw = Math.max(1, scratchWrap.clientWidth);
         const ch = Math.max(1, scratchWrap.clientHeight);
         ganttRect.x = Math.max(0.01, Math.min(0.99 - ganttRect.w, gDrag.ox + (e.clientX - gDrag.sx) / cw));
-        ganttRect.y = Math.max(0.08, Math.min(0.95 - ganttRect.h, gDrag.oy + (e.clientY - gDrag.sy) / ch));
+        ganttRect.yPx = Math.max(28, Math.min(ch - ganttRect.hPx - 20, gDrag.oy + (e.clientY - gDrag.sy)));
         syncGanttGuideBox();
       });
       const endGDrag = (e) => {
@@ -6280,15 +6559,16 @@
         e.preventDefault();
         e.stopPropagation();
         ganttGuideResize.setPointerCapture(e.pointerId);
-        gRes = { sx: e.clientX, sy: e.clientY, ow: ganttRect.w, oh: ganttRect.h };
+        gRes = { sx: e.clientX, sy: e.clientY, ow: ganttRect.w, oh: ganttRect.hPx };
       });
       ganttGuideResize.addEventListener("pointermove", (e) => {
         if (!gRes) return;
         e.preventDefault();
         const cw = Math.max(1, scratchWrap.clientWidth);
         const ch = Math.max(1, scratchWrap.clientHeight);
+        const minH = ganttGuideRows * 56 + (ganttGuideRows - 1) * 24;
         ganttRect.w = Math.max(0.22, Math.min(0.98 - ganttRect.x, gRes.ow + (e.clientX - gRes.sx) / cw));
-        ganttRect.h = Math.max(0.18, Math.min(0.92 - ganttRect.y, gRes.oh + (e.clientY - gRes.sy) / ch));
+        ganttRect.hPx = Math.max(minH, Math.min(ch - ganttRect.yPx - 20, gRes.oh + (e.clientY - gRes.sy)));
         syncGanttGuideBox();
       });
       const endGRes = (e) => {
@@ -6354,8 +6634,10 @@
         const w = scratchWrap.clientWidth;
         const h = scratchWrap.clientHeight;
         ctx.clearRect(0, 0, w, h);
-        scratchPlaceholder.classList.toggle("hidden", strokes.length > 0 || showGanttGuide);
-        inkBadge.classList.toggle("hidden", strokes.length === 0 && !showGanttGuide);
+        const hasNotes = strokes.length > 0 || showGanttGuide || Boolean(tracedImgId);
+        scratchPlaceholder.classList.toggle("hidden", hasNotes);
+        inkBadge.classList.toggle("hidden", !hasNotes);
+        tabInkDot.classList.toggle("hidden", !hasNotes);
 
         for (const s of strokes) {
           if (!s.points || s.points.length === 0) continue;
@@ -6372,30 +6654,31 @@
           }
           ctx.beginPath();
           const p0 = s.points[0];
-          ctx.moveTo(p0.x * w, p0.y * h);
+          ctx.moveTo(p0.x * w, p0.yPx);
           if (s.points.length === 1) {
-            ctx.lineTo(p0.x * w + 0.1, p0.y * h + 0.1);
+            ctx.lineTo(p0.x * w + 0.1, p0.yPx + 0.1);
           } else {
             for (let i = 1; i < s.points.length; i++) {
               const prev = s.points[i - 1];
               const curr = s.points[i];
               const midX = ((prev.x + curr.x) / 2) * w;
-              const midY = ((prev.y + curr.y) / 2) * h;
-              ctx.quadraticCurveTo(prev.x * w, prev.y * h, midX, midY);
+              const midY = (prev.yPx + curr.yPx) / 2;
+              ctx.quadraticCurveTo(prev.x * w, prev.yPx, midX, midY);
             }
             const last = s.points[s.points.length - 1];
-            ctx.lineTo(last.x * w, last.y * h);
+            ctx.lineTo(last.x * w, last.yPx);
           }
           ctx.stroke();
           ctx.restore();
         }
       }
 
+      // Store x normalized (0..1) and y in pixels (yPx) so extending paper below never stretches old handwriting!
       function getNormPoint(e) {
         const rect = scratchCanvas.getBoundingClientRect();
         return {
           x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
-          y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+          yPx: Math.max(0, Math.min(rect.height, e.clientY - rect.top))
         };
       }
 
@@ -6496,14 +6779,7 @@
       });
 
       window.addEventListener("resize", () => {
-        if (showScratch) resizeScratchCanvas();
-      });
-
-      makeDraggableAndResizable(scratchSheet, $("#scratchDragHead"), $("#scratchResize"), {
-        minW: 210,
-        minH: 185,
-        resizeHeight: true,
-        onResize: resizeScratchCanvas
+        if (!scratchView.classList.contains("hidden")) resizeScratchCanvas();
       });
 
       makeDraggableAndResizable(calcPopup, $("#calcDragHead"), $("#calcResize"), {
@@ -6692,28 +6968,40 @@
       const pdfNotesSheet = $("#pdfNotesSheet");
 
       function captureScratchDataUrl() {
-        if (!strokes.length && !showGanttGuide) return null;
+        const traced = refFiles.find((f) => f.id === tracedImgId && f.type === "image");
+        if (!strokes.length && !showGanttGuide && !traced) return null;
         try {
-          const w = Math.max(600, scratchWrap.clientWidth || 640);
-          const h = Math.max(240, scratchWrap.clientHeight || 260);
+          const w = Math.max(640, scratchWrap.clientWidth || 720);
+          const h = Math.max(300, paperHeight || 460);
           const tmp = document.createElement("canvas");
           tmp.width = w;
           tmp.height = h;
           const tctx = tmp.getContext("2d");
           tctx.fillStyle = "#fffdf7";
           tctx.fillRect(0, 0, w, h);
-          // Subtle grid
           tctx.strokeStyle = "rgba(230,65,127,0.12)";
           tctx.lineWidth = 1;
           for (let gx = 0; gx < w; gx += 20) { tctx.beginPath(); tctx.moveTo(gx, 0); tctx.lineTo(gx, h); tctx.stroke(); }
           for (let gy = 0; gy < h; gy += 20) { tctx.beginPath(); tctx.moveTo(0, gy); tctx.lineTo(w, gy); tctx.stroke(); }
+          if (traced && traced.imgEl && traced.imgEl.complete && traced.imgEl.naturalWidth > 0) {
+            const pad = 8;
+            const maxW = w - pad * 2;
+            const maxH = h - pad * 2;
+            const ratio = Math.min(maxW / traced.imgEl.naturalWidth, maxH / traced.imgEl.naturalHeight);
+            const dw = traced.imgEl.naturalWidth * ratio;
+            const dh = traced.imgEl.naturalHeight * ratio;
+            tctx.save();
+            tctx.globalAlpha = 0.85;
+            tctx.drawImage(traced.imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            tctx.restore();
+          }
           if (showGanttGuide) {
             const gx = Math.round(ganttRect.x * w);
-            const gy = Math.round(ganttRect.y * h);
+            const gy = Math.round(ganttRect.yPx);
             const gw = Math.round(ganttRect.w * w);
-            const gh = Math.round(ganttRect.h * h);
-            const gap = 22;
-            const rowH = Math.max(32, Math.floor((gh - gap * (ganttGuideRows - 1)) / ganttGuideRows));
+            const gh = Math.max(ganttGuideRows * 56 + (ganttGuideRows - 1) * 24, Math.round(ganttRect.hPx));
+            const gap = 24;
+            const rowH = Math.max(36, Math.floor((gh - gap * (ganttGuideRows - 1)) / ganttGuideRows));
             tctx.strokeStyle = "rgba(134,73,107,0.82)";
             tctx.lineWidth = 2.5;
             tctx.fillStyle = "#86496b";
@@ -6724,7 +7012,6 @@
               tctx.fillText(r === 0 ? "0" : "↪", gx - 2, ry + rowH + 15);
             }
           }
-          // Replay handwritten strokes onto temp canvas
           for (const s of strokes) {
             if (!s.points || !s.points.length) continue;
             tctx.save();
@@ -6733,13 +7020,13 @@
             tctx.lineWidth = s.width;
             tctx.strokeStyle = s.eraser ? "#fffdf7" : s.color;
             tctx.beginPath();
-            tctx.moveTo(s.points[0].x * w, s.points[0].y * h);
+            tctx.moveTo(s.points[0].x * w, s.points[0].yPx);
             for (let i = 1; i < s.points.length; i++) {
               const prev = s.points[i - 1], curr = s.points[i];
-              tctx.quadraticCurveTo(prev.x * w, prev.y * h, ((prev.x + curr.x) / 2) * w, ((prev.y + curr.y) / 2) * h);
+              tctx.quadraticCurveTo(prev.x * w, prev.yPx, ((prev.x + curr.x) / 2) * w, (prev.yPx + curr.yPx) / 2);
             }
             const last = s.points[s.points.length - 1];
-            tctx.lineTo(last.x * w, last.y * h);
+            tctx.lineTo(last.x * w, last.yPx);
             tctx.stroke();
             tctx.restore();
           }
