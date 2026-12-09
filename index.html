@@ -3910,11 +3910,14 @@
         <!-- Apple Notes Top Navigation Bar (Pop-Up & Full-View!) -->
         <div class="apple-nav-bar" id="notesNavDragBar">
           <div class="scratch-tools">
-            <button id="backToPracticeBtn" class="apple-back-btn" type="button" title="Back / Close Notes">‹ Back</button>
-            <button id="notesExpandToggleBtn" class="btn-sm btn-ghost" type="button" title="Switch between Floating Pop-Up and Full-Screen Notes">⛶ Full View</button>
+            <button id="backToPracticeBtn" class="apple-back-btn" type="button" title="Back / Close Notes">‹
+              Back</button>
+            <button id="notesExpandToggleBtn" class="btn-sm btn-ghost" type="button"
+              title="Switch between Floating Pop-Up and Full-Screen Notes">⛶ Full View</button>
           </div>
           <div class="scratch-tools">
-            <button id="notesOpenCalcBtn" class="btn-sm btn-gold" type="button" title="Open Pocket Calculator">🧮 Calc</button>
+            <button id="notesOpenCalcBtn" class="btn-sm btn-gold" type="button" title="Open Pocket Calculator">🧮
+              Calc</button>
             <button id="uploadRefBtn" class="btn-sm btn-ghost" type="button"
               title="Open your own PDF notes or screenshot/picture">📎 Pic / PDF</button>
             <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
@@ -3943,12 +3946,14 @@
           <div class="ref-notes-bar" id="refNotesDragBar">
             <div class="ref-file-tabs" id="refFileTabs"></div>
             <div class="scratch-tools">
-              <button id="refFloatBtn" class="btn-sm btn-gold" type="button" title="Undock to drag & resize this Pic/PDF anywhere on screen">📌 Float</button>
+              <button id="refFloatBtn" class="btn-sm btn-gold" type="button"
+                title="Undock to drag & resize this Pic/PDF anywhere on screen">📌 Float</button>
               <button id="refTraceBtn" class="btn-sm btn-ghost hidden" type="button"
                 title="Place this image on the Scratch Paper background so you can write directly on top of it!">🎨
                 Write On Pic</button>
               <button id="refMovePicBtn" class="btn-sm btn-ok hidden" type="button"
-                title="Lock picture while drawing, or unlock to drag & resize picture on the paper">🔒 Pic Locked</button>
+                title="Lock picture while drawing, or unlock to drag & resize picture on the paper">🔒 Pic
+                Locked</button>
               <button id="refZoomOutBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom out image">−</button>
               <button id="refZoomInBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom in image">+</button>
               <a id="refOpenPdfLink" class="hidden" target="_blank" rel="noopener" style="text-decoration:none;"><button
@@ -3961,7 +3966,8 @@
             </div>
           </div>
           <div id="refViewerBox" class="ref-viewer-box"></div>
-          <div class="resize-handle ref-float-resize" id="refFloatResize" title="Drag to resize Pic/PDF window" aria-label="Resize Reference Window">◢</div>
+          <div class="resize-handle ref-float-resize" id="refFloatResize" title="Drag to resize Pic/PDF window"
+            aria-label="Resize Reference Window">◢</div>
         </div>
 
         <div id="scratchRefStrip" class="scratch-ref-strip hidden" aria-label="Current Level Processes"></div>
@@ -4050,7 +4056,8 @@
             <button id="extendPaperBtn" class="btn-sm btn-primary" type="button">➕ Extend Paper (+300px)</button>
           </div>
         </div>
-        <div class="resize-handle notes-popup-resize" id="notesPopupResize" title="Drag to resize Notes pop-up" aria-label="Resize Notes Pop-up">◢</div>
+        <div class="resize-handle notes-popup-resize" id="notesPopupResize" title="Drag to resize Notes pop-up"
+          aria-label="Resize Notes Pop-up">◢</div>
       </section>
     </main>
 
@@ -4163,10 +4170,7 @@
       </section>
     </main>
 
-    <footer>
-      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: 1 = highest &bull; Press Enter to
-      check!
-    </footer>
+
   </div>
 
   <!-- Printable PDF Notes Sheet (used when Save PDF is tapped) -->
@@ -7151,7 +7155,7 @@
       const endPDrag = (e) => {
         if (!pDrag) return;
         pDrag = null;
-        try { picGuideDrag.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { picGuideDrag.releasePointerCapture(e.pointerId); } catch (err) { }
       };
       picGuideDrag.addEventListener("pointerup", endPDrag);
       picGuideDrag.addEventListener("pointercancel", endPDrag);
@@ -7175,7 +7179,7 @@
       const endPRes = (e) => {
         if (!pRes) return;
         pRes = null;
-        try { picGuideResize.releasePointerCapture(e.pointerId); } catch (err) {}
+        try { picGuideResize.releasePointerCapture(e.pointerId); } catch (err) { }
       };
       picGuideResize.addEventListener("pointerup", endPRes);
       picGuideResize.addEventListener("pointercancel", endPRes);
