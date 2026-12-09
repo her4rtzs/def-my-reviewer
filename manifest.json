@@ -1,0 +1,15 @@
+{
+  "name": "CPU Scheduling Practice",
+  "short_name": "CPU Scheduler",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23ec4899'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='44' fill='%23ffffff'%3ECPU%3C/text%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}

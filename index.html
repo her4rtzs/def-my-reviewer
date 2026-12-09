@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CPU Scheduler" />
+  <link rel="manifest" href="manifest.json" />
+  <title>CPU Scheduling Practice</title>
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #fce7f3;
+      --card-bg: #ffffff;
+      --card-border: #fbcfe8;
+      --soft-pink: #fdf2f8;
+      --soft-pink-2: #fce7f3;
+      --accent: #ec4899;
+      --accent-dark: #db2777;
+      --accent-light: #f472b6;
+      --text-main: #4a1d36;
+      --text-muted: #8b5a73;
+      --input-bg: #fffafc;
+      --input-border: #f9a8d4;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #15803d;
+      --err-bg: #ffe4e6;
+      --err-border: #e11d48;
+      --err-text: #be123c;
+      --shadow: 0 8px 24px rgba(236, 72, 153, 0.1);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding: 18px 14px 40px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 6px 8px 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.08);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 4.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--soft-pink);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .setup-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1 1 160px;
+    }
+
+    .field-small {
+      flex: 0 1 160px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    }
+
+    .btn-secondary {
+      background: var(--soft-pink);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--soft-pink-2);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--soft-pink);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hint-bar {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--soft-pink);
+      border: 1px dashed var(--input-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      background: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid #fce7f3;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--soft-pink);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pid-chip {
+      display: inline-block;
+      min-width: 38px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--soft-pink-2);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .cell-input {
+      width: 78px;
+      max-width: 100%;
+      padding: 7px 6px !important;
+      text-align: center;
+      font-size: 0.92rem !important;
+      border-radius: 10px !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .summary-item {
+      background: var(--soft-pink);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-item label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .input-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-unit input {
+      padding-right: 26px;
+    }
+
+    .input-unit span {
+      position: absolute;
+      right: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    input.is-correct {
+      background-color: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text) !important;
+      font-weight: 700;
+    }
+
+    input.is-wrong {
+      background-color: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+      color: var(--err-text) !important;
+      font-weight: 700;
+    }
+
+    .score-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border: 1.5px solid var(--card-border);
+      background: var(--soft-pink);
+      color: var(--text-main);
+    }
+
+    .score-banner.perfect {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .score-banner.partial {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #9f1239;
+    }
+
+    .gantt-practice {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--soft-pink);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+    }
+
+    .gantt-practice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gantt-practice-head strong {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .gantt-practice-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gantt-answer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gantt-answer-row {
+      display: grid;
+      grid-template-columns: 28px minmax(88px, 1.2fr) minmax(68px, 1fr) minmax(68px, 1fr) 34px;
+      gap: 7px;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 7px 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gantt-answer-row.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .gantt-answer-row.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .gantt-row-idx {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: center;
+    }
+
+    .gantt-answer-row select,
+    .gantt-answer-row input {
+      padding: 6px 8px;
+      font-size: 0.86rem;
+      border-radius: 9px;
+      text-align: center;
+    }
+
+    .btn-icon {
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--soft-pink);
+      color: var(--accent-dark);
+      border: 1px solid var(--card-border);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .btn-icon:hover {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .gantt-answer-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .gantt-answer-note.is-wrong {
+      color: var(--err-text);
+    }
+
+    .gantt-answer-note.is-correct {
+      color: var(--ok-text);
+    }
+
+    .gantt-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 2px 10px;
+    }
+
+    .gantt-track {
+      display: flex;
+      min-width: 100%;
+      align-items: stretch;
+    }
+
+    .gantt-seg {
+      display: flex;
+      flex-direction: column;
+      min-width: 44px;
+    }
+
+    .gantt-box {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #ffffff;
+      border-right: 2px solid #ffffff;
+      padding: 0 6px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .gantt-seg:first-child .gantt-box {
+      border-top-left-radius: 11px;
+      border-bottom-left-radius: 11px;
+    }
+
+    .gantt-seg:last-child .gantt-box {
+      border-top-right-radius: 11px;
+      border-bottom-right-radius: 11px;
+      border-right: none;
+    }
+
+    .gantt-box.is-idle {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fdf2f8,
+        #fdf2f8 7px,
+        #fbcfe8 7px,
+        #fbcfe8 14px
+      );
+      color: #9d174d;
+      border: 1.5px dashed #f472b6;
+    }
+
+    .gantt-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding: 0 1px;
+    }
+
+    .gantt-meta {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 12px 10px 30px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .setup-grid {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .field,
+      .field-small {
+        flex: 1 1 auto;
+      }
+
+      .btn-row button {
+        flex: 1 1 calc(50% - 6px);
+      }
+
+      th,
+      td {
+        padding: 8px 5px;
+        font-size: 0.86rem;
+      }
+
+      .cell-input {
+        width: 64px;
+        padding: 6px 4px !important;
+        font-size: 0.86rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge" id="offlineBadge">CPU Scheduling Studio</div>
+      <h1>CPU Scheduling Practice</h1>
+      <p class="subtitle">Generate random processes, solve by hand, check your answers, and inspect the Gantt chart.</p>
+    </header>
+
+    <section class="card" aria-label="Setup">
+      <div class="card-title">
+        <span>Problem Setup</span>
+        <span class="pill-note" id="algoPill">FCFS</span>
+      </div>
+      <div class="setup-grid">
+        <div class="field field-small">
+          <label for="processCount">Number of processes (2–10)</label>
+          <input id="processCount" type="number" min="2" max="10" value="4" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="algorithmSelect">Scheduling algorithm</label>
+          <select id="algorithmSelect">
+            <option value="fcfs">FCFS (First-Come, First-Served)</option>
+            <option value="sjf">SJF (Non-preemptive)</option>
+            <option value="srtf">SRTF (Preemptive)</option>
+            <option value="rr">Round Robin (Quantum = 2)</option>
+            <option value="prio-np">Priority (Non-preemptive)</option>
+            <option value="prio-p">Priority (Preemptive)</option>
+          </select>
+        </div>
+        <button id="generateBtn" class="btn-primary" type="button">Generate</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="practiceSection" aria-label="Practice table">
+      <div class="card-title">
+        <span>Practice Worksheet</span>
+        <span class="pill-note" id="ruleBadge">Tie-breaker: earlier AT, then lower PID</span>
+      </div>
+
+      <div class="hint-bar" id="formulaHint">
+        Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong> (Total BT &divide; Last CT &times; 100). Answers are compared rounded to 2 decimals.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>AT</th>
+              <th>BT</th>
+              <th class="prio-col hidden">Priority<br /><small>(1 = high)</small></th>
+              <th>CT</th>
+              <th>TAT</th>
+              <th>WT</th>
+            </tr>
+          </thead>
+          <tbody id="processTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <label for="avgCT">Average CT</label>
+          <input id="avgCT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+        </div>
+        <div class="summary-item">
+          <label for="avgTAT">Average TAT</label>
+          <input id="avgTAT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+        </div>
+        <div class="summary-item">
+          <label for="avgWT">Average WT</label>
+          <input id="avgWT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+        </div>
+        <div class="summary-item">
+          <label for="cpuUtil">CPU Utilization</label>
+          <div class="input-unit">
+            <input id="cpuUtil" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+            <span>%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gantt-practice" aria-label="Your Gantt chart answer">
+        <div class="gantt-practice-head">
+          <div>
+            <strong>Your Gantt Chart Answer</strong>
+            <div class="gantt-practice-sub">Add blocks in order (Process or IDLE, Start time, End time).</div>
+          </div>
+          <button id="addGanttRowBtn" class="btn-secondary btn-sm" type="button">+ Add block</button>
+        </div>
+        <div id="ganttAnswerList" class="gantt-answer-list"></div>
+        <div id="ganttAnswerNote" class="gantt-answer-note hidden"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="checkBtn" class="btn-primary" type="button">Check</button>
+        <button id="showAnswersBtn" class="btn-secondary" type="button">Show answers</button>
+        <button id="newProblemBtn" class="btn-ghost" type="button">New problem</button>
+      </div>
+
+      <div id="scoreBanner" class="score-banner hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card hidden" id="ganttSection" aria-label="Gantt chart">
+      <div class="card-title">
+        <span>Gantt Chart</span>
+        <span class="pill-note" id="ganttSummaryPill"></span>
+      </div>
+      <div class="gantt-scroll">
+        <div id="ganttTrack" class="gantt-track"></div>
+      </div>
+      <div id="ganttMeta" class="gantt-meta"></div>
+    </section>
+
+    <footer>
+      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: lower number = higher priority
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RR_QUANTUM = 2;
+
+      const ALGO_LABELS = {
+        fcfs: "FCFS",
+        sjf: "SJF (Non-preemptive)",
+        srtf: "SRTF (Preemptive)",
+        rr: "Round Robin (Q = 2)",
+        "prio-np": "Priority (Non-preemptive)",
+        "prio-p": "Priority (Preemptive)"
+      };
+
+      const BLOCK_PALETTE = [
+        "#ec4899",
+        "#db2777",
+        "#f472b6",
+        "#c026d3",
+        "#e11d48",
+        "#a855f7",
+        "#fb7185",
+        "#d946ef",
+        "#be185d",
+        "#9333ea"
+      ];
+
+      let currentProcesses = [];
+
+      const countInput = document.getElementById("processCount");
+      const algoSelect = document.getElementById("algorithmSelect");
+      const algoPill = document.getElementById("algoPill");
+      const generateBtn = document.getElementById("generateBtn");
+      const practiceSection = document.getElementById("practiceSection");
+      const processTableBody = document.getElementById("processTableBody");
+      const avgCTInput = document.getElementById("avgCT");
+      const avgTATInput = document.getElementById("avgTAT");
+      const avgWTInput = document.getElementById("avgWT");
+      const cpuUtilInput = document.getElementById("cpuUtil");
+      const checkBtn = document.getElementById("checkBtn");
+      const showAnswersBtn = document.getElementById("showAnswersBtn");
+      const newProblemBtn = document.getElementById("newProblemBtn");
+      const scoreBanner = document.getElementById("scoreBanner");
+      const ganttSection = document.getElementById("ganttSection");
+      const ganttTrack = document.getElementById("ganttTrack");
+      const ganttSummaryPill = document.getElementById("ganttSummaryPill");
+      const ganttMeta = document.getElementById("ganttMeta");
+      const formulaHint = document.getElementById("formulaHint");
+      const offlineBadge = document.getElementById("offlineBadge");
+      const addGanttRowBtn = document.getElementById("addGanttRowBtn");
+      const ganttAnswerList = document.getElementById("ganttAnswerList");
+      const ganttAnswerNote = document.getElementById("ganttAnswerNote");
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function round2(value) {
+        return Math.round((value + Number.EPSILON) * 100) / 100;
+      }
+
+      function formatNum(value) {
+        const r = round2(value);
+        return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, "");
+      }
+
+      function compareArrivalThenPid(a, b) {
+        if (a.at !== b.at) return a.at - b.at;
+        return a.pidNum - b.pidNum;
+      }
+
+      function mergeBlocks(blocks) {
+        const merged = [];
+        for (const blk of blocks) {
+          if (blk.end <= blk.start) continue;
+          const prev = merged[merged.length - 1];
+          if (prev && prev.label === blk.label && prev.end === blk.start) {
+            prev.end = blk.end;
+          } else {
+            merged.push({ label: blk.label, pidNum: blk.pidNum, start: blk.start, end: blk.end });
+          }
+        }
+        return merged;
+      }
+
+      function finalizeSolution(processes, completionMap, rawBlocks) {
+        const gantt = mergeBlocks(rawBlocks);
+        const rows = processes.map((p) => {
+          const ct = completionMap[p.pid];
+          const tat = ct - p.at;
+          const wt = tat - p.bt;
+          return { ...p, ct, tat, wt };
+        });
+
+        const n = rows.length;
+        const totalBT = rows.reduce((sum, r) => sum + r.bt, 0);
+        const totalCT = rows.reduce((sum, r) => sum + r.ct, 0);
+        const totalTAT = rows.reduce((sum, r) => sum + r.tat, 0);
+        const totalWT = rows.reduce((sum, r) => sum + r.wt, 0);
+        const lastCT = rows.reduce((max, r) => Math.max(max, r.ct), 0);
+
+        return {
+          rows,
+          gantt,
+          avgCT: totalCT / n,
+          avgTAT: totalTAT / n,
+          avgWT: totalWT / n,
+          totalBT,
+          lastCT,
+          cpuUtil: lastCT > 0 ? (totalBT / lastCT) * 100 : 0
+        };
+      }
+
+      // First-Come, First-Served: runs processes in order of arrival time, breaking ties by lower PID.
+      function scheduleFCFS(processes) {
+        const ordered = [...processes].sort(compareArrivalThenPid);
+        const ct = {};
+        const blocks = [];
+        let time = 0;
+
+        for (const p of ordered) {
+          if (time < p.at) {
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: p.at });
+            time = p.at;
+          }
+          blocks.push({ label: p.pid, pidNum: p.pidNum, start: time, end: time + p.bt });
+          time += p.bt;
+          ct[p.pid] = time;
+        }
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      // Shortest Job First (non-preemptive): picks the ready process with the smallest burst time and runs it to completion.
+      function scheduleSJF(processes) {
+        const done = new Set();
+        const ct = {};
+        const blocks = [];
+        let time = 0;
+
+        while (done.size < processes.length) {
+          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time);
+          if (ready.length === 0) {
+            const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            time = nextAt;
+            continue;
+          }
+          ready.sort((a, b) => (a.bt - b.bt) || compareArrivalThenPid(a, b));
+          const chosen = ready[0];
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + chosen.bt });
+          time += chosen.bt;
+          ct[chosen.pid] = time;
+          done.add(chosen.pid);
+        }
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      // Shortest Remaining Time First (preemptive): steps one unit at a time, always running the ready process with the least remaining burst time.
+      function scheduleSRTF(processes) {
+        const rem = {};
+        for (const p of processes) rem[p.pid] = p.bt;
+        const ct = {};
+        const blocks = [];
+        let completed = 0;
+        let time = 0;
+
+        while (completed < processes.length) {
+          const ready = processes.filter((p) => rem[p.pid] > 0 && p.at <= time);
+          if (ready.length === 0) {
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
+            time += 1;
+            continue;
+          }
+          ready.sort((a, b) => (rem[a.pid] - rem[b.pid]) || compareArrivalThenPid(a, b));
+          const chosen = ready[0];
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + 1 });
+          rem[chosen.pid] -= 1;
+          time += 1;
+          if (rem[chosen.pid] === 0) {
+            ct[chosen.pid] = time;
+            completed += 1;
+          }
+        }
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      // Round Robin (quantum = 2): simulates one unit at a time; newly arrived processes join the ready queue before a preempted process.
+      function scheduleRoundRobin(processes, quantum = RR_QUANTUM) {
+        const rem = {};
+        const enqueued = {};
+        for (const p of processes) {
+          rem[p.pid] = p.bt;
+          enqueued[p.pid] = false;
+        }
+        const ct = {};
+        const blocks = [];
+        const queue = [];
+        let time = 0;
+        let completed = 0;
+        let current = null;
+        let sliceUsed = 0;
+
+        function enqueueArrivals(atTime) {
+          const arriving = processes
+            .filter((p) => !enqueued[p.pid] && p.at <= atTime)
+            .sort(compareArrivalThenPid);
+          for (const p of arriving) {
+            enqueued[p.pid] = true;
+            queue.push(p);
+          }
+        }
+
+        enqueueArrivals(0);
+
+        while (completed < processes.length) {
+          if (!current) {
+            if (queue.length > 0) {
+              current = queue.shift();
+              sliceUsed = 0;
+            } else {
+              blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
+              time += 1;
+              enqueueArrivals(time);
+              continue;
+            }
+          }
+
+          blocks.push({ label: current.pid, pidNum: current.pidNum, start: time, end: time + 1 });
+          rem[current.pid] -= 1;
+          sliceUsed += 1;
+          time += 1;
+
+          enqueueArrivals(time);
+
+          if (rem[current.pid] === 0) {
+            ct[current.pid] = time;
+            completed += 1;
+            current = null;
+            sliceUsed = 0;
+          } else if (sliceUsed === quantum) {
+            queue.push(current);
+            current = null;
+            sliceUsed = 0;
+          }
+        }
+
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      // Priority (non-preemptive): picks the ready process with the highest priority (lowest priority number) and runs it to completion.
+      function schedulePriorityNonPreemptive(processes) {
+        const done = new Set();
+        const ct = {};
+        const blocks = [];
+        let time = 0;
+
+        while (done.size < processes.length) {
+          const ready = processes.filter((p) => !done.has(p.pid) && p.at <= time);
+          if (ready.length === 0) {
+            const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            time = nextAt;
+            continue;
+          }
+          ready.sort((a, b) => (a.priority - b.priority) || compareArrivalThenPid(a, b));
+          const chosen = ready[0];
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + chosen.bt });
+          time += chosen.bt;
+          ct[chosen.pid] = time;
+          done.add(chosen.pid);
+        }
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      // Priority (preemptive): steps one unit at a time, always running the ready process with the highest priority (lowest priority number).
+      function schedulePriorityPreemptive(processes) {
+        const rem = {};
+        for (const p of processes) rem[p.pid] = p.bt;
+        const ct = {};
+        const blocks = [];
+        let completed = 0;
+        let time = 0;
+
+        while (completed < processes.length) {
+          const ready = processes.filter((p) => rem[p.pid] > 0 && p.at <= time);
+          if (ready.length === 0) {
+            blocks.push({ label: "IDLE", pidNum: null, start: time, end: time + 1 });
+            time += 1;
+            continue;
+          }
+          ready.sort((a, b) => (a.priority - b.priority) || compareArrivalThenPid(a, b));
+          const chosen = ready[0];
+          blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: time + 1 });
+          rem[chosen.pid] -= 1;
+          time += 1;
+          if (rem[chosen.pid] === 0) {
+            ct[chosen.pid] = time;
+            completed += 1;
+          }
+        }
+        return finalizeSolution(processes, ct, blocks);
+      }
+
+      function solveCurrent(processes, algo) {
+        switch (algo) {
+          case "fcfs": return scheduleFCFS(processes);
+          case "sjf": return scheduleSJF(processes);
+          case "srtf": return scheduleSRTF(processes);
+          case "rr": return scheduleRoundRobin(processes, RR_QUANTUM);
+          case "prio-np": return schedulePriorityNonPreemptive(processes);
+          case "prio-p": return schedulePriorityPreemptive(processes);
+          default: return scheduleFCFS(processes);
+        }
+      }
+
+      function isPriorityAlgo(algo) {
+        return algo === "prio-np" || algo === "prio-p";
+      }
+
+      function clampProcessCount() {
+        let val = parseInt(countInput.value, 10);
+        if (Number.isNaN(val)) val = 4;
+        val = Math.max(2, Math.min(10, val));
+        countInput.value = String(val);
+        return val;
+      }
+
+      function generateRandomProcesses(count) {
+        const list = [];
+        for (let i = 1; i <= count; i += 1) {
+          list.push({
+            pid: "P" + i,
+            pidNum: i,
+            at: randInt(0, 6),
+            bt: randInt(1, 8),
+            priority: randInt(1, 5)
+          });
+        }
+        return list;
+      }
+
+      function clearFeedbackAndGantt() {
+        const allInputs = practiceSection.querySelectorAll("input, select");
+        for (const inp of allInputs) {
+          inp.classList.remove("is-correct", "is-wrong");
+        }
+        const ganttRows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
+        for (const row of ganttRows) {
+          row.classList.remove("is-correct", "is-wrong");
+        }
+        ganttAnswerNote.classList.add("hidden");
+        ganttAnswerNote.classList.remove("is-correct", "is-wrong");
+        ganttAnswerNote.textContent = "";
+        scoreBanner.classList.add("hidden");
+        scoreBanner.classList.remove("perfect", "partial");
+        scoreBanner.textContent = "";
+        ganttSection.classList.add("hidden");
+        ganttTrack.innerHTML = "";
+      }
+
+      function clearAnswerValues() {
+        const allInputs = practiceSection.querySelectorAll("input");
+        for (const inp of allInputs) {
+          inp.value = "";
+        }
+        resetGanttAnswerRows();
+      }
+
+      function renumberGanttRows() {
+        const rows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
+        rows.forEach((row, i) => {
+          const idxEl = row.querySelector(".gantt-row-idx");
+          if (idxEl) idxEl.textContent = String(i + 1);
+        });
+      }
+
+      function createGanttAnswerRow(label = "", start = "", end = "") {
+        const row = document.createElement("div");
+        row.className = "gantt-answer-row";
+
+        const options = ['<option value="">Block</option>'];
+        for (const p of currentProcesses) {
+          options.push(`<option value="${p.pid}" ${label === p.pid ? "selected" : ""}>${p.pid}</option>`);
+        }
+        options.push(`<option value="IDLE" ${label === "IDLE" ? "selected" : ""}>IDLE</option>`);
+
+        row.innerHTML = `
+          <span class="gantt-row-idx">1</span>
+          <select class="gantt-label" aria-label="Gantt block process">${options.join("")}</select>
+          <input class="gantt-start" type="text" inputmode="numeric" placeholder="Start" aria-label="Start time" value="${start}" autocomplete="off" />
+          <input class="gantt-end" type="text" inputmode="numeric" placeholder="End" aria-label="End time" value="${end}" autocomplete="off" />
+          <button class="btn-icon gantt-del" type="button" title="Remove block" aria-label="Remove block">&times;</button>
+        `;
+
+        row.querySelector(".gantt-del").addEventListener("click", () => {
+          if (ganttAnswerList.children.length > 1) {
+            row.remove();
+            renumberGanttRows();
+          } else {
+            row.querySelector(".gantt-label").value = "";
+            row.querySelector(".gantt-start").value = "0";
+            row.querySelector(".gantt-end").value = "";
+            row.classList.remove("is-correct", "is-wrong");
+          }
+        });
+
+        ganttAnswerList.appendChild(row);
+        renumberGanttRows();
+        return row;
+      }
+
+      function resetGanttAnswerRows() {
+        ganttAnswerList.innerHTML = "";
+        if (currentProcesses.length > 0) {
+          createGanttAnswerRow("", "0", "");
+        }
+      }
+
+      function updatePriorityVisibility() {
+        const showPrio = isPriorityAlgo(algoSelect.value);
+        const prioCols = document.querySelectorAll(".prio-col");
+        for (const col of prioCols) {
+          col.classList.toggle("hidden", !showPrio);
+        }
+        algoPill.textContent = ALGO_LABELS[algoSelect.value] || algoSelect.value;
+        if (showPrio) {
+          formulaHint.innerHTML =
+            "<strong>Priority rule:</strong> Lower number = higher priority (1 is highest). Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong>.";
+        } else if (algoSelect.value === "rr") {
+          formulaHint.innerHTML =
+            "<strong>Round Robin (Q = 2):</strong> Arrivals during a time slice join the queue before the preempted process. Fill in <strong>CT</strong>, <strong>TAT</strong>, <strong>WT</strong>, averages, and <strong>CPU Utilization</strong>.";
+        } else {
+          formulaHint.innerHTML =
+            "Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong> (Total BT &divide; Last CT &times; 100). Answers are compared rounded to 2 decimals.";
+        }
+      }
+
+      function renderPracticeTable() {
+        const showPrio = isPriorityAlgo(algoSelect.value);
+        processTableBody.innerHTML = "";
+
+        for (const p of currentProcesses) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="pid-chip">${p.pid}</span></td>
+            <td>${p.at}</td>
+            <td>${p.bt}</td>
+            <td class="prio-col ${showPrio ? "" : "hidden"}">${p.priority}</td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="ct" type="text" inputmode="decimal" aria-label="${p.pid} CT" autocomplete="off" /></td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="tat" type="text" inputmode="decimal" aria-label="${p.pid} TAT" autocomplete="off" /></td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="wt" type="text" inputmode="decimal" aria-label="${p.pid} WT" autocomplete="off" /></td>
+          `;
+          processTableBody.appendChild(tr);
+        }
+
+        updatePriorityVisibility();
+        clearAnswerValues();
+        clearFeedbackAndGantt();
+        practiceSection.classList.remove("hidden");
+      }
+
+      function parseUserNumber(raw) {
+        const cleaned = String(raw).trim().replace(/%$/, "");
+        if (cleaned === "") return NaN;
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num : NaN;
+      }
+
+      function checkInput(inputEl, expected) {
+        const userVal = parseUserNumber(inputEl.value);
+        const ok = !Number.isNaN(userVal) && round2(userVal) === round2(expected);
+        inputEl.classList.remove("is-correct", "is-wrong");
+        inputEl.classList.add(ok ? "is-correct" : "is-wrong");
+        return ok;
+      }
+
+      function handleCheck() {
+        if (currentProcesses.length === 0) return;
+        const sol = solveCurrent(currentProcesses, algoSelect.value);
+        let correct = 0;
+        let total = 0;
+
+        for (const row of sol.rows) {
+          for (const field of ["ct", "tat", "wt"]) {
+            const inp = processTableBody.querySelector(
+              `input[data-pid="${row.pid}"][data-field="${field}"]`
+            );
+            total += 1;
+            if (checkInput(inp, row[field])) correct += 1;
+          }
+        }
+
+        const summaryChecks = [
+          [avgCTInput, sol.avgCT],
+          [avgTATInput, sol.avgTAT],
+          [avgWTInput, sol.avgWT],
+          [cpuUtilInput, sol.cpuUtil]
+        ];
+        for (const [inp, expected] of summaryChecks) {
+          total += 1;
+          if (checkInput(inp, expected)) correct += 1;
+        }
+
+        // Check user's Gantt chart blocks against the merged expected Gantt blocks.
+        const userRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
+        const expectedGantt = sol.gantt;
+        const maxBlocks = Math.max(userRows.length, expectedGantt.length);
+        let ganttCorrect = 0;
+
+        for (let i = 0; i < userRows.length; i += 1) {
+          const rowEl = userRows[i];
+          const lbl = rowEl.querySelector(".gantt-label").value;
+          const st = parseUserNumber(rowEl.querySelector(".gantt-start").value);
+          const en = parseUserNumber(rowEl.querySelector(".gantt-end").value);
+          const exp = expectedGantt[i];
+
+          const match = Boolean(
+            exp &&
+            lbl === exp.label &&
+            !Number.isNaN(st) &&
+            !Number.isNaN(en) &&
+            round2(st) === round2(exp.start) &&
+            round2(en) === round2(exp.end)
+          );
+
+          rowEl.classList.remove("is-correct", "is-wrong");
+          rowEl.classList.add(match ? "is-correct" : "is-wrong");
+          if (match) ganttCorrect += 1;
+        }
+
+        total += maxBlocks;
+        correct += ganttCorrect;
+
+        ganttAnswerNote.classList.remove("hidden", "is-correct", "is-wrong");
+        if (ganttCorrect === expectedGantt.length && userRows.length === expectedGantt.length) {
+          ganttAnswerNote.classList.add("is-correct");
+          ganttAnswerNote.textContent = `Gantt chart: ${ganttCorrect} / ${expectedGantt.length} blocks correct!`;
+        } else {
+          ganttAnswerNote.classList.add("is-wrong");
+          ganttAnswerNote.textContent =
+            `Gantt chart: ${ganttCorrect} / ${maxBlocks} blocks correct (expected ${expectedGantt.length} block${expectedGantt.length === 1 ? "" : "s"}).`;
+        }
+
+        scoreBanner.classList.remove("hidden", "perfect", "partial");
+        scoreBanner.classList.add(correct === total ? "perfect" : "partial");
+        scoreBanner.innerHTML =
+          correct === total
+            ? `<span>Score: ${correct} / ${total} correct — Perfect!</span><span>All values match to 2 decimals.</span>`
+            : `<span>Score: ${correct} / ${total} correct</span><span>Green = right, red = check again.</span>`;
+      }
+
+      function renderGantt(sol) {
+        ganttTrack.innerHTML = "";
+        const totalDuration = Math.max(1, sol.lastCT);
+
+        sol.gantt.forEach((seg, idx) => {
+          const duration = seg.end - seg.start;
+          const segEl = document.createElement("div");
+          segEl.className = "gantt-seg";
+          segEl.style.flex = `${duration} 0 ${Math.max(46, Math.round((duration / totalDuration) * 320))}px`;
+
+          const box = document.createElement("div");
+          box.className = "gantt-box" + (seg.label === "IDLE" ? " is-idle" : "");
+          box.textContent = seg.label;
+          if (seg.label !== "IDLE") {
+            const color = BLOCK_PALETTE[(seg.pidNum - 1) % BLOCK_PALETTE.length];
+            box.style.background = color;
+          }
+          box.title = `${seg.label}: ${seg.start} to ${seg.end} (${duration} unit${duration === 1 ? "" : "s"})`;
+
+          const ticks = document.createElement("div");
+          ticks.className = "gantt-ticks";
+          const startTick = document.createElement("span");
+          startTick.textContent = String(seg.start);
+          ticks.appendChild(startTick);
+
+          if (idx === sol.gantt.length - 1) {
+            const endTick = document.createElement("span");
+            endTick.textContent = String(seg.end);
+            ticks.appendChild(endTick);
+          }
+
+          segEl.appendChild(box);
+          segEl.appendChild(ticks);
+          ganttTrack.appendChild(segEl);
+        });
+
+        const idleTime = sol.lastCT - sol.totalBT;
+        ganttSummaryPill.textContent = `${ALGO_LABELS[algoSelect.value]} · ${formatNum(sol.cpuUtil)}% CPU`;
+        ganttMeta.textContent =
+          `Busy ${sol.totalBT} of ${sol.lastCT} time units (Idle ${idleTime}) · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)}`;
+        ganttSection.classList.remove("hidden");
+      }
+
+      function handleShowAnswers() {
+        if (currentProcesses.length === 0) return;
+        const sol = solveCurrent(currentProcesses, algoSelect.value);
+
+        for (const row of sol.rows) {
+          for (const field of ["ct", "tat", "wt"]) {
+            const inp = processTableBody.querySelector(
+              `input[data-pid="${row.pid}"][data-field="${field}"]`
+            );
+            inp.value = formatNum(row[field]);
+            inp.classList.remove("is-wrong");
+            inp.classList.add("is-correct");
+          }
+        }
+
+        avgCTInput.value = formatNum(sol.avgCT);
+        avgTATInput.value = formatNum(sol.avgTAT);
+        avgWTInput.value = formatNum(sol.avgWT);
+        cpuUtilInput.value = formatNum(sol.cpuUtil);
+
+        for (const inp of [avgCTInput, avgTATInput, avgWTInput, cpuUtilInput]) {
+          inp.classList.remove("is-wrong");
+          inp.classList.add("is-correct");
+        }
+
+        ganttAnswerList.innerHTML = "";
+        for (const seg of sol.gantt) {
+          const rowEl = createGanttAnswerRow(seg.label, String(seg.start), String(seg.end));
+          rowEl.classList.add("is-correct");
+        }
+        ganttAnswerNote.classList.remove("hidden", "is-wrong");
+        ganttAnswerNote.classList.add("is-correct");
+        ganttAnswerNote.textContent = `Filled ${sol.gantt.length} correct Gantt block${sol.gantt.length === 1 ? "" : "s"}.`;
+
+        scoreBanner.classList.remove("hidden", "partial");
+        scoreBanner.classList.add("perfect");
+        scoreBanner.innerHTML =
+          `<span>Answers revealed for ${ALGO_LABELS[algoSelect.value]}</span><span>Gantt chart shown below.</span>`;
+
+        renderGantt(sol);
+      }
+
+      function startNewProblem() {
+        const count = clampProcessCount();
+        currentProcesses = generateRandomProcesses(count);
+        renderPracticeTable();
+      }
+
+      generateBtn.addEventListener("click", startNewProblem);
+      newProblemBtn.addEventListener("click", startNewProblem);
+      checkBtn.addEventListener("click", handleCheck);
+      showAnswersBtn.addEventListener("click", handleShowAnswers);
+
+      addGanttRowBtn.addEventListener("click", () => {
+        if (currentProcesses.length === 0) return;
+        const rows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
+        const lastRow = rows[rows.length - 1];
+        const nextStart = lastRow ? lastRow.querySelector(".gantt-end").value.trim() : "0";
+        const newRow = createGanttAnswerRow("", nextStart, "");
+        newRow.querySelector(".gantt-label").focus();
+      });
+
+      algoSelect.addEventListener("change", () => {
+        updatePriorityVisibility();
+        if (currentProcesses.length > 0) {
+          clearAnswerValues();
+          clearFeedbackAndGantt();
+        }
+      });
+
+      practiceSection.addEventListener("input", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) {
+          e.target.classList.remove("is-correct", "is-wrong");
+          const ganttRow = e.target.closest(".gantt-answer-row");
+          if (ganttRow) ganttRow.classList.remove("is-correct", "is-wrong");
+        }
+      });
+
+      practiceSection.addEventListener("change", (e) => {
+        if (e.target && e.target.tagName === "SELECT") {
+          const ganttRow = e.target.closest(".gantt-answer-row");
+          if (ganttRow) ganttRow.classList.remove("is-correct", "is-wrong");
+        }
+      });
+
+      // Expose scheduling functions for automated verification if needed.
+      window.CPUScheduler = {
+        scheduleFCFS,
+        scheduleSJF,
+        scheduleSRTF,
+        scheduleRoundRobin,
+        schedulePriorityNonPreemptive,
+        schedulePriorityPreemptive,
+        solveCurrent
+      };
+
+      // Register optional service worker for offline availability when hosted on Vercel.
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then(() => {
+              offlineBadge.textContent = "CPU Scheduling Studio · Offline Ready";
+            })
+            .catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
