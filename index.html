@@ -1483,6 +1483,53 @@
       animation: fall 1.9s linear forwards;
     }
 
+    /* Full-Screen Apple Notes Mode: hides outer hero/HUD/tabs so Notes owns 100% of the screen! */
+    body.notes-fullscreen {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body.notes-fullscreen .topbar,
+    body.notes-fullscreen .hero,
+    body.notes-fullscreen .hud-card,
+    body.notes-fullscreen .mode-tabs,
+    body.notes-fullscreen footer {
+      display: none !important;
+    }
+
+    body.notes-fullscreen .app {
+      max-width: 980px;
+      gap: 0;
+    }
+
+    body.notes-fullscreen .scratch-notebook-card {
+      min-height: calc(100vh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .apple-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .apple-back-btn {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff63a2 0%, var(--acc) 100%);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      border: 2.5px solid var(--edge);
+      box-shadow: 0 3px 0 var(--shadow);
+    }
+
     /* Full-Tab Apple Notes-Style Extendable Notebook */
     .scratch-notebook-card {
       padding: 14px;
@@ -3638,6 +3685,23 @@
     <main id="scratchView" class="hidden">
       <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked"
         aria-label="Apple Notes Study Notebook">
+        <!-- Apple Notes Full-View Top Navigation Bar -->
+        <div class="apple-nav-bar">
+          <button id="backToPracticeBtn" class="apple-back-btn" type="button" title="Back to Practice Arena">‹ Back</button>
+          <div class="scratch-tools">
+            <button id="notesOpenCalcBtn" class="btn-sm btn-gold" type="button" title="Open Pocket Calculator">🧮 Calc</button>
+            <button id="uploadRefBtn" class="btn-sm btn-ghost" type="button"
+              title="Open your own PDF notes or screenshot/picture">📎 Pic / PDF</button>
+            <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
+            <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button"
+              title="Toggle Process Table reference">📊 Table</button>
+            <button id="toggleTextNotesBtn" class="btn-sm btn-primary" type="button"
+              title="Show or hide typed notes & checklist">Aa Text</button>
+            <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button"
+              title="Save Notes, Sketch & Solution as PDF">📄 PDF</button>
+          </div>
+        </div>
+
         <!-- Saved Notes Switcher Strip -->
         <div class="notes-strip" id="notesStrip" aria-label="My Notes"></div>
 
@@ -3648,18 +3712,6 @@
             <input id="appleNoteTitle" class="apple-note-title" type="text"
               placeholder="Note Title (e.g. Round Robin Review)…" autocomplete="off" />
             <button id="delNoteBtn" class="btn-sm btn-ghost" type="button" title="Delete this note">🗑</button>
-          </div>
-          <div class="btn-row" style="margin-top:4px;">
-            <button id="uploadRefBtn" class="btn-sm btn-gold" type="button"
-              title="Open your own PDF notes or screenshot/picture">📎 Add Pic / PDF</button>
-            <input id="refFileInput" type="file" accept="image/*,application/pdf,.pdf" multiple class="hidden" />
-            <button id="toggleScratchTableBtn" class="btn-sm btn-primary" type="button"
-              title="Toggle Process Table reference">📊 Table</button>
-            <button id="toggleTextNotesBtn" class="btn-sm btn-primary" type="button"
-              title="Show or hide typed notes & checklist">Aa Notes</button>
-            <button id="scratchPdfBtn" class="btn-sm btn-ok" type="button"
-              title="Save Notes, Sketch & Solution as PDF">📄 PDF</button>
-            <button id="backToPracticeBtn" class="btn-sm btn-ghost" type="button">← Practice</button>
           </div>
         </div>
 
@@ -6056,11 +6108,14 @@
         scratchView.classList.toggle("hidden", mode !== "scratch");
         simulatorView.classList.toggle("hidden", mode !== "simulator");
 
+        document.body.classList.toggle("notes-fullscreen", mode === "scratch");
+
         fabScratch.classList.toggle("is-open", mode === "scratch");
-        fabScratch.textContent = mode === "scratch" ? "🕹 Practice" : "📝 Notes";
+        fabScratch.textContent = mode === "scratch" ? "‹ Back" : "📝 Notes";
 
         if (mode === "scratch") {
           updateScratchRefStrip();
+          window.scrollTo({ top: 0, behavior: "instant" });
           requestAnimationFrame(resizeScratchCanvas);
         }
       }
@@ -6449,6 +6504,7 @@
       const toggleMoveModeBtn = $("#toggleMoveModeBtn");
       const toolbarAddRowBtn = $("#toolbarAddRowBtn");
       const backToPracticeBtn = $("#backToPracticeBtn");
+      const notesOpenCalcBtn = $("#notesOpenCalcBtn");
       const scratchPdfBtn = $("#scratchPdfBtn");
       const uploadRefBtn = $("#uploadRefBtn");
       const refFileInput = $("#refFileInput");
@@ -6686,6 +6742,12 @@
       backToPracticeBtn.addEventListener("click", () => {
         playSfx("click");
         switchMainTab("practice");
+      });
+
+      notesOpenCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        showCalc = !showCalc;
+        syncPopups();
       });
 
       scratchPdfBtn.addEventListener("click", () => exportPdfNotes("practice"));
