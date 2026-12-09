@@ -332,6 +332,96 @@
       color: var(--gold-dark);
     }
 
+    /* Mastery / Weakest Algo Strip inside HUD */
+    .mastery-strip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--line);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--mut);
+    }
+
+    .mastery-chip {
+      min-height: 26px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 2px solid var(--edge);
+      background: var(--panel);
+      color: var(--fg);
+      box-shadow: 0 2px 0 var(--shadow);
+    }
+
+    .mastery-chip.is-strong {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: var(--ok);
+    }
+
+    .mastery-chip.is-weak {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      border-color: var(--bad);
+    }
+
+    .edit-given-inp {
+      width: 62px;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 0.88rem;
+      background: var(--panel-soft);
+    }
+
+    .queue-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 2.5px dashed var(--acc);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .queue-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .q-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--edge);
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .q-pill.is-empty {
+      background: var(--panel-soft);
+      color: var(--mut);
+    }
+
+    .q-pill.is-new {
+      background: var(--ok);
+    }
+
+    .q-pill.is-requeue {
+      background: var(--gold);
+      color: #3b1030;
+    }
+
     /* Mode Tabs — Native App Segmented Control */
     .mode-tabs {
       display: grid;
@@ -618,7 +708,8 @@
       border: 0;
       border-radius: 0;
       box-shadow: none;
-      padding: 6px 11px;
+      min-height: 34px;
+      padding: 5px 11px;
       background: var(--acc2);
       font-family: var(--body);
       font-weight: 900;
@@ -893,7 +984,8 @@
     .chip-add {
       font-family: var(--pixel);
       font-size: 8px;
-      padding: 6px 9px;
+      min-height: 30px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 2px solid var(--edge);
       color: #ffffff;
@@ -951,6 +1043,8 @@
     .gantt-del {
       width: 34px;
       height: 34px;
+      min-height: 34px;
+      min-width: 34px;
       padding: 0;
       font-family: var(--body);
       font-weight: 900;
@@ -1402,9 +1496,10 @@
     }
 
     .ink-dot {
-      width: 25px;
-      height: 25px;
-      min-width: 25px;
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      min-height: 26px;
       padding: 0;
       border-radius: 50%;
       border: 2.5px solid var(--edge);
@@ -1586,8 +1681,9 @@
     }
 
     .calc-popup.is-mini .calc-shortcuts button {
-      font-size: 7px;
-      padding: 4px 4px;
+      min-height: 24px;
+      font-size: 0.68rem;
+      padding: 3px 4px;
     }
 
     .calc-popup.is-mini .calc-keys {
@@ -1595,8 +1691,9 @@
     }
 
     .calc-popup.is-mini .calc-key {
+      min-height: 30px;
       font-size: 0.85rem;
-      padding: 6px 2px;
+      padding: 4px 2px;
       border-width: 2px;
     }
 
@@ -1657,8 +1754,10 @@
 
     .calc-shortcuts button {
       flex: 1 1 auto;
-      font-size: 7.5px;
-      padding: 6px 6px;
+      min-height: 28px;
+      font-size: 0.74rem;
+      padding: 5px 6px;
+      border-radius: 9px;
     }
 
     .calc-keys {
@@ -1671,7 +1770,8 @@
       font-family: var(--body);
       font-weight: 900;
       font-size: 1rem;
-      padding: 9px 4px;
+      min-height: 38px;
+      padding: 8px 4px;
       border-radius: 10px;
       background: var(--panel-soft);
       color: var(--fg);
@@ -1705,7 +1805,8 @@
       font-family: var(--body);
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 7px;
+      min-height: 24px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--panel-soft);
       border: 1.5px solid var(--edge);
@@ -1943,27 +2044,100 @@
       }
     }
 
-    @media (max-width: 720px) {
-      .algo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .summary-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 10px 10px 30px;
+    /* ==================== TABLET & PHONE RESPONSIVE POLISH ==================== */
+    @media (max-width: 900px) {
+      .app {
+        max-width: 100%;
+        gap: 13px;
       }
 
       .card {
-        padding: 14px;
+        padding: 15px;
       }
 
-      .mode-tabs {
-        grid-template-columns: 1fr;
+      .mission-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .algo-select-wrap {
+        flex: 1 1 auto;
+      }
+
+      .control-group {
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .scratch-ref-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding: 6px 7px;
+      }
+
+      .scratch-sheet {
+        width: min(96vw, 660px);
+        height: min(64vh, 430px);
+      }
+
+      .tut-calc-list {
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(116px + env(safe-area-inset-bottom, 0px));
+        font-size: 14px;
+      }
+
+      .topbar {
+        gap: 6px;
+      }
+
+      .top-actions {
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .top-actions .btn-sm {
+        font-size: 0.74rem;
+        padding: 5px 8px;
+        min-height: 30px;
+      }
+
+      .hero h1 {
+        font-size: clamp(14px, 5vw, 19px);
+        margin: 2px 0 6px;
+      }
+
+      .hero .tagline {
+        font-size: 0.84rem;
+      }
+
+      .card {
+        padding: 13px;
+        border-radius: 14px;
+        box-shadow: 4px 4px 0 var(--shadow);
+      }
+
+      .card-head {
+        margin-bottom: 10px;
+      }
+
+      .hud-card {
+        padding: 12px;
+      }
+
+      .avatar-box {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        font-size: 20px;
       }
 
       .hud-stats {
@@ -1974,33 +2148,196 @@
       .stat-chip {
         flex: 1;
         min-width: 0;
+        padding: 5px 6px;
+      }
+
+      .mode-tabs {
+        grid-template-columns: 1fr 1fr;
+        padding: 5px;
+      }
+
+      .mode-tab {
+        font-size: 0.82rem;
+        padding: 9px 6px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .summary-box {
+        padding: 8px;
+      }
+
+      /* Fit practice table comfortably on phone screens */
+      table {
+        min-width: 330px;
+      }
+
+      th,
+      td {
+        padding: 7px 4px;
+        font-size: 0.84rem;
+      }
+
+      th {
+        font-size: 7.5px;
+      }
+
+      .pid-chip {
+        min-width: 32px;
+        padding: 3px 6px;
+        font-size: 7.5px;
       }
 
       .cell-input {
-        width: 64px;
-        font-size: 0.86rem;
+        width: 54px;
+        padding: 6px 3px;
+        font-size: 0.85rem;
+      }
+
+      .edit-given-inp {
+        width: 50px;
+        padding: 4px 2px;
+        font-size: 0.82rem;
+      }
+
+      .sim-num {
+        width: 56px;
+        padding: 5px 3px;
+        font-size: 0.84rem;
       }
 
       .gantt-answer-row {
-        grid-template-columns: 24px minmax(78px, 1.15fr) minmax(58px, 1fr) minmax(58px, 1fr) 32px;
+        grid-template-columns: 22px minmax(74px, 1.15fr) minmax(52px, 1fr) minmax(52px, 1fr) 30px;
         gap: 5px;
         padding: 6px;
       }
 
-      .btn-row > button {
-        flex: 1 1 calc(50% - 6px);
+      .gantt-answer-row select,
+      .gantt-answer-row input {
+        padding: 5px 4px;
+        font-size: 0.82rem;
+      }
+
+      .gantt-del {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        min-height: 30px;
+      }
+
+      /* Main bottom action buttons form a neat 2x2 grid on small screens */
+      .action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .action-bar > button {
+        width: 100%;
+        padding: 10px 8px;
+        font-size: 0.82rem;
+      }
+
+      /* Compact pop-ups on phones so maximum area stays usable */
+      .drag-hint {
+        display: none;
+      }
+
+      .popup-head {
+        margin-bottom: 6px;
+        gap: 5px;
+      }
+
+      .popup-title {
+        font-size: 8px;
+      }
+
+      .scratch-sheet {
+        width: 96vw;
+        height: min(68vh, 420px);
+        padding: 9px;
+      }
+
+      .desk-panel-bar {
+        gap: 4px;
+        margin-bottom: 6px;
+      }
+
+      .desk-panel-bar .btn-sm,
+      .popup-head .btn-sm {
+        font-size: 0.72rem;
+        padding: 4px 7px;
+        min-height: 28px;
+      }
+
+      .size-picker {
+        padding: 2px 6px;
+        gap: 4px;
+      }
+
+      .size-picker input[type="range"] {
+        width: 52px;
+      }
+
+      .fab-dock {
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+      }
+
+      .fab-btn {
+        font-size: 0.78rem;
+        min-height: 40px;
+        padding: 8px 13px;
+      }
+
+      .tut-panel {
+        padding: 11px;
+      }
+
+      .tut-calc-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .status-pill {
+        font-size: 7px;
+        padding: 5px 8px;
+      }
+
+      .control-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stepper-field {
+        justify-content: space-between;
+      }
+
+      .seg-toggle {
+        width: 100%;
+      }
+
+      .seg-opt {
+        flex: 1;
+      }
+
+      .decimal-ask-banner {
+        font-size: 0.8rem;
+      }
+
+      .cell-input {
+        width: 48px;
       }
     }
 
     :focus-visible {
       outline: 3px solid var(--edge);
       outline-offset: 2px;
-    }
-
-    @media (max-width: 720px) {
-      body {
-        padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
-      }
     }
   </style>
 </head>
@@ -2056,6 +2393,7 @@
           </div>
         </div>
       </div>
+      <div id="masteryStrip" class="mastery-strip hidden" aria-label="Algorithm Accuracy Tracker"></div>
     </section>
 
     <!-- Mode Switcher -->
@@ -2130,7 +2468,11 @@
       <section class="card" id="practiceSection" aria-label="Practice Worksheet" style="margin-bottom: 16px;">
         <div class="card-head">
           <h2>★ STAGE 2 · SOLVE THE LEVEL</h2>
-          <span class="badge" id="ruleBadge">Tie-break: earlier AT → lower PID</span>
+          <div class="btn-row">
+            <button id="editProfBtn" class="btn-sm btn-ghost" type="button" title="Type in your professor's exact AT, BT, and Priority values">📋 Edit Prof's Problem</button>
+            <button id="addPracticeRowBtn" class="btn-sm btn-gold hidden" type="button">+ Add Process</button>
+            <span class="badge" id="ruleBadge">Tie-break: earlier AT → lower PID</span>
+          </div>
         </div>
 
         <div class="rule-strip">
@@ -2153,6 +2495,7 @@
                 <th>CT</th>
                 <th>TAT</th>
                 <th>WT</th>
+                <th class="edit-del-col hidden">DEL</th>
               </tr>
             </thead>
             <tbody id="processTableBody"></tbody>
@@ -2210,11 +2553,11 @@
           <div id="ganttAnswerNote" class="gantt-answer-note hidden"></div>
         </div>
 
-        <div class="btn-row" style="margin-top: 16px;">
-          <button id="checkBtn" class="btn-primary" type="button">✔ CHECK ANSWERS</button>
-          <button id="hintBtn" class="btn-gold" type="button">💡 HINT</button>
-          <button id="showAnswersBtn" class="btn-ghost" type="button">👀 SHOW ANSWERS</button>
-          <button id="newProblemBtn" class="btn-ghost" type="button">🎲 NEXT LEVEL</button>
+        <div class="btn-row action-bar" style="margin-top: 16px;">
+          <button id="checkBtn" class="btn-primary" type="button">✔ Check Answers</button>
+          <button id="hintBtn" class="btn-gold" type="button">💡 Hint</button>
+          <button id="showAnswersBtn" class="btn-ghost" type="button">👀 Show Answers</button>
+          <button id="newProblemBtn" class="btn-ghost" type="button">🎲 Next Level</button>
         </div>
 
         <div id="scoreBanner" class="score-banner hidden" role="status" aria-live="polite"></div>
@@ -2250,6 +2593,7 @@
           <div class="tut-title" id="tutTitle"></div>
           <div class="tut-formula hidden" id="tutFormula"></div>
           <div class="tut-body" id="tutBody"></div>
+          <div class="queue-box hidden" id="tutQueueBox"></div>
           <div class="tut-calc-list hidden" id="tutCalcList"></div>
         </div>
       </section>
@@ -2331,6 +2675,7 @@
                 <th>CT</th>
                 <th>TAT</th>
                 <th>WT</th>
+                <th class="edit-del-col hidden">DEL</th>
               </tr>
             </thead>
             <tbody id="simResBody"></tbody>
@@ -2580,9 +2925,11 @@
       let currentAlgo = "fcfs";
       let currentQuantum = 2;
       let useDecimals = false;
+      let isEditingProblem = false;
       let currentProcesses = [];
       let levelAwarded = false;
       let levelRevealed = false;
+      let levelStatsRecorded = false;
       let hintsUsedThisLevel = 0;
 
       let player = {
@@ -2593,7 +2940,8 @@
         sound: true,
         theme: null,
         decimalPrefSet: false,
-        useDecimals: false
+        useDecimals: false,
+        algoStats: {}
       };
 
       try {
@@ -2661,11 +3009,15 @@
       const tutTitle = $("#tutTitle");
       const tutFormula = $("#tutFormula");
       const tutBody = $("#tutBody");
+      const tutQueueBox = $("#tutQueueBox");
       const tutCalcList = $("#tutCalcList");
       const tutPrevBtn = $("#tutPrevBtn");
       const tutNextBtn = $("#tutNextBtn");
       const tutAutoBtn = $("#tutAutoBtn");
       const tutCloseBtn = $("#tutCloseBtn");
+      const masteryStrip = $("#masteryStrip");
+      const editProfBtn = $("#editProfBtn");
+      const addPracticeRowBtn = $("#addPracticeRowBtn");
 
       // Simulator DOM refs
       const simAlgo = $("#simAlgo");
@@ -2832,6 +3184,69 @@
         $("#hudLevel").textContent = String(player.level);
         $("#hudStreak").textContent = `${player.streak}🔥`;
         $("#hudBest").textContent = `${player.best}★`;
+        renderMasteryStrip();
+      }
+
+      const SHORT_ALGO_NAMES = {
+        fcfs: "FCFS",
+        sjf: "SJF",
+        srtf: "SRTF",
+        rr: "RR",
+        "prio-np": "Prio NP",
+        "prio-p": "Prio P"
+      };
+
+      function recordAlgoAttempt(algo, correct, total) {
+        if (!player.algoStats || typeof player.algoStats !== "object") player.algoStats = {};
+        if (!player.algoStats[algo]) player.algoStats[algo] = { sumPct: 0, tries: 0, clears: 0 };
+        const st = player.algoStats[algo];
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        st.sumPct += pct;
+        st.tries += 1;
+        if (correct === total) st.clears += 1;
+        savePlayer();
+        renderMasteryStrip();
+      }
+
+      function renderMasteryStrip() {
+        if (!masteryStrip) return;
+        const stats = player.algoStats || {};
+        const algos = ["fcfs", "sjf", "srtf", "rr", "prio-np", "prio-p"];
+        const practiced = algos
+          .filter((a) => stats[a] && stats[a].tries > 0)
+          .map((a) => ({ a, avg: Math.round(stats[a].sumPct / stats[a].tries), tries: stats[a].tries, clears: stats[a].clears }));
+
+        if (practiced.length === 0) {
+          masteryStrip.classList.add("hidden");
+          return;
+        }
+
+        const minAvg = Math.min(...practiced.map((x) => x.avg));
+        masteryStrip.classList.remove("hidden");
+        masteryStrip.innerHTML = '<span>🧠 Mastery:</span>';
+
+        for (const item of practiced) {
+          const isWeak = item.avg < 85 && item.avg === minAvg;
+          const isStrong = item.avg >= 95;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mastery-chip" + (isWeak ? " is-weak" : isStrong ? " is-strong" : "");
+          btn.title = `${SHORT_ALGO_NAMES[item.a]}: ${item.avg}% avg (${item.clears}/${item.tries} cleared) — tap to practice!`;
+          btn.textContent = `${SHORT_ALGO_NAMES[item.a]} ${item.avg}%${isWeak ? " ⚠️" : isStrong ? " ★" : ""}`;
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            if (practiceView.classList.contains("hidden")) tabPractice.click();
+            currentAlgo = item.a;
+            levelAwarded = false;
+            levelRevealed = false;
+            levelStatsRecorded = false;
+            hintsUsedThisLevel = 0;
+            updateAlgoUI();
+            startNewLevel(false);
+            showToast(`🎯 Drilling ${SHORT_ALGO_NAMES[item.a]}!`);
+          });
+          masteryStrip.appendChild(btn);
+        }
       }
 
       function applyTheme() {
@@ -2866,7 +3281,7 @@
         return merged;
       }
 
-      function finalizeSolution(processes, completionMap, rawBlocks) {
+      function finalizeSolution(processes, completionMap, rawBlocks, trace = []) {
         const gantt = mergeBlocks(rawBlocks).map((b) => ({
           ...b,
           start: round2(b.start),
@@ -2889,6 +3304,7 @@
         return {
           rows,
           gantt,
+          trace,
           avgCT: totalCT / n,
           avgTAT: totalTAT / n,
           avgWT: totalWT / n,
@@ -2902,25 +3318,31 @@
         const ordered = [...processes].sort(compareArrivalThenPid);
         const ct = {};
         const blocks = [];
+        const trace = [];
         let time = 0;
 
-        for (const p of ordered) {
+        for (let idx = 0; idx < ordered.length; idx++) {
+          const p = ordered[idx];
           if (time < p.at) {
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: p.at });
+            trace.push({ start: round2(time), end: round2(p.at), label: "IDLE", ready: [], nextQueue: [] });
             time = p.at;
           }
+          const waiting = ordered.slice(idx).filter((x) => x.at <= time + 1e-9).map((x) => `${x.pid} (AT ${x.at})`);
           const endT = round2(time + p.bt);
           blocks.push({ label: p.pid, pidNum: p.pidNum, start: time, end: endT });
+          trace.push({ start: round2(time), end: endT, label: p.pid, ready: waiting });
           time = endT;
           ct[p.pid] = time;
         }
-        return finalizeSolution(processes, ct, blocks);
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
       function scheduleSJF(processes) {
         const done = new Set();
         const ct = {};
         const blocks = [];
+        const trace = [];
         let time = 0;
 
         while (done.size < processes.length) {
@@ -2928,6 +3350,7 @@
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            trace.push({ start: round2(time), end: round2(nextAt), label: "IDLE", ready: [] });
             time = nextAt;
             continue;
           }
@@ -2935,19 +3358,26 @@
           const chosen = ready[0];
           const endT = round2(time + chosen.bt);
           blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: endT });
+          trace.push({
+            start: round2(time),
+            end: endT,
+            label: chosen.pid,
+            ready: ready.map((x) => `${x.pid} (BT ${x.bt})`)
+          });
           time = endT;
           ct[chosen.pid] = time;
           done.add(chosen.pid);
         }
-        return finalizeSolution(processes, ct, blocks);
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
-      // Event-driven SRTF: exact for both whole numbers AND decimal AT/BT
+      // Event-driven SRTF: exact for both whole numbers AND decimal AT/BT + Ready Queue trace
       function scheduleSRTF(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
         const ct = {};
         const blocks = [];
+        const rawTrace = [];
         let completed = 0;
         let time = 0;
 
@@ -2956,6 +3386,7 @@
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => rem[p.pid] > 1e-9).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            rawTrace.push({ start: round2(time), end: round2(nextAt), label: "IDLE", ready: [] });
             time = nextAt;
             continue;
           }
@@ -2968,6 +3399,12 @@
           const dt = round2(nextEvent - time);
 
           blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: nextEvent });
+          rawTrace.push({
+            start: round2(time),
+            end: round2(nextEvent),
+            label: chosen.pid,
+            ready: ready.map((x) => `${x.pid} (rem ${formatNum(rem[x.pid])})`)
+          });
           rem[chosen.pid] = round2(rem[chosen.pid] - dt);
           time = nextEvent;
           if (rem[chosen.pid] <= 1e-9) {
@@ -2976,10 +3413,20 @@
             completed += 1;
           }
         }
-        return finalizeSolution(processes, ct, blocks);
+        // Merge consecutive same-process trace entries to align with merged Gantt blocks
+        const trace = [];
+        for (const tr of rawTrace) {
+          const prev = trace[trace.length - 1];
+          if (prev && prev.label === tr.label && round2(prev.end) === round2(tr.start)) {
+            prev.end = tr.end;
+          } else {
+            trace.push({ ...tr });
+          }
+        }
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
-      // Event-driven Round Robin: exact for whole numbers & decimals; new arrivals join before preempted job
+      // Event-driven Round Robin: exact for whole numbers & decimals + exact FIFO Ready Queue trace!
       function scheduleRoundRobin(processes, quantum = 2) {
         const q = Math.max(0.1, round2(Number(quantum) || 2));
         const rem = {};
@@ -2990,6 +3437,7 @@
         }
         const ct = {};
         const blocks = [];
+        const rawTrace = [];
         const queue = [];
         let time = 0;
         let completed = 0;
@@ -3002,6 +3450,7 @@
             enqueued[p.pid] = true;
             queue.push(p);
           }
+          return arriving.map((p) => p.pid);
         }
 
         enqueueArrivals(0);
@@ -3010,11 +3459,21 @@
           if (queue.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => !enqueued[p.pid]).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            const newArr = enqueueArrivals(nextAt);
+            rawTrace.push({
+              start: round2(time),
+              end: round2(nextAt),
+              label: "IDLE",
+              queueBefore: [],
+              arrivalsDuring: newArr,
+              requeued: null,
+              queueAfter: queue.map((x) => x.pid)
+            });
             time = nextAt;
-            enqueueArrivals(time);
             continue;
           }
 
+          const queueBefore = queue.map((x) => `${x.pid} (${formatNum(rem[x.pid])})`);
           const current = queue.shift();
           const run = round2(Math.min(q, rem[current.pid]));
           const endTime = round2(time + run);
@@ -3022,7 +3481,8 @@
           rem[current.pid] = round2(rem[current.pid] - run);
           time = endTime;
 
-          enqueueArrivals(time);
+          const arrivalsDuring = enqueueArrivals(time);
+          let requeued = null;
 
           if (rem[current.pid] <= 1e-9) {
             rem[current.pid] = 0;
@@ -3030,16 +3490,41 @@
             completed += 1;
           } else {
             queue.push(current);
+            requeued = `${current.pid} (rem ${formatNum(rem[current.pid])})`;
           }
+
+          rawTrace.push({
+            start: round2(endTime - run),
+            end: endTime,
+            label: current.pid,
+            queueBefore,
+            arrivalsDuring,
+            requeued,
+            queueAfter: queue.map((x) => `${x.pid} (${formatNum(rem[x.pid])})`)
+          });
         }
 
-        return finalizeSolution(processes, ct, blocks);
+        // Merge consecutive same-process slices (e.g. only 1 process left in queue) to match merged Gantt
+        const trace = [];
+        for (const tr of rawTrace) {
+          const prev = trace[trace.length - 1];
+          if (prev && prev.label === tr.label && round2(prev.end) === round2(tr.start)) {
+            prev.end = tr.end;
+            prev.arrivalsDuring = [...(prev.arrivalsDuring || []), ...(tr.arrivalsDuring || [])];
+            prev.requeued = tr.requeued;
+            prev.queueAfter = tr.queueAfter;
+          } else {
+            trace.push({ ...tr });
+          }
+        }
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
       function schedulePriorityNonPreemptive(processes) {
         const done = new Set();
         const ct = {};
         const blocks = [];
+        const trace = [];
         let time = 0;
 
         while (done.size < processes.length) {
@@ -3047,6 +3532,7 @@
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => !done.has(p.pid)).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            trace.push({ start: round2(time), end: round2(nextAt), label: "IDLE", ready: [] });
             time = nextAt;
             continue;
           }
@@ -3054,19 +3540,26 @@
           const chosen = ready[0];
           const endT = round2(time + chosen.bt);
           blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: endT });
+          trace.push({
+            start: round2(time),
+            end: endT,
+            label: chosen.pid,
+            ready: ready.map((x) => `${x.pid} (PR ${x.priority})`)
+          });
           time = endT;
           ct[chosen.pid] = time;
           done.add(chosen.pid);
         }
-        return finalizeSolution(processes, ct, blocks);
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
-      // Event-driven Priority Preemptive: exact for both whole numbers AND decimal AT/BT
+      // Event-driven Priority Preemptive: exact for both whole numbers AND decimal AT/BT + Ready Queue trace
       function schedulePriorityPreemptive(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
         const ct = {};
         const blocks = [];
+        const rawTrace = [];
         let completed = 0;
         let time = 0;
 
@@ -3075,6 +3568,7 @@
           if (ready.length === 0) {
             const nextAt = Math.min(...processes.filter((p) => rem[p.pid] > 1e-9).map((p) => p.at));
             blocks.push({ label: "IDLE", pidNum: null, start: time, end: nextAt });
+            rawTrace.push({ start: round2(time), end: round2(nextAt), label: "IDLE", ready: [] });
             time = nextAt;
             continue;
           }
@@ -3087,6 +3581,12 @@
           const dt = round2(nextEvent - time);
 
           blocks.push({ label: chosen.pid, pidNum: chosen.pidNum, start: time, end: nextEvent });
+          rawTrace.push({
+            start: round2(time),
+            end: round2(nextEvent),
+            label: chosen.pid,
+            ready: ready.map((x) => `${x.pid} (PR ${x.priority}, rem ${formatNum(rem[x.pid])})`)
+          });
           rem[chosen.pid] = round2(rem[chosen.pid] - dt);
           time = nextEvent;
           if (rem[chosen.pid] <= 1e-9) {
@@ -3095,7 +3595,16 @@
             completed += 1;
           }
         }
-        return finalizeSolution(processes, ct, blocks);
+        const trace = [];
+        for (const tr of rawTrace) {
+          const prev = trace[trace.length - 1];
+          if (prev && prev.label === tr.label && round2(prev.end) === round2(tr.start)) {
+            prev.end = tr.end;
+          } else {
+            trace.push({ ...tr });
+          }
+        }
+        return finalizeSolution(processes, ct, blocks, trace);
       }
 
       function solveCurrent(processes, algo, quantum = 2) {
@@ -3396,34 +3905,100 @@
       function renderPracticeTable() {
         const showPrio = isPriorityAlgo(currentAlgo);
         processTableBody.innerHTML = "";
+        document.querySelectorAll(".edit-del-col").forEach((el) => el.classList.toggle("hidden", !isEditingProblem));
+        addPracticeRowBtn.classList.toggle("hidden", !isEditingProblem);
+        editProfBtn.textContent = isEditingProblem ? "✔ Save Problem" : "📋 Edit Prof's Problem";
+        editProfBtn.classList.toggle("btn-ok", isEditingProblem);
+        editProfBtn.classList.toggle("btn-ghost", !isEditingProblem);
 
-        for (const p of currentProcesses) {
+        for (let i = 0; i < currentProcesses.length; i++) {
+          const p = currentProcesses[i];
           const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><span class="pid-chip" style="background:${pidColor(p.pidNum)}">${p.pid}</span></td>
-            <td><strong>${p.at}</strong></td>
-            <td><strong>${p.bt}</strong></td>
-            <td class="prio-col ${showPrio ? "" : "hidden"}"><strong>${p.priority}</strong></td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="ct" type="text" inputmode="decimal" aria-label="${p.pid} CT" autocomplete="off" /></td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="tat" type="text" inputmode="decimal" aria-label="${p.pid} TAT" autocomplete="off" /></td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="wt" type="text" inputmode="decimal" aria-label="${p.pid} WT" autocomplete="off" /></td>
-          `;
+          if (isEditingProblem) {
+            tr.innerHTML = `
+              <td><span class="pid-chip" style="background:${pidColor(p.pidNum)}">${p.pid}</span></td>
+              <td><input class="edit-given-inp" data-edit-idx="${i}" data-edit-k="at" type="number" min="0" step="any" value="${p.at}" aria-label="${p.pid} AT" /></td>
+              <td><input class="edit-given-inp" data-edit-idx="${i}" data-edit-k="bt" type="number" min="0.1" step="any" value="${p.bt}" aria-label="${p.pid} BT" /></td>
+              <td class="prio-col ${showPrio ? "" : "hidden"}"><input class="edit-given-inp" data-edit-idx="${i}" data-edit-k="priority" type="number" min="1" step="1" value="${p.priority}" aria-label="${p.pid} Priority" /></td>
+              <td><span style="color:var(--mut);font-size:0.8rem;">—</span></td>
+              <td><span style="color:var(--mut);font-size:0.8rem;">—</span></td>
+              <td><span style="color:var(--mut);font-size:0.8rem;">—</span></td>
+              <td class="edit-del-col"><button type="button" class="gantt-del" data-del-idx="${i}" title="Remove process">&times;</button></td>
+            `;
+            tr.querySelector(".gantt-del").addEventListener("click", () => {
+              playSfx("click");
+              if (currentProcesses.length <= 2) {
+                showToast("Need at least 2 processes!");
+                return;
+              }
+              syncEditedProcessesFromDOM();
+              currentProcesses.splice(i, 1);
+              currentProcesses.forEach((proc, idx) => {
+                proc.pidNum = idx + 1;
+                proc.pid = "P" + (idx + 1);
+              });
+              processCountInput.value = String(currentProcesses.length);
+              renderPracticeTable();
+            });
+          } else {
+            tr.innerHTML = `
+              <td><span class="pid-chip" style="background:${pidColor(p.pidNum)}">${p.pid}</span></td>
+              <td><strong>${p.at}</strong></td>
+              <td><strong>${p.bt}</strong></td>
+              <td class="prio-col ${showPrio ? "" : "hidden"}"><strong>${p.priority}</strong></td>
+              <td><input class="cell-input" data-pid="${p.pid}" data-field="ct" type="text" inputmode="decimal" aria-label="${p.pid} CT" autocomplete="off" /></td>
+              <td><input class="cell-input" data-pid="${p.pid}" data-field="tat" type="text" inputmode="decimal" aria-label="${p.pid} TAT" autocomplete="off" /></td>
+              <td><input class="cell-input" data-pid="${p.pid}" data-field="wt" type="text" inputmode="decimal" aria-label="${p.pid} WT" autocomplete="off" /></td>
+              <td class="edit-del-col hidden"></td>
+            `;
+          }
           processTableBody.appendChild(tr);
         }
 
         renderQuickGanttChips();
         updateAlgoUI();
-        clearAnswerValues();
-        clearFeedbackAndSolution();
+        if (!isEditingProblem) {
+          clearAnswerValues();
+          clearFeedbackAndSolution();
+        }
+      }
+
+      function syncEditedProcessesFromDOM() {
+        const inputs = processTableBody.querySelectorAll(".edit-given-inp");
+        for (const inp of inputs) {
+          const idx = Number(inp.dataset.editIdx);
+          const k = inp.dataset.editK;
+          const v = Number(inp.value);
+          if (!currentProcesses[idx]) continue;
+          if (k === "at" && Number.isFinite(v) && v >= 0) currentProcesses[idx].at = round2(v);
+          else if (k === "bt" && Number.isFinite(v) && v > 0) currentProcesses[idx].bt = round2(v);
+          else if (k === "priority" && Number.isInteger(v) && v >= 1) currentProcesses[idx].priority = v;
+        }
+      }
+
+      function validateEditedProcesses() {
+        const inputs = processTableBody.querySelectorAll(".edit-given-inp");
+        for (const inp of inputs) {
+          const idx = Number(inp.dataset.editIdx);
+          const k = inp.dataset.editK;
+          const v = Number(inp.value);
+          const pid = currentProcesses[idx]?.pid || `P${idx + 1}`;
+          if (k === "at" && (!Number.isFinite(v) || v < 0)) return `${pid}: AT must be ≥ 0.`;
+          if (k === "bt" && (!Number.isFinite(v) || v <= 0)) return `${pid}: BT must be > 0.`;
+          if (k === "priority" && (!Number.isInteger(v) || v < 1)) return `${pid}: Priority must be a whole number ≥ 1.`;
+        }
+        return null;
       }
 
       function startNewLevel(playSound = true) {
         if (playSound) playSfx("click");
+        isEditingProblem = false;
         const count = clampCount();
         clampQuantum();
         currentProcesses = generateRandomProcesses(count);
         levelAwarded = false;
         levelRevealed = false;
+        levelStatsRecorded = false;
         hintsUsedThisLevel = 0;
         renderPracticeTable();
       }
@@ -3505,8 +4080,10 @@
 
           steps.push({
             title: `GANTT BLOCK #${idx + 1}: ${seg.label} (${seg.start} → ${seg.end})`,
-            formula: `${seg.start} + ${dur} = ${seg.end} (${dur} unit${dur === 1 ? "" : "s"})`,
+            formula: `${seg.start} + ${formatNum(dur)} = ${seg.end} (${formatNum(dur)} unit${dur === 1 ? "" : "s"})`,
             body: why,
+            traceInfo: sol.trace && sol.trace[idx] ? sol.trace[idx] : null,
+            algoType: algo,
             calcs: readyList.length ? readyList : [`CPU Idle from <b>${seg.start}</b> to <b>${seg.end}</b>`],
             ganttUpTo: idx
           });
@@ -3573,6 +4150,49 @@
           tutFormula.classList.add("hidden");
         }
         tutBody.textContent = s.body;
+
+        // Visual Ready Queue Tracker (especially detailed for Round Robin & SRTF/Priority!)
+        if (s.traceInfo) {
+          const tr = s.traceInfo;
+          const pillHtml = (txt, extraCls = "") => {
+            const pMatch = String(txt).match(/^P(\d+)/);
+            const bg = pMatch ? `style="background:${pidColor(Number(pMatch[1]))}"` : "";
+            return `<span class="q-pill ${extraCls}" ${bg}>${escapeHtmlSafe(txt)}</span>`;
+          };
+
+          if (s.algoType === "rr") {
+            const before = tr.queueBefore && tr.queueBefore.length
+              ? tr.queueBefore.map((x) => pillHtml(x)).join("<span>→</span>")
+              : '<span class="q-pill is-empty">empty</span>';
+            const after = tr.queueAfter && tr.queueAfter.length
+              ? tr.queueAfter.map((x) => pillHtml(x)).join("<span>→</span>")
+              : '<span class="q-pill is-empty">empty</span>';
+            const arrRow = tr.arrivalsDuring && tr.arrivalsDuring.length
+              ? `<div class="queue-row"><span>🆕 Arrived during slice (enter first!):</span>${tr.arrivalsDuring.map((x) => pillHtml(x, "is-new")).join("")}</div>`
+              : "";
+            const reqRow = tr.requeued
+              ? `<div class="queue-row"><span>↩️ Re-queued at back:</span>${pillHtml(tr.requeued, "is-requeue")}</div>`
+              : tr.label !== "IDLE"
+              ? `<div class="queue-row"><span>✅ Finished:</span>${pillHtml(tr.label)}</div>`
+              : "";
+
+            tutQueueBox.innerHTML = `
+              <div class="queue-row"><span>📥 Ready Queue at t=${tr.start}:</span>${before}</div>
+              ${arrRow}
+              ${reqRow}
+              <div class="queue-row"><span>📤 Queue at t=${tr.end}:</span>${after}</div>
+            `;
+            tutQueueBox.classList.remove("hidden");
+          } else if (tr.ready && tr.ready.length) {
+            const items = tr.ready.map((x, idx) => pillHtml(x) + (idx === 0 ? " <strong>← PICKED</strong>" : "")).join(" · ");
+            tutQueueBox.innerHTML = `<div class="queue-row"><span>⚡ Ready Queue at t=${tr.start}:</span>${items}</div>`;
+            tutQueueBox.classList.remove("hidden");
+          } else {
+            tutQueueBox.classList.add("hidden");
+          }
+        } else {
+          tutQueueBox.classList.add("hidden");
+        }
 
         if (s.calcs && s.calcs.length) {
           tutCalcList.innerHTML = s.calcs.map((c) => `<div class="tut-calc-item">${c}</div>`).join("");
@@ -3752,6 +4372,10 @@
 
       function handleCheck() {
         if (currentProcesses.length === 0) return;
+        if (isEditingProblem) {
+          showToast("Tap ✔ Save Problem first before checking!");
+          return;
+        }
         const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
         const names = { ct: "CT", tat: "TAT", wt: "WT" };
         const tips = [];
@@ -3794,6 +4418,11 @@
         const total = tableTotal + avgTotal + res.total;
         const correct = tableOk + avgOk + res.matched;
         const isPerfect = correct === total;
+
+        if (!levelStatsRecorded && !levelRevealed) {
+          levelStatsRecorded = true;
+          recordAlgoAttempt(currentAlgo, correct, total);
+        }
 
         scoreBanner.classList.remove("hidden", "perfect", "partial", "info");
 
@@ -3845,6 +4474,10 @@
 
       function handleHint() {
         if (currentProcesses.length === 0) return;
+        if (isEditingProblem) {
+          showToast("Tap ✔ Save Problem first!");
+          return;
+        }
         const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
         playSfx("hint");
 
@@ -3920,6 +4553,19 @@
 
       function handleShowAnswers() {
         if (currentProcesses.length === 0) return;
+        if (isEditingProblem) {
+          const err = validateEditedProcesses();
+          if (err) {
+            playSfx("wrong");
+            showToast("⚠️ " + err);
+            return;
+          }
+          syncEditedProcessesFromDOM();
+          isEditingProblem = false;
+          renderPracticeTable();
+          updateCalcDisplay(false);
+          updateScratchRefStrip();
+        }
         playSfx("click");
         levelRevealed = true;
         const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
@@ -4160,10 +4806,16 @@
 
       algoSelect.addEventListener("change", () => {
         playSfx("click");
+        if (isEditingProblem) syncEditedProcessesFromDOM();
         currentAlgo = algoSelect.value;
         levelAwarded = false;
         levelRevealed = false;
+        levelStatsRecorded = false;
         hintsUsedThisLevel = 0;
+        if (isEditingProblem) {
+          renderPracticeTable();
+          return;
+        }
         updateAlgoUI();
         if (currentProcesses.length > 0) {
           clearAnswerValues();
@@ -4215,6 +4867,47 @@
       checkBtn.addEventListener("click", handleCheck);
       hintBtn.addEventListener("click", handleHint);
       showAnswersBtn.addEventListener("click", handleShowAnswers);
+
+      editProfBtn.addEventListener("click", () => {
+        playSfx("click");
+        if (!isEditingProblem) {
+          isEditingProblem = true;
+          clearFeedbackAndSolution();
+          renderPracticeTable();
+          showToast("📋 Type your prof's AT / BT / Priority, then tap ✔ Save Problem!");
+        } else {
+          const err = validateEditedProcesses();
+          if (err) {
+            playSfx("wrong");
+            showToast("⚠️ " + err);
+            return;
+          }
+          syncEditedProcessesFromDOM();
+          isEditingProblem = false;
+          levelAwarded = false;
+          levelRevealed = false;
+          levelStatsRecorded = false;
+          hintsUsedThisLevel = 0;
+          processCountInput.value = String(currentProcesses.length);
+          renderPracticeTable();
+          updateCalcDisplay(false);
+          updateScratchRefStrip();
+          showToast("✅ Prof's problem loaded! Solve it or tap Show Answers for Tutorial Replay!");
+        }
+      });
+
+      addPracticeRowBtn.addEventListener("click", () => {
+        playSfx("add");
+        if (currentProcesses.length >= 10) {
+          showToast("Maximum 10 processes!");
+          return;
+        }
+        syncEditedProcessesFromDOM();
+        const nextNum = currentProcesses.length + 1;
+        currentProcesses.push({ pid: "P" + nextNum, pidNum: nextNum, at: 0, bt: 3, priority: 2 });
+        processCountInput.value = String(currentProcesses.length);
+        renderPracticeTable();
+      });
 
       addGanttRowBtn.addEventListener("click", () => {
         if (currentProcesses.length === 0) return;
