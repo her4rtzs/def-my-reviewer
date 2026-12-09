@@ -2,108 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ec4899" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e6417f" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CPU Scheduler" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CPU Arcade" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <title>CPU Scheduling Practice</title>
+  <title>CPU Scheduler Arcade · Practice & Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #fff5f8;
-      --bg-bottom: #fce7f3;
-      --card-bg: #ffffff;
-      --card-border: #fbcfe8;
-      --soft-pink: #fdf2f8;
-      --soft-pink-2: #fce7f3;
-      --accent: #ec4899;
-      --accent-dark: #db2777;
-      --accent-light: #f472b6;
-      --text-main: #4a1d36;
-      --text-muted: #8b5a73;
-      --input-bg: #fffafc;
-      --input-border: #f9a8d4;
+      --bg: #fde9f3;
+      --bg2: #f8c2dd;
+      --grid: rgba(230, 65, 127, 0.08);
+      --panel: #ffffff;
+      --panel-soft: #fff4fa;
+      --fg: #3b1030;
+      --mut: #86496b;
+      --edge: #3b1030;
+      --shadow: #3b1030;
+      --line: #f3c4dc;
+      --acc: #e6417f;
+      --acc-hover: #f25590;
+      --acc2: #ffc6e0;
+      --gold: #ffd166;
+      --gold-dark: #b46900;
+      --ok: #1ea668;
       --ok-bg: #dcfce7;
-      --ok-border: #16a34a;
-      --ok-text: #15803d;
-      --err-bg: #ffe4e6;
-      --err-border: #e11d48;
-      --err-text: #be123c;
-      --shadow: 0 8px 24px rgba(236, 72, 153, 0.1);
-      --radius: 18px;
+      --ok-fg: #136841;
+      --bad: #e5484d;
+      --bad-bg: #ffe4e6;
+      --bad-fg: #b41d34;
+      --idle: #fce2ef;
+      --idle-stripe: #f5bed9;
+      --pixel: "Press Start 2P", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #180917;
+      --bg2: #3a1138;
+      --grid: rgba(255, 122, 184, 0.08);
+      --panel: #271026;
+      --panel-soft: #331532;
+      --fg: #ffeaf5;
+      --mut: #d89bc2;
+      --edge: #ff7ab8;
+      --shadow: #090209;
+      --line: #4e224b;
+      --acc: #ff4f9a;
+      --acc-hover: #ff6dad;
+      --acc2: #581f52;
+      --gold: #ffd166;
+      --gold-dark: #ffd166;
+      --ok: #34d399;
+      --ok-bg: #11382a;
+      --ok-fg: #6ee7b7;
+      --bad: #ff6b78;
+      --bad-bg: #45141e;
+      --bad-fg: #ffa4ad;
+      --idle: #381936;
+      --idle-stripe: #4e234b;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text-main);
-      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      padding: 18px 14px 40px;
-      line-height: 1.45;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(38px + env(safe-area-inset-bottom, 0px));
+      color: var(--fg);
+      font: 700 15px/1.5 var(--body);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        radial-gradient(circle at 12% 0%, var(--bg2), transparent 52%),
+        radial-gradient(circle at 88% 100%, var(--bg2), transparent 48%);
+      background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
     }
 
-    .container {
-      max-width: 880px;
+    .app {
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    header {
-      text-align: center;
-      padding: 6px 8px 2px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-      background: #ffffff;
-      border: 1px solid var(--card-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.08);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.45rem, 4.5vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-
-    .subtitle {
-      margin: 6px 0 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      margin: 0 0 12px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-main);
+    /* Top utility bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -111,296 +111,727 @@
       gap: 8px;
     }
 
-    .pill-note {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-dark);
-      background: var(--soft-pink);
-      border: 1px solid var(--card-border);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      background: var(--panel);
+      border: 3px solid var(--edge);
       border-radius: 999px;
-      padding: 3px 10px;
+      box-shadow: 3px 3px 0 var(--shadow);
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--acc);
+      letter-spacing: 0.02em;
     }
 
-    .setup-grid {
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 2px var(--edge);
+    }
+
+    .top-actions {
       display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4px 8px 2px;
+    }
+
+    .hero h1 {
+      margin: 4px 0 8px;
+      font-family: var(--pixel);
+      font-size: clamp(16px, 4.4vw, 25px);
+      line-height: 1.45;
+      color: var(--acc);
+      text-shadow: 3px 3px 0 var(--shadow);
+      letter-spacing: 0.03em;
+    }
+
+    .hero .tagline {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--mut);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-family: var(--pixel);
+      font-size: clamp(10px, 2.4vw, 12px);
+      line-height: 1.6;
+      color: var(--acc);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-heading {
+      font-family: var(--pixel);
+      font-size: 9px;
+      line-height: 1.6;
+      color: var(--mut);
+      margin: 18px 0 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      border: 2px solid var(--edge);
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--fg);
+    }
+
+    .badge.accent {
+      background: var(--acc2);
+      color: var(--fg);
+    }
+
+    /* Player HUD */
+    .hud-card {
+      background: linear-gradient(135deg, var(--panel) 0%, var(--panel-soft) 100%);
+      padding: 14px 16px;
+    }
+
+    .hud-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: flex-end;
     }
 
-    .field {
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 250px;
+    }
+
+    .avatar-box {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 12px;
+      background: var(--acc);
+      border: 3px solid var(--edge);
+      box-shadow: 3px 3px 0 var(--shadow);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      user-select: none;
+    }
+
+    .xp-wrap {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .xp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rank-name {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--acc);
+    }
+
+    .xp-text {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--mut);
+    }
+
+    .xp-bar {
+      height: 14px;
+      width: 100%;
+      background: var(--bg);
+      border: 2.5px solid var(--edge);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--acc) 0%, #ff85b3 55%, var(--gold) 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--panel);
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      padding: 6px 11px;
+      box-shadow: 3px 3px 0 var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      flex: 1 1 160px;
+      align-items: center;
+      min-width: 74px;
     }
 
-    .field-small {
-      flex: 0 1 160px;
+    .stat-chip .k {
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--mut);
+      margin-bottom: 3px;
     }
 
-    label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    .stat-chip .v {
+      font-family: var(--pixel);
+      font-size: 11px;
+      color: var(--acc);
     }
 
-    input[type="number"],
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
+    .stat-chip.gold .v {
+      color: var(--gold-dark);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-tab {
+      font-family: var(--pixel);
+      font-size: clamp(8.5px, 2.2vw, 10px);
+      line-height: 1.5;
+      padding: 13px 12px;
+      border: 3px solid var(--edge);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--mut);
+      box-shadow: 0 5px 0 var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--panel-soft);
+      color: var(--fg);
+    }
+
+    .mode-tab:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--shadow);
+    }
+
+    .mode-tab.active {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--pixel);
+      font-size: 9px;
+      line-height: 1.45;
+      color: var(--fg);
+      background: var(--acc2);
+      border: 3px solid var(--edge);
       border-radius: 12px;
-      border: 1.5px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      padding: 10px 14px;
+      box-shadow: 0 4px 0 var(--shadow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.12s ease;
+      user-select: none;
     }
 
-    input:focus,
-    select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
-      background: #ffffff;
+    button:hover {
+      filter: brightness(1.04);
+    }
+
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--shadow);
+    }
+
+    button.btn-primary {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--acc-hover);
+      filter: none;
+    }
+
+    button.btn-ok {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    button.btn-gold {
+      background: var(--gold);
+      color: #3b1030;
+    }
+
+    button.btn-ghost {
+      background: var(--panel);
+      color: var(--fg);
+    }
+
+    button.btn-danger {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    button.btn-sm {
+      font-size: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 var(--shadow);
+    }
+
+    button.btn-sm:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow);
+    }
+
+    button.btn-icon {
+      padding: 7px 10px;
+      font-size: 11px;
+      font-family: var(--body);
+      font-weight: 900;
+      min-width: 36px;
+      height: 36px;
     }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
-    }
-
-    button {
-      appearance: none;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
 
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
-    }
-
-    .btn-secondary {
-      background: var(--soft-pink);
-      color: var(--accent-dark);
-      border: 1.5px solid var(--card-border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--soft-pink-2);
-    }
-
-    .btn-ghost {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 1.5px solid var(--card-border);
-    }
-
-    .btn-ghost:hover {
-      background: var(--soft-pink);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .hint-bar {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      background: var(--soft-pink);
-      border: 1px dashed var(--input-border);
-      border-radius: 12px;
-      padding: 9px 12px;
+    /* Algorithm Grid Picker */
+    .algo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
       margin-bottom: 14px;
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
+    .algo-btn {
+      font-family: var(--body);
+      text-align: left;
+      padding: 10px 11px;
+      background: var(--panel-soft);
+      color: var(--fg);
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      box-shadow: 0 4px 0 var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 460px;
-      background: #ffffff;
+    .algo-btn .a-code {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--acc);
     }
 
-    th,
-    td {
-      padding: 10px 8px;
+    .algo-btn .a-desc {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--mut);
+      line-height: 1.25;
+    }
+
+    .algo-btn.active {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    .algo-btn.active .a-code,
+    .algo-btn.active .a-desc {
+      color: #ffffff;
+    }
+
+    /* Controls strip */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stepper-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 2.5px solid var(--edge);
+      border-radius: 10px;
+      background: var(--panel);
+      overflow: hidden;
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .stepper button {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 6px 11px;
+      background: var(--acc2);
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1;
+      transform: none !important;
+    }
+
+    .stepper button:hover {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    .stepper input {
+      width: 44px;
+      border: 0;
+      border-left: 2px solid var(--edge);
+      border-right: 2px solid var(--edge);
+      border-radius: 0;
       text-align: center;
-      border-bottom: 1px solid #fce7f3;
-      font-size: 0.92rem;
+      padding: 5px 2px;
+      font-size: 0.95rem;
+      background: var(--panel);
+      box-shadow: none !important;
     }
 
-    th {
-      background: var(--soft-pink);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+    /* Inputs & Selects */
+    input,
+    select {
+      font: 800 14px var(--body);
+      color: var(--fg);
+      background: var(--bg);
+      border: 2.5px solid var(--edge);
+      border-radius: 10px;
+      padding: 7px 9px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
+    input:focus,
+    select:focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px rgba(230, 65, 127, 0.25);
+      background: var(--panel);
     }
 
-    .pid-chip {
-      display: inline-block;
-      min-width: 38px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--soft-pink-2);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
+    /* Remove number spinners for cleaner pixel UI */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
     }
 
-    .cell-input {
-      width: 78px;
-      max-width: 100%;
-      padding: 7px 6px !important;
-      text-align: center;
-      font-size: 0.92rem !important;
-      border-radius: 10px !important;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .summary-item {
-      background: var(--soft-pink);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
+    /* Rule / Formula Strip */
+    .rule-strip {
+      background: var(--panel-soft);
+      border: 2.5px dashed var(--acc);
+      border-radius: 12px;
       padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.87rem;
+      color: var(--fg);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .summary-item label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .formula-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .input-unit {
+    .fpill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--acc);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 3px solid var(--edge);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 470px;
+    }
+
+    th,
+    td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td,
+    tbody tr:last-child th {
+      border-bottom: 0;
+    }
+
+    th {
+      font-family: var(--pixel);
+      font-size: 8px;
+      line-height: 1.5;
+      color: var(--acc);
+      background: var(--panel-soft);
+    }
+
+    th small {
+      display: block;
+      font-family: var(--body);
+      font-size: 0.7rem;
+      color: var(--mut);
+      font-weight: 800;
+    }
+
+    .pid-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--edge);
+      color: #ffffff;
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .cell-input {
+      width: 78px;
+      text-align: center;
+      padding: 7px 6px;
+      font-size: 0.94rem;
+    }
+
+    .sim-num {
+      width: 74px;
+      text-align: center;
+      padding: 6px;
+    }
+
+    input.is-correct,
+    select.is-correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok) !important;
+      color: var(--ok-fg) !important;
+      box-shadow: 0 0 0 2px var(--ok) !important;
+    }
+
+    input.is-wrong,
+    select.is-wrong {
+      background: var(--bad-bg) !important;
+      border-color: var(--bad) !important;
+      color: var(--bad-fg) !important;
+      box-shadow: 0 0 0 2px var(--bad) !important;
+    }
+
+    /* Summary Inputs Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .summary-box {
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-box label {
+      font-family: var(--pixel);
+      font-size: 7.5px;
+      color: var(--mut);
+      line-height: 1.4;
+    }
+
+    .summary-box input {
+      width: 100%;
+      text-align: center;
+    }
+
+    .unit-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .input-unit input {
+    .unit-wrap input {
       padding-right: 26px;
     }
 
-    .input-unit span {
+    .unit-wrap span {
       position: absolute;
       right: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 900;
+      color: var(--mut);
       pointer-events: none;
     }
 
-    input.is-correct {
-      background-color: var(--ok-bg) !important;
-      border-color: var(--ok-border) !important;
-      color: var(--ok-text) !important;
-      font-weight: 700;
-    }
-
-    input.is-wrong {
-      background-color: var(--err-bg) !important;
-      border-color: var(--err-border) !important;
-      color: var(--err-text) !important;
-      font-weight: 700;
-    }
-
-    .score-banner {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 0.93rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      border: 1.5px solid var(--card-border);
-      background: var(--soft-pink);
-      color: var(--text-main);
-    }
-
-    .score-banner.perfect {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .score-banner.partial {
-      background: #fff1f2;
-      border-color: #fda4af;
-      color: #9f1239;
-    }
-
-    .gantt-practice {
+    /* Interactive Gantt Builder */
+    .gantt-builder {
       margin-top: 16px;
-      padding: 12px;
-      background: var(--soft-pink);
-      border: 1px solid var(--card-border);
+      padding: 14px;
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
       border-radius: 14px;
     }
 
-    .gantt-practice-head {
+    .gantt-builder-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
     }
 
-    .gantt-practice-head strong {
-      font-size: 0.9rem;
-      color: var(--text-main);
+    .gantt-builder-head strong {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--acc);
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .gantt-practice-sub {
+    .gantt-builder-sub {
+      font-size: 0.82rem;
+      color: var(--mut);
+      font-weight: 700;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .quick-chips-label {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      font-weight: 900;
+      color: var(--mut);
+      margin-right: 2px;
+    }
+
+    .chip-add {
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--edge);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--shadow);
+    }
+
+    .chip-add.idle-chip {
+      background: var(--idle);
+      color: var(--fg);
     }
 
     .gantt-answer-list {
@@ -411,84 +842,98 @@
 
     .gantt-answer-row {
       display: grid;
-      grid-template-columns: 28px minmax(88px, 1.2fr) minmax(68px, 1fr) minmax(68px, 1fr) 34px;
-      gap: 7px;
+      grid-template-columns: 30px minmax(92px, 1.2fr) minmax(70px, 1fr) minmax(70px, 1fr) 36px;
+      gap: 8px;
       align-items: center;
-      background: #ffffff;
-      border: 1.5px solid var(--card-border);
+      background: var(--panel);
+      border: 2.5px solid var(--edge);
       border-radius: 12px;
-      padding: 7px 8px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      padding: 7px 9px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .gantt-answer-row.is-correct {
       background: var(--ok-bg);
-      border-color: var(--ok-border);
+      border-color: var(--ok);
     }
 
     .gantt-answer-row.is-wrong {
-      background: var(--err-bg);
-      border-color: var(--err-border);
+      background: var(--bad-bg);
+      border-color: var(--bad);
     }
 
     .gantt-row-idx {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-dark);
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--acc);
       text-align: center;
     }
 
     .gantt-answer-row select,
     .gantt-answer-row input {
-      padding: 6px 8px;
-      font-size: 0.86rem;
-      border-radius: 9px;
+      padding: 6px 7px;
       text-align: center;
+      font-size: 0.88rem;
+      width: 100%;
     }
 
-    .btn-icon {
+    .gantt-del {
+      width: 34px;
+      height: 34px;
       padding: 0;
-      width: 32px;
-      height: 32px;
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 16px;
+      background: var(--panel-soft);
+      color: var(--bad);
+      border: 2px solid var(--edge);
       border-radius: 9px;
-      background: var(--soft-pink);
-      color: var(--accent-dark);
-      border: 1px solid var(--card-border);
-      font-size: 1rem;
-      line-height: 1;
+      box-shadow: 0 2px 0 var(--shadow);
     }
 
-    .btn-icon:hover {
-      background: #ffe4e6;
-      color: #be123c;
+    .gantt-del:hover {
+      background: var(--bad);
+      color: #ffffff;
     }
 
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      border-radius: 10px;
+    .live-preview-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .live-preview-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--mut);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .gantt-answer-note {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .gantt-answer-note.is-wrong {
-      color: var(--err-text);
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
     }
 
     .gantt-answer-note.is-correct {
-      color: var(--ok-text);
+      color: var(--ok-fg);
     }
 
+    .gantt-answer-note.is-wrong {
+      color: var(--bad-fg);
+    }
+
+    /* Gantt Chart Renderer */
     .gantt-scroll {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 2px 10px;
+      padding: 4px 2px 8px;
     }
 
     .gantt-track {
@@ -500,279 +945,1303 @@
     .gantt-seg {
       display: flex;
       flex-direction: column;
-      min-width: 44px;
+      min-width: 48px;
     }
 
     .gantt-box {
-      height: 44px;
+      height: 48px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.84rem;
+      font-family: var(--pixel);
+      font-size: 9px;
       color: #ffffff;
-      border-right: 2px solid #ffffff;
+      border-top: 3px solid var(--edge);
+      border-bottom: 3px solid var(--edge);
+      border-right: 3px solid var(--edge);
       padding: 0 6px;
       white-space: nowrap;
       user-select: none;
+      cursor: pointer;
+      position: relative;
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .gantt-box:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      z-index: 2;
+    }
+
+    .gantt-box.is-compact {
+      height: 36px;
+      font-size: 8px;
     }
 
     .gantt-seg:first-child .gantt-box {
-      border-top-left-radius: 11px;
-      border-bottom-left-radius: 11px;
+      border-left: 3px solid var(--edge);
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
     }
 
     .gantt-seg:last-child .gantt-box {
-      border-top-right-radius: 11px;
-      border-bottom-right-radius: 11px;
-      border-right: none;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
     }
 
     .gantt-box.is-idle {
       background: repeating-linear-gradient(
         -45deg,
-        #fdf2f8,
-        #fdf2f8 7px,
-        #fbcfe8 7px,
-        #fbcfe8 14px
-      );
-      color: #9d174d;
-      border: 1.5px dashed #f472b6;
+        var(--idle),
+        var(--idle) 7px,
+        var(--idle-stripe) 7px,
+        var(--idle-stripe) 14px
+      ) !important;
+      color: var(--fg);
+    }
+
+    .gantt-box.is-highlight {
+      outline: 3px solid var(--gold);
+      outline-offset: -3px;
+      transform: scale(1.03);
+      z-index: 3;
     }
 
     .gantt-ticks {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 4px;
-      padding: 0 1px;
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--mut);
+      margin-top: 6px;
+      padding: 0 2px;
     }
 
-    .gantt-meta {
-      margin-top: 8px;
+    .gantt-detail {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    /* Score / Feedback Banner */
+    .score-banner {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 3px solid var(--edge);
+      box-shadow: 4px 4px 0 var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: slideUp 0.25s ease both;
+    }
+
+    .score-banner.perfect {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: var(--ok);
+    }
+
+    .score-banner.partial {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      border-color: var(--bad);
+    }
+
+    .score-banner.info {
+      background: var(--panel-soft);
+      color: var(--fg);
+    }
+
+    .score-title {
+      font-family: var(--pixel);
+      font-size: 9.5px;
+      line-height: 1.6;
+    }
+
+    .score-sub {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    /* Comparison table winner */
+    td.best-cell {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      font-weight: 900;
+    }
+
+    .err-msg {
+      color: var(--bad);
+      font-weight: 900;
+      font-size: 0.88rem;
+      min-height: 1.2em;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--fg);
+      color: var(--panel);
+      border: 3px solid var(--acc);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: var(--pixel);
+      font-size: 9px;
+      line-height: 1.5;
+      box-shadow: 4px 4px 0 var(--shadow);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: min(92vw, 480px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Help Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 9, 23, 0.65);
+      backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 8px 8px 0 var(--shadow);
+      animation: slideUp 0.22s ease both;
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .cheat-item {
+      background: var(--panel-soft);
+      border: 2px solid var(--edge);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .cheat-item strong {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: var(--acc);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Confetti */
+    .conf {
+      position: fixed;
+      top: -18px;
+      width: 10px;
+      height: 14px;
+      z-index: 80;
+      pointer-events: none;
+      border: 1.5px solid #3b1030;
+      animation: fall 1.9s linear forwards;
+    }
+
+    /* Study Desk: Scratch Paper + Calculator */
+    .study-desk {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--panel-soft);
+      border: 2.5px solid var(--edge);
+      border-radius: 14px;
+    }
+
+    .study-desk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .study-desk-title {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--acc);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desk-body {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .desk-body.split {
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+      align-items: start;
+    }
+
+    .desk-panel {
+      background: var(--panel);
+      border: 2.5px solid var(--edge);
+      border-radius: 14px;
+      padding: 11px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    .desk-panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .scratch-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ink-dot {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2.5px solid var(--edge);
+      box-shadow: 0 2px 0 var(--shadow);
+      cursor: pointer;
+    }
+
+    .ink-dot.active {
+      outline: 3px solid var(--gold);
+      outline-offset: 1px;
+      transform: scale(1.08);
+    }
+
+    .scratch-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #fffdf7;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-canvas-wrap.tall {
+      height: 360px;
+    }
+
+    .scratch-canvas-wrap.paper-grid {
+      background-image:
+        linear-gradient(rgba(230, 65, 127, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 65, 127, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .scratch-canvas-wrap.paper-lined {
+      background-image: linear-gradient(transparent 23px, rgba(230, 65, 127, 0.22) 24px);
+      background-size: 100% 24px;
+    }
+
+    .scratch-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .scratch-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
       font-size: 0.84rem;
-      color: var(--text-muted);
+      font-weight: 800;
+      color: rgba(134, 73, 107, 0.55);
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* Built-in Retro Calculator */
+    .calc-screen {
+      background: #fff5fa;
+      color: #3b1030;
+      border: 2.5px solid var(--edge);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      text-align: right;
+      box-shadow: inset 0 3px 0 rgba(59, 16, 48, 0.08);
+    }
+
+    :root[data-theme="dark"] .calc-screen {
+      background: #1b0a1a;
+      color: #ffeaf5;
+    }
+
+    .calc-expr {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--mut);
+      min-height: 1.25em;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .calc-val {
+      font-family: var(--pixel);
+      font-size: clamp(14px, 3.6vw, 18px);
+      color: var(--acc);
+      margin-top: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .calc-shortcuts {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .calc-shortcuts button {
+      flex: 1 1 auto;
+      font-size: 7.5px;
+      padding: 6px 7px;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .calc-key {
+      font-family: var(--body);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 10px 4px;
+      border-radius: 10px;
+      background: var(--panel-soft);
+      color: var(--fg);
+      box-shadow: 0 3px 0 var(--shadow);
+    }
+
+    .calc-key.op {
+      background: var(--acc2);
+      color: var(--fg);
+    }
+
+    .calc-key.eq {
+      background: var(--acc);
+      color: #ffffff;
+    }
+
+    .calc-key.clr {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .calc-hist {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 22px;
+    }
+
+    .calc-hist-chip {
+      font-family: var(--body);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--panel-soft);
+      border: 1.5px solid var(--edge);
+      box-shadow: none;
+    }
+
+    /* Floating Quick Toolkit Pill (for when scrolled down) */
+    .fab-dock {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      gap: 8px;
+      z-index: 45;
+    }
+
+    .fab-btn {
+      font-family: var(--pixel);
+      font-size: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: var(--acc);
+      color: #ffffff;
+      border: 3px solid var(--edge);
+      box-shadow: 0 4px 0 var(--shadow);
+    }
+
+    .fab-btn.secondary {
+      background: var(--gold);
+      color: #3b1030;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .install-step-box {
+      background: var(--panel-soft);
+      border: 2px solid var(--edge);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+    }
+
+    .install-step-box strong {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: var(--acc);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 780px) {
+      .desk-body.split {
+        grid-template-columns: 1fr;
+      }
     }
 
     footer {
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--mut);
+      padding-top: 6px;
     }
 
-    @media (max-width: 540px) {
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scaleY(0.25);
+        opacity: 0;
+      }
+      to {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(112vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .algo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
       body {
-        padding: 12px 10px 30px;
+        padding: 10px 10px 30px;
       }
 
       .card {
         padding: 14px;
-        border-radius: 16px;
       }
 
-      .setup-grid {
-        flex-direction: column;
-        align-items: stretch;
+      .mode-tabs {
+        grid-template-columns: 1fr;
       }
 
-      .field,
-      .field-small {
-        flex: 1 1 auto;
+      .hud-stats {
+        width: 100%;
+        justify-content: space-between;
       }
 
-      .btn-row button {
-        flex: 1 1 calc(50% - 6px);
-      }
-
-      th,
-      td {
-        padding: 8px 5px;
-        font-size: 0.86rem;
+      .stat-chip {
+        flex: 1;
+        min-width: 0;
       }
 
       .cell-input {
         width: 64px;
-        padding: 6px 4px !important;
-        font-size: 0.86rem !important;
+        font-size: 0.86rem;
+      }
+
+      .gantt-answer-row {
+        grid-template-columns: 24px minmax(78px, 1.15fr) minmax(58px, 1fr) minmax(58px, 1fr) 32px;
+        gap: 5px;
+        padding: 6px;
+      }
+
+      .btn-row > button {
+        flex: 1 1 calc(50% - 6px);
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge" id="offlineBadge">CPU Scheduling Studio</div>
-      <h1>CPU Scheduling Practice</h1>
-      <p class="subtitle">Generate random processes, solve by hand, check your answers, and inspect the Gantt chart.</p>
+  <div class="app">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="status-pill" id="offlineBadge">
+        <span class="status-dot"></span>
+        <span>CPU ARCADE</span>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn-gold btn-sm" type="button" title="Install on Phone">📲 INSTALL</button>
+        <button id="helpBtn" class="btn-ghost btn-sm" type="button" title="Formulas & Rules">? GUIDE</button>
+        <button id="soundBtn" class="btn-ghost btn-sm" type="button" title="Toggle 8-bit Sound Effects">🔊 SFX</button>
+        <button id="themeBtn" class="btn-ghost btn-sm" type="button" title="Switch Light / Dark Mode">🌙 DARK</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+      <h1>🎮 CPU SCHEDULER</h1>
+      <p class="tagline">Level up your OS exam skills — solve levels by hand, build Gantt charts, and battle all 6 algorithms!</p>
     </header>
 
-    <section class="card" aria-label="Setup">
-      <div class="card-title">
-        <span>Problem Setup</span>
-        <span class="pill-note" id="algoPill">FCFS</span>
-      </div>
-      <div class="setup-grid">
-        <div class="field field-small">
-          <label for="processCount">Number of processes (2–10)</label>
-          <input id="processCount" type="number" min="2" max="10" value="4" inputmode="numeric" />
+    <!-- Player HUD -->
+    <section class="card hud-card" aria-label="Player Progress">
+      <div class="hud-grid">
+        <div class="hud-left">
+          <div class="avatar-box" id="rankIcon" aria-hidden="true">🌱</div>
+          <div class="xp-wrap">
+            <div class="xp-top">
+              <span class="rank-name" id="rankTitle">NOVICE SCHEDULER</span>
+              <span class="xp-text" id="xpProgressText">0 / 100 XP</span>
+            </div>
+            <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBar">
+              <div class="xp-fill" id="xpFill"></div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="algorithmSelect">Scheduling algorithm</label>
-          <select id="algorithmSelect">
-            <option value="fcfs">FCFS (First-Come, First-Served)</option>
-            <option value="sjf">SJF (Non-preemptive)</option>
-            <option value="srtf">SRTF (Preemptive)</option>
-            <option value="rr">Round Robin (Quantum = 2)</option>
-            <option value="prio-np">Priority (Non-preemptive)</option>
-            <option value="prio-p">Priority (Preemptive)</option>
-          </select>
-        </div>
-        <button id="generateBtn" class="btn-primary" type="button">Generate</button>
-      </div>
-    </section>
-
-    <section class="card hidden" id="practiceSection" aria-label="Practice table">
-      <div class="card-title">
-        <span>Practice Worksheet</span>
-        <span class="pill-note" id="ruleBadge">Tie-breaker: earlier AT, then lower PID</span>
-      </div>
-
-      <div class="hint-bar" id="formulaHint">
-        Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong> (Total BT &divide; Last CT &times; 100). Answers are compared rounded to 2 decimals.
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>PID</th>
-              <th>AT</th>
-              <th>BT</th>
-              <th class="prio-col hidden">Priority<br /><small>(1 = high)</small></th>
-              <th>CT</th>
-              <th>TAT</th>
-              <th>WT</th>
-            </tr>
-          </thead>
-          <tbody id="processTableBody"></tbody>
-        </table>
-      </div>
-
-      <div class="summary-grid">
-        <div class="summary-item">
-          <label for="avgCT">Average CT</label>
-          <input id="avgCT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
-        </div>
-        <div class="summary-item">
-          <label for="avgTAT">Average TAT</label>
-          <input id="avgTAT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
-        </div>
-        <div class="summary-item">
-          <label for="avgWT">Average WT</label>
-          <input id="avgWT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
-        </div>
-        <div class="summary-item">
-          <label for="cpuUtil">CPU Utilization</label>
-          <div class="input-unit">
-            <input id="cpuUtil" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
-            <span>%</span>
+        <div class="hud-stats">
+          <div class="stat-chip">
+            <span class="k">LEVEL</span>
+            <span class="v" id="hudLevel">1</span>
+          </div>
+          <div class="stat-chip">
+            <span class="k">STREAK</span>
+            <span class="v" id="hudStreak">0🔥</span>
+          </div>
+          <div class="stat-chip gold">
+            <span class="k">BEST</span>
+            <span class="v" id="hudBest">0★</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="gantt-practice" aria-label="Your Gantt chart answer">
-        <div class="gantt-practice-head">
-          <div>
-            <strong>Your Gantt Chart Answer</strong>
-            <div class="gantt-practice-sub">Add blocks in order (Process or IDLE, Start time, End time).</div>
-          </div>
-          <button id="addGanttRowBtn" class="btn-secondary btn-sm" type="button">+ Add block</button>
+    <!-- Mode Switcher -->
+    <nav class="mode-tabs" aria-label="App Modes">
+      <button id="tabPractice" class="mode-tab active" type="button">🕹 PRACTICE ARENA</button>
+      <button id="tabSimulator" class="mode-tab" type="button">⚡ SIMULATOR &amp; COMPARE</button>
+    </nav>
+
+    <!-- ==================== PRACTICE ARENA ==================== -->
+    <main id="practiceView">
+      <!-- Stage 1: Mission Setup -->
+      <section class="card" aria-label="Mission Setup" style="margin-bottom: 16px;">
+        <div class="card-head">
+          <h2>▶ STAGE 1 · PICK YOUR MISSION</h2>
+          <span class="badge accent" id="algoPill">FCFS</span>
         </div>
-        <div id="ganttAnswerList" class="gantt-answer-list"></div>
-        <div id="ganttAnswerNote" class="gantt-answer-note hidden"></div>
-      </div>
 
-      <div class="btn-row">
-        <button id="checkBtn" class="btn-primary" type="button">Check</button>
-        <button id="showAnswersBtn" class="btn-secondary" type="button">Show answers</button>
-        <button id="newProblemBtn" class="btn-ghost" type="button">New problem</button>
-      </div>
+        <div class="algo-grid" id="algoGrid" role="radiogroup" aria-label="Scheduling algorithm">
+          <button type="button" class="algo-btn active" data-algo="fcfs">
+            <span class="a-code">FCFS</span>
+            <span class="a-desc">First-Come, First-Served</span>
+          </button>
+          <button type="button" class="algo-btn" data-algo="sjf">
+            <span class="a-code">SJF</span>
+            <span class="a-desc">Shortest Job First (NP)</span>
+          </button>
+          <button type="button" class="algo-btn" data-algo="srtf">
+            <span class="a-code">SRTF</span>
+            <span class="a-desc">Shortest Remaining (P)</span>
+          </button>
+          <button type="button" class="algo-btn" data-algo="rr">
+            <span class="a-code">ROUND ROBIN</span>
+            <span class="a-desc">Time Quantum Slice</span>
+          </button>
+          <button type="button" class="algo-btn" data-algo="prio-np">
+            <span class="a-code">PRIORITY NP</span>
+            <span class="a-desc">Non-Preemptive (1=High)</span>
+          </button>
+          <button type="button" class="algo-btn" data-algo="prio-p">
+            <span class="a-code">PRIORITY P</span>
+            <span class="a-desc">Preemptive (1=High)</span>
+          </button>
+        </div>
 
-      <div id="scoreBanner" class="score-banner hidden" role="status" aria-live="polite"></div>
-    </section>
+        <div class="controls-bar">
+          <div class="control-group">
+            <div class="stepper-field">
+              <label for="processCount">Processes</label>
+              <div class="stepper">
+                <button type="button" id="procMinus" aria-label="Decrease processes">−</button>
+                <input id="processCount" type="number" min="2" max="10" value="4" inputmode="numeric" />
+                <button type="button" id="procPlus" aria-label="Increase processes">+</button>
+              </div>
+            </div>
 
-    <section class="card hidden" id="ganttSection" aria-label="Gantt chart">
-      <div class="card-title">
-        <span>Gantt Chart</span>
-        <span class="pill-note" id="ganttSummaryPill"></span>
-      </div>
-      <div class="gantt-scroll">
-        <div id="ganttTrack" class="gantt-track"></div>
-      </div>
-      <div id="ganttMeta" class="gantt-meta"></div>
-    </section>
+            <div class="stepper-field hidden" id="quantumField">
+              <label for="quantumInput">Quantum (Q)</label>
+              <div class="stepper">
+                <button type="button" id="qMinus" aria-label="Decrease quantum">−</button>
+                <input id="quantumInput" type="number" min="1" max="8" value="2" inputmode="numeric" />
+                <button type="button" id="qPlus" aria-label="Increase quantum">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="generateBtn" class="btn-primary" type="button">🎲 NEW LEVEL</button>
+        </div>
+      </section>
+
+      <!-- Stage 2: Practice Worksheet -->
+      <section class="card" id="practiceSection" aria-label="Practice Worksheet" style="margin-bottom: 16px;">
+        <div class="card-head">
+          <h2>★ STAGE 2 · SOLVE THE LEVEL</h2>
+          <span class="badge" id="ruleBadge">Tie-break: earlier AT → lower PID</span>
+        </div>
+
+        <div class="rule-strip">
+          <div id="formulaHint">Solve by hand, then press <strong>CHECK</strong>! Answers match to 2 decimals.</div>
+          <div class="formula-pills">
+            <span class="fpill">TAT = CT − AT</span>
+            <span class="fpill">WT = TAT − BT</span>
+            <span class="fpill">CPU % = (Total BT ÷ Last CT) × 100</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>AT</th>
+                <th>BT</th>
+                <th class="prio-col hidden">PRIO<small>(1 = high)</small></th>
+                <th>CT</th>
+                <th>TAT</th>
+                <th>WT</th>
+              </tr>
+            </thead>
+            <tbody id="processTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Study Desk: Built-in Scratch Paper + Calculator -->
+        <div class="study-desk" id="studyDesk" aria-label="Scratch Paper and Calculator">
+          <div class="study-desk-head">
+            <span class="study-desk-title">🧰 STUDY DESK · SCRATCH PAPER &amp; CALC</span>
+            <div class="btn-row">
+              <button id="toggleScratchBtn" class="btn-sm btn-ghost" type="button">✏️ SCRATCH PAPER</button>
+              <button id="toggleCalcBtn" class="btn-sm btn-ghost" type="button">🧮 CALCULATOR</button>
+              <button id="toggleBothBtn" class="btn-sm btn-ghost" type="button">📌 BOTH</button>
+            </div>
+          </div>
+
+          <div class="desk-body hidden" id="deskBody">
+            <!-- Scratch Paper Pad -->
+            <div class="desk-panel hidden" id="scratchPanel">
+              <div class="desk-panel-bar">
+                <div class="scratch-tools">
+                  <button type="button" class="ink-dot active" data-color="#3b1030" style="background:#3b1030" title="Plum Ink" aria-label="Plum Ink"></button>
+                  <button type="button" class="ink-dot" data-color="#e6417f" style="background:#e6417f" title="Pink Ink" aria-label="Pink Ink"></button>
+                  <button type="button" class="ink-dot" data-color="#0284c7" style="background:#0284c7" title="Blue Ink" aria-label="Blue Ink"></button>
+                  <button type="button" class="ink-dot" data-color="#15803d" style="background:#15803d" title="Green Ink" aria-label="Green Ink"></button>
+                  <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 ERASE</button>
+                  <button id="penSizeBtn" class="btn-sm btn-ghost" type="button" title="Pen Size">● MED</button>
+                </div>
+                <div class="scratch-tools">
+                  <button id="stampGanttBtn" class="btn-sm btn-gold" type="button" title="Draw a starter Gantt chart box">📏 GANTT BOX</button>
+                  <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦ GRID</button>
+                  <button id="tallPaperBtn" class="btn-sm btn-ghost" type="button" title="Expand Paper Height">↕ TALL</button>
+                  <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ UNDO</button>
+                  <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Scratch Paper">🗑 CLEAR</button>
+                </div>
+              </div>
+              <div class="scratch-canvas-wrap paper-grid" id="scratchWrap">
+                <canvas id="scratchCanvas"></canvas>
+                <div class="scratch-placeholder" id="scratchPlaceholder">
+                  ✏️ Draw your Gantt chart or scratch math here with your finger, stylus, or mouse!<br />Tip: Tap 📏 GANTT BOX to stamp a timeline frame.
+                </div>
+              </div>
+            </div>
+
+            <!-- Built-in Arcade Calculator -->
+            <div class="desk-panel hidden" id="calcPanel">
+              <div class="calc-screen">
+                <div class="calc-expr" id="calcExpr">0</div>
+                <div class="calc-val" id="calcVal">0</div>
+              </div>
+              <div class="calc-shortcuts">
+                <button id="calcDivN" class="btn-gold" type="button" title="Divide by current process count">÷ N (AVG)</button>
+                <button id="calcPct" class="btn-ghost" type="button" title="Multiply by 100 for CPU %">×100%</button>
+                <button id="calcCopy" class="btn-ok" type="button" title="Copy answer">📋 COPY</button>
+              </div>
+              <div class="calc-keys" id="calcKeys">
+                <button type="button" class="calc-key clr" data-k="C">C</button>
+                <button type="button" class="calc-key op" data-k="BS">⌫</button>
+                <button type="button" class="calc-key op" data-k="(">(</button>
+                <button type="button" class="calc-key op" data-k=")">)</button>
+
+                <button type="button" class="calc-key" data-k="7">7</button>
+                <button type="button" class="calc-key" data-k="8">8</button>
+                <button type="button" class="calc-key" data-k="9">9</button>
+                <button type="button" class="calc-key op" data-k="/">÷</button>
+
+                <button type="button" class="calc-key" data-k="4">4</button>
+                <button type="button" class="calc-key" data-k="5">5</button>
+                <button type="button" class="calc-key" data-k="6">6</button>
+                <button type="button" class="calc-key op" data-k="*">×</button>
+
+                <button type="button" class="calc-key" data-k="1">1</button>
+                <button type="button" class="calc-key" data-k="2">2</button>
+                <button type="button" class="calc-key" data-k="3">3</button>
+                <button type="button" class="calc-key op" data-k="-">−</button>
+
+                <button type="button" class="calc-key" data-k="0">0</button>
+                <button type="button" class="calc-key" data-k=".">.</button>
+                <button type="button" class="calc-key eq" data-k="=">=</button>
+                <button type="button" class="calc-key op" data-k="+">+</button>
+              </div>
+              <div class="calc-hist" id="calcHist"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <label for="avgCT">AVG CT</label>
+            <input id="avgCT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+          </div>
+          <div class="summary-box">
+            <label for="avgTAT">AVG TAT</label>
+            <input id="avgTAT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+          </div>
+          <div class="summary-box">
+            <label for="avgWT">AVG WT</label>
+            <input id="avgWT" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+          </div>
+          <div class="summary-box">
+            <label for="cpuUtil">CPU UTIL</label>
+            <div class="unit-wrap">
+              <input id="cpuUtil" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gantt Answer Builder -->
+        <div class="gantt-builder" aria-label="Your Gantt Chart Answer">
+          <div class="gantt-builder-head">
+            <div>
+              <strong>🧱 BUILD YOUR GANTT CHART</strong>
+              <span class="gantt-builder-sub">Tap a process chip to quick-add a block, or edit Start &amp; End times below.</span>
+            </div>
+            <div class="btn-row">
+              <button id="addGanttRowBtn" class="btn-ghost btn-sm" type="button">+ BLOCK</button>
+              <button id="clearGanttBtn" class="btn-ghost btn-sm" type="button">↺ RESET</button>
+            </div>
+          </div>
+
+          <div class="quick-chips" id="quickGanttChips"></div>
+          <div id="ganttAnswerList" class="gantt-answer-list"></div>
+
+          <div class="live-preview-box" id="livePreviewWrap">
+            <div class="live-preview-label">
+              <span>👀 Live Preview of Your Timeline</span>
+              <span id="livePreviewMeta"></span>
+            </div>
+            <div class="gantt-scroll">
+              <div id="liveGanttPreview" class="gantt-track"></div>
+            </div>
+          </div>
+
+          <div id="ganttAnswerNote" class="gantt-answer-note hidden"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 16px;">
+          <button id="checkBtn" class="btn-primary" type="button">✔ CHECK ANSWERS</button>
+          <button id="hintBtn" class="btn-gold" type="button">💡 HINT</button>
+          <button id="showAnswersBtn" class="btn-ghost" type="button">👀 SHOW ANSWERS</button>
+          <button id="newProblemBtn" class="btn-ghost" type="button">🎲 NEXT LEVEL</button>
+        </div>
+
+        <div id="scoreBanner" class="score-banner hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Stage 3: Solution Gantt Chart -->
+      <section class="card hidden" id="ganttSection" aria-label="Solution Gantt Chart">
+        <div class="card-head">
+          <h2>🏆 SOLUTION TIMELINE</h2>
+          <div class="btn-row">
+            <span class="badge accent" id="ganttSummaryPill"></span>
+            <button id="replayPracticeGantt" class="btn-sm btn-ghost" type="button">▶ REPLAY</button>
+          </div>
+        </div>
+        <div class="gantt-scroll">
+          <div id="ganttTrack" class="gantt-track"></div>
+        </div>
+        <div id="ganttMeta" class="gantt-detail"></div>
+      </section>
+    </main>
+
+    <!-- ==================== SIMULATOR & COMPARE ==================== -->
+    <main id="simulatorView" class="hidden">
+      <section class="card" style="margin-bottom: 16px;">
+        <div class="card-head">
+          <h2>⚡ CUSTOM SIMULATOR</h2>
+          <span class="badge accent" id="simAlgoPill">FCFS</span>
+        </div>
+
+        <div class="controls-bar" style="margin-bottom: 14px;">
+          <div class="control-group">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.88rem;">
+              Algorithm
+              <select id="simAlgo">
+                <option value="fcfs">FCFS (First-Come, First-Served)</option>
+                <option value="sjf">SJF (Non-preemptive)</option>
+                <option value="srtf">SRTF (Preemptive)</option>
+                <option value="rr">Round Robin</option>
+                <option value="prio-np">Priority (Non-preemptive)</option>
+                <option value="prio-p">Priority (Preemptive)</option>
+              </select>
+            </label>
+            <label id="simQWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.88rem;">
+              Quantum
+              <input id="simQ" type="number" min="1" max="10" value="2" style="width:68px;text-align:center;" />
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button id="simLoadPractice" class="btn-ghost btn-sm" type="button">📥 USE PRACTICE</button>
+            <button id="simRandom" class="btn-ghost btn-sm" type="button">🎲 RANDOM</button>
+            <button id="simAdd" class="btn-ghost btn-sm" type="button">+ ADD</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>ARRIVAL (AT)</th>
+                <th>BURST (BT)</th>
+                <th>PRIORITY<small>(1 = high)</small></th>
+                <th>DEL</th>
+              </tr>
+            </thead>
+            <tbody id="simInputBody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="margin-top: 14px;">
+          <button id="simRunBtn" class="btn-primary" type="button">▶ COMPUTE</button>
+          <button id="simCompareBtn" class="btn-ok" type="button">⚔ COMPARE ALL 6</button>
+          <span id="simErr" class="err-msg"></span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="simOutputCard" style="margin-bottom: 16px;">
+        <div class="card-head">
+          <h2>📊 COMPUTED RESULTS</h2>
+          <div class="btn-row">
+            <span class="badge accent" id="simResBadge"></span>
+            <button id="replaySimGantt" class="btn-sm btn-ghost" type="button">▶ REPLAY</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>AT</th>
+                <th>BT</th>
+                <th class="sim-prio-col hidden">PRIO</th>
+                <th>CT</th>
+                <th>TAT</th>
+                <th>WT</th>
+              </tr>
+            </thead>
+            <tbody id="simResBody"></tbody>
+          </table>
+        </div>
+
+        <div id="simSummary" class="gantt-detail"></div>
+
+        <div class="sub-heading">TIMELINE (TAP ANY BLOCK TO INSPECT)</div>
+        <div class="gantt-scroll">
+          <div id="simGanttTrack" class="gantt-track"></div>
+        </div>
+        <div id="simGanttInspect" class="gantt-detail" style="margin-top:8px;">Tap or hover any Gantt block to inspect its start time, end time, and duration.</div>
+      </section>
+
+      <section class="card hidden" id="simCompareCard">
+        <div class="card-head">
+          <h2>⚔ ALGORITHM BATTLE ROYALE</h2>
+          <span class="badge">👑 Green = Best Score</span>
+        </div>
+        <div class="table-wrap">
+          <table id="simCompareTable"></table>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: lower number = higher priority
+      Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: 1 = highest &bull; Press Enter to check!
     </footer>
+  </div>
+
+  <!-- Floating Quick Access Dock -->
+  <div class="fab-dock" aria-label="Quick Study Tools">
+    <button id="fabScratch" class="fab-btn secondary" type="button" title="Jump to Scratch Paper">✏️ SCRATCH</button>
+    <button id="fabCalc" class="fab-btn" type="button" title="Open Quick Calculator">🧮 CALC</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Install on Phone Modal -->
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="installTitle">📲 INSTALL ON YOUR PHONE</h2>
+        <button id="closeInstallBtn" class="btn-sm btn-danger" type="button">✕ CLOSE</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:0.9rem;">
+        Install <strong>CPU Scheduler Arcade</strong> on your home screen so it opens full-screen like a real app and works <strong>100% offline</strong>!
+      </p>
+      <div id="nativeInstallWrap" class="hidden" style="margin-bottom:12px;">
+        <button id="triggerNativeInstall" class="btn-primary" type="button" style="width:100%;">✨ INSTALL APP NOW</button>
+      </div>
+      <div class="install-steps">
+        <div class="install-step-box">
+          <strong>🤖 ANDROID (CHROME / EDGE)</strong>
+          <div>1. Tap the <strong>⋮ menu</strong> at the top-right corner.</div>
+          <div>2. Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</div>
+          <div>3. Tap <strong>Install</strong> — done! It'll appear with the pink CPU icon.</div>
+        </div>
+        <div class="install-step-box">
+          <strong>🍎 IPHONE / IPAD (SAFARI)</strong>
+          <div>1. Open this site in <strong>Safari</strong>.</div>
+          <div>2. Tap the <strong>Share button (⬆)</strong> at the bottom bar.</div>
+          <div>3. Scroll down and tap <strong>"Add to Home Screen"</strong> → <strong>Add</strong>!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Formula & Rules Guide Modal -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="helpTitle">📖 QUICK CHEAT SHEET</h2>
+        <button id="closeHelpBtn" class="btn-sm btn-danger" type="button">✕ CLOSE</button>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-item">
+          <strong>📐 CORE FORMULAS</strong>
+          <div>• <b>CT</b> = Time when process finishes</div>
+          <div>• <b>TAT</b> = CT − AT (Turnaround)</div>
+          <div>• <b>WT</b> = TAT − BT (Waiting)</div>
+          <div>• <b>CPU %</b> = (Total BT ÷ Last CT) × 100</div>
+        </div>
+        <div class="cheat-item">
+          <strong>⚖️ TIE-BREAKING RULES</strong>
+          <div>• Earlier Arrival Time (AT) wins first</div>
+          <div>• If AT is tied, lower PID (P1 before P2) wins</div>
+          <div>• Priority: <b>1 = Highest Priority</b></div>
+          <div>• Round Robin: new arrivals join queue <i>before</i> a preempted process</div>
+        </div>
+        <div class="cheat-item">
+          <strong>🧠 NON-PREEMPTIVE</strong>
+          <div>• <b>FCFS:</b> Runs in arrival order</div>
+          <div>• <b>SJF:</b> Shortest BT among arrived processes</div>
+          <div>• <b>Priority NP:</b> Lowest priority # runs to finish</div>
+        </div>
+        <div class="cheat-item">
+          <strong>⚡ PREEMPTIVE</strong>
+          <div>• <b>SRTF:</b> Switches if a newly arrived job has strictly smaller remaining time</div>
+          <div>• <b>Priority P:</b> Switches if a higher-priority job arrives</div>
+          <div>• <b>Round Robin:</b> Runs up to Quantum (Q) units per turn</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.84rem;color:var(--mut);margin:8px 0 0;">
+        <b>Tip:</b> In Practice Arena, tap the colorful <code>+ P1</code>, <code>+ P2</code> chips to build your Gantt chart fast — each new block automatically starts where the previous one ended!
+      </p>
+    </div>
   </div>
 
   <script>
     (function () {
       "use strict";
 
-      const RR_QUANTUM = 2;
-
       const ALGO_LABELS = {
         fcfs: "FCFS",
         sjf: "SJF (Non-preemptive)",
         srtf: "SRTF (Preemptive)",
-        rr: "Round Robin (Q = 2)",
+        rr: "Round Robin",
         "prio-np": "Priority (Non-preemptive)",
         "prio-p": "Priority (Preemptive)"
       };
 
       const BLOCK_PALETTE = [
+        "#e6417f",
+        "#9333ea",
         "#ec4899",
+        "#0ea5e9",
+        "#f97316",
+        "#10b981",
         "#db2777",
-        "#f472b6",
-        "#c026d3",
+        "#6366f1",
         "#e11d48",
-        "#a855f7",
-        "#fb7185",
-        "#d946ef",
-        "#be185d",
-        "#9333ea"
+        "#14b8a6"
       ];
 
-      let currentProcesses = [];
+      const RANKS = [
+        { minLv: 1, icon: "🌱", name: "NOVICE SCHEDULER" },
+        { minLv: 3, icon: "⚙️", name: "QUEUE APPRENTICE" },
+        { minLv: 5, icon: "⚡", name: "CPU WIZARD" },
+        { minLv: 8, icon: "👑", name: "KERNEL MASTER" },
+        { minLv: 12, icon: "🏆", name: "OS LEGEND" }
+      ];
 
-      const countInput = document.getElementById("processCount");
-      const algoSelect = document.getElementById("algorithmSelect");
-      const algoPill = document.getElementById("algoPill");
-      const generateBtn = document.getElementById("generateBtn");
-      const practiceSection = document.getElementById("practiceSection");
-      const processTableBody = document.getElementById("processTableBody");
-      const avgCTInput = document.getElementById("avgCT");
-      const avgTATInput = document.getElementById("avgTAT");
-      const avgWTInput = document.getElementById("avgWT");
-      const cpuUtilInput = document.getElementById("cpuUtil");
-      const checkBtn = document.getElementById("checkBtn");
-      const showAnswersBtn = document.getElementById("showAnswersBtn");
-      const newProblemBtn = document.getElementById("newProblemBtn");
-      const scoreBanner = document.getElementById("scoreBanner");
-      const ganttSection = document.getElementById("ganttSection");
-      const ganttTrack = document.getElementById("ganttTrack");
-      const ganttSummaryPill = document.getElementById("ganttSummaryPill");
-      const ganttMeta = document.getElementById("ganttMeta");
-      const formulaHint = document.getElementById("formulaHint");
-      const offlineBadge = document.getElementById("offlineBadge");
-      const addGanttRowBtn = document.getElementById("addGanttRowBtn");
-      const ganttAnswerList = document.getElementById("ganttAnswerList");
-      const ganttAnswerNote = document.getElementById("ganttAnswerNote");
+      const STORAGE_KEY = "cpuSchedArcadeV2";
+
+      // State
+      let currentAlgo = "fcfs";
+      let currentQuantum = 2;
+      let currentProcesses = [];
+      let levelAwarded = false;
+      let levelRevealed = false;
+      let hintsUsedThisLevel = 0;
+
+      let player = {
+        xp: 0,
+        level: 1,
+        streak: 0,
+        best: 0,
+        sound: true,
+        theme: "light"
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("cpuSched") || "{}");
+        if (saved && typeof saved === "object") {
+          player = { ...player, ...saved };
+        }
+      } catch (e) {}
+
+      // DOM refs
+      const $ = (s) => document.querySelector(s);
+      const offlineBadge = $("#offlineBadge");
+      const helpBtn = $("#helpBtn");
+      const closeHelpBtn = $("#closeHelpBtn");
+      const helpModal = $("#helpModal");
+      const soundBtn = $("#soundBtn");
+      const themeBtn = $("#themeBtn");
+      const toastEl = $("#toast");
+
+      const tabPractice = $("#tabPractice");
+      const tabSimulator = $("#tabSimulator");
+      const practiceView = $("#practiceView");
+      const simulatorView = $("#simulatorView");
+
+      const algoGrid = $("#algoGrid");
+      const algoPill = $("#algoPill");
+      const processCountInput = $("#processCount");
+      const quantumField = $("#quantumField");
+      const quantumInput = $("#quantumInput");
+      const generateBtn = $("#generateBtn");
+      const practiceSection = $("#practiceSection");
+      const processTableBody = $("#processTableBody");
+      const formulaHint = $("#formulaHint");
+      const avgCTInput = $("#avgCT");
+      const avgTATInput = $("#avgTAT");
+      const avgWTInput = $("#avgWT");
+      const cpuUtilInput = $("#cpuUtil");
+      const quickGanttChips = $("#quickGanttChips");
+      const ganttAnswerList = $("#ganttAnswerList");
+      const addGanttRowBtn = $("#addGanttRowBtn");
+      const clearGanttBtn = $("#clearGanttBtn");
+      const liveGanttPreview = $("#liveGanttPreview");
+      const livePreviewMeta = $("#livePreviewMeta");
+      const ganttAnswerNote = $("#ganttAnswerNote");
+      const checkBtn = $("#checkBtn");
+      const hintBtn = $("#hintBtn");
+      const showAnswersBtn = $("#showAnswersBtn");
+      const newProblemBtn = $("#newProblemBtn");
+      const scoreBanner = $("#scoreBanner");
+      const ganttSection = $("#ganttSection");
+      const ganttTrack = $("#ganttTrack");
+      const ganttSummaryPill = $("#ganttSummaryPill");
+      const ganttMeta = $("#ganttMeta");
+      const replayPracticeGantt = $("#replayPracticeGantt");
+
+      // Simulator DOM refs
+      const simAlgo = $("#simAlgo");
+      const simAlgoPill = $("#simAlgoPill");
+      const simQWrap = $("#simQWrap");
+      const simQ = $("#simQ");
+      const simInputBody = $("#simInputBody");
+      const simLoadPractice = $("#simLoadPractice");
+      const simRandom = $("#simRandom");
+      const simAdd = $("#simAdd");
+      const simRunBtn = $("#simRunBtn");
+      const simCompareBtn = $("#simCompareBtn");
+      const simErr = $("#simErr");
+      const simOutputCard = $("#simOutputCard");
+      const simResBadge = $("#simResBadge");
+      const simResBody = $("#simResBody");
+      const simSummary = $("#simSummary");
+      const simGanttTrack = $("#simGanttTrack");
+      const simGanttInspect = $("#simGanttInspect");
+      const replaySimGantt = $("#replaySimGantt");
+      const simCompareCard = $("#simCompareCard");
+      const simCompareTable = $("#simCompareTable");
+
+      let lastPracticeSol = null;
+      let lastSimSol = null;
+
+      // ==================== 8-BIT SYNTH AUDIO ====================
+      let audioCtx = null;
+      function playSfx(type) {
+        if (!player.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          const tone = (freq, start, dur, wave = "square", gainVal = 0.06) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(freq, now + start);
+            g.gain.setValueAtTime(gainVal, now + start);
+            g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + dur);
+          };
+
+          if (type === "click") {
+            tone(520, 0, 0.055, "square", 0.04);
+          } else if (type === "add") {
+            tone(440, 0, 0.05, "triangle", 0.06);
+            tone(660, 0.045, 0.06, "triangle", 0.05);
+          } else if (type === "hint") {
+            tone(587, 0, 0.07, "sine", 0.06);
+            tone(880, 0.07, 0.12, "sine", 0.06);
+          } else if (type === "wrong") {
+            tone(240, 0, 0.11, "sawtooth", 0.05);
+            tone(185, 0.11, 0.16, "sawtooth", 0.05);
+          } else if (type === "win") {
+            tone(523.25, 0, 0.09, "square", 0.05);
+            tone(659.25, 0.09, 0.09, "square", 0.05);
+            tone(783.99, 0.18, 0.09, "square", 0.05);
+            tone(1046.5, 0.27, 0.24, "square", 0.06);
+          }
+        } catch (e) {}
+      }
+
+      // ==================== HELPERS ====================
+      function savePlayer() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(player));
+        } catch (e) {}
+      }
 
       function randInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -787,6 +2256,86 @@
         return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, "");
       }
 
+      function pidColor(pidNum) {
+        return BLOCK_PALETTE[((pidNum || 1) - 1) % BLOCK_PALETTE.length];
+      }
+
+      function algoDisplayLabel(algo, q) {
+        if (algo === "rr") return `Round Robin (Q = ${q})`;
+        return ALGO_LABELS[algo] || algo;
+      }
+
+      function isPriorityAlgo(algo) {
+        return algo === "prio-np" || algo === "prio-p";
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function launchConfetti() {
+        const colors = ["#ff4f9a", "#ffd166", "#34d399", "#60a5fa", "#c084fc", "#ffffff"];
+        for (let i = 0; i < 46; i++) {
+          const piece = document.createElement("i");
+          piece.className = "conf";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDelay = Math.random() * 0.45 + "s";
+          piece.style.width = randInt(8, 13) + "px";
+          piece.style.height = randInt(10, 16) + "px";
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 2500);
+        }
+      }
+
+      // ==================== HUD & THEME ====================
+      function xpForLevel(lv) {
+        return 100 + (lv - 1) * 40;
+      }
+
+      function awardXp(amount) {
+        if (amount <= 0) return false;
+        player.xp += amount;
+        let leveledUp = false;
+        while (player.xp >= xpForLevel(player.level)) {
+          player.xp -= xpForLevel(player.level);
+          player.level += 1;
+          leveledUp = true;
+        }
+        savePlayer();
+        renderHud();
+        return leveledUp;
+      }
+
+      function renderHud() {
+        const needed = xpForLevel(player.level);
+        const pct = Math.min(100, Math.round((player.xp / needed) * 100));
+        let rank = RANKS[0];
+        for (const r of RANKS) {
+          if (player.level >= r.minLv) rank = r;
+        }
+
+        $("#rankIcon").textContent = rank.icon;
+        $("#rankTitle").textContent = rank.name;
+        $("#xpProgressText").textContent = `${player.xp} / ${needed} XP`;
+        $("#xpFill").style.width = pct + "%";
+        $("#xpBar").setAttribute("aria-valuenow", String(pct));
+        $("#hudLevel").textContent = String(player.level);
+        $("#hudStreak").textContent = `${player.streak}🔥`;
+        $("#hudBest").textContent = `${player.best}★`;
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", player.theme);
+        themeBtn.textContent = player.theme === "dark" ? "☀️ LIGHT" : "🌙 DARK";
+        soundBtn.textContent = player.sound ? "🔊 SFX" : "🔇 MUTE";
+      }
+
+      // ==================== SCHEDULING ENGINE ====================
       function compareArrivalThenPid(a, b) {
         if (a.at !== b.at) return a.at - b.at;
         return a.pidNum - b.pidNum;
@@ -800,7 +2349,12 @@
           if (prev && prev.label === blk.label && prev.end === blk.start) {
             prev.end = blk.end;
           } else {
-            merged.push({ label: blk.label, pidNum: blk.pidNum, start: blk.start, end: blk.end });
+            merged.push({
+              label: blk.label,
+              pidNum: blk.pidNum,
+              start: blk.start,
+              end: blk.end
+            });
           }
         }
         return merged;
@@ -816,11 +2370,11 @@
         });
 
         const n = rows.length;
-        const totalBT = rows.reduce((sum, r) => sum + r.bt, 0);
-        const totalCT = rows.reduce((sum, r) => sum + r.ct, 0);
-        const totalTAT = rows.reduce((sum, r) => sum + r.tat, 0);
-        const totalWT = rows.reduce((sum, r) => sum + r.wt, 0);
-        const lastCT = rows.reduce((max, r) => Math.max(max, r.ct), 0);
+        const totalBT = rows.reduce((s, r) => s + r.bt, 0);
+        const totalCT = rows.reduce((s, r) => s + r.ct, 0);
+        const totalTAT = rows.reduce((s, r) => s + r.tat, 0);
+        const totalWT = rows.reduce((s, r) => s + r.wt, 0);
+        const lastCT = rows.reduce((m, r) => Math.max(m, r.ct), 0);
 
         return {
           rows,
@@ -834,7 +2388,6 @@
         };
       }
 
-      // First-Come, First-Served: runs processes in order of arrival time, breaking ties by lower PID.
       function scheduleFCFS(processes) {
         const ordered = [...processes].sort(compareArrivalThenPid);
         const ct = {};
@@ -853,7 +2406,6 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      // Shortest Job First (non-preemptive): picks the ready process with the smallest burst time and runs it to completion.
       function scheduleSJF(processes) {
         const done = new Set();
         const ct = {};
@@ -878,7 +2430,6 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      // Shortest Remaining Time First (preemptive): steps one unit at a time, always running the ready process with the least remaining burst time.
       function scheduleSRTF(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
@@ -907,8 +2458,8 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      // Round Robin (quantum = 2): simulates one unit at a time; newly arrived processes join the ready queue before a preempted process.
-      function scheduleRoundRobin(processes, quantum = RR_QUANTUM) {
+      function scheduleRoundRobin(processes, quantum = 2) {
+        const q = Math.max(1, parseInt(quantum, 10) || 2);
         const rem = {};
         const enqueued = {};
         for (const p of processes) {
@@ -960,7 +2511,7 @@
             completed += 1;
             current = null;
             sliceUsed = 0;
-          } else if (sliceUsed === quantum) {
+          } else if (sliceUsed === q) {
             queue.push(current);
             current = null;
             sliceUsed = 0;
@@ -970,7 +2521,6 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      // Priority (non-preemptive): picks the ready process with the highest priority (lowest priority number) and runs it to completion.
       function schedulePriorityNonPreemptive(processes) {
         const done = new Set();
         const ct = {};
@@ -995,7 +2545,6 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      // Priority (preemptive): steps one unit at a time, always running the ready process with the highest priority (lowest priority number).
       function schedulePriorityPreemptive(processes) {
         const rem = {};
         for (const p of processes) rem[p.pid] = p.bt;
@@ -1024,33 +2573,93 @@
         return finalizeSolution(processes, ct, blocks);
       }
 
-      function solveCurrent(processes, algo) {
+      function solveCurrent(processes, algo, quantum = 2) {
         switch (algo) {
           case "fcfs": return scheduleFCFS(processes);
           case "sjf": return scheduleSJF(processes);
           case "srtf": return scheduleSRTF(processes);
-          case "rr": return scheduleRoundRobin(processes, RR_QUANTUM);
+          case "rr": return scheduleRoundRobin(processes, quantum);
           case "prio-np": return schedulePriorityNonPreemptive(processes);
           case "prio-p": return schedulePriorityPreemptive(processes);
           default: return scheduleFCFS(processes);
         }
       }
 
-      function isPriorityAlgo(algo) {
-        return algo === "prio-np" || algo === "prio-p";
+      // ==================== GANTT RENDERER ====================
+      function renderGanttTrack(container, segments, options = {}) {
+        const { compact = false, animateDelay = 0.06, onSelect = null } = options;
+        container.innerHTML = "";
+        if (!segments || segments.length === 0) return;
+
+        const totalDuration = Math.max(
+          1,
+          segments.reduce((sum, s) => sum + Math.max(1, s.end - s.start), 0)
+        );
+
+        segments.forEach((seg, idx) => {
+          const duration = Math.max(1, seg.end - seg.start);
+          const segEl = document.createElement("div");
+          segEl.className = "gantt-seg";
+          segEl.style.flex = `${duration} 0 ${Math.max(compact ? 42 : 50, Math.round((duration / totalDuration) * 340))}px`;
+
+          const box = document.createElement("div");
+          box.className = "gantt-box" + (seg.label === "IDLE" ? " is-idle" : "") + (compact ? " is-compact" : "");
+          box.textContent = seg.label;
+          box.style.animationDelay = `${idx * animateDelay}s`;
+          if (seg.label !== "IDLE") {
+            const pNum = seg.pidNum || parseInt(String(seg.label).replace(/\D/g, ""), 10) || 1;
+            box.style.background = pidColor(pNum);
+          }
+          box.title = `${seg.label}: ${seg.start} → ${seg.end} (${seg.end - seg.start} unit${seg.end - seg.start === 1 ? "" : "s"})`;
+
+          if (onSelect) {
+            box.addEventListener("click", () => {
+              container.querySelectorAll(".gantt-box").forEach((b) => b.classList.remove("is-highlight"));
+              box.classList.add("is-highlight");
+              onSelect(seg, idx);
+            });
+            box.addEventListener("mouseenter", () => onSelect(seg, idx));
+          }
+
+          const ticks = document.createElement("div");
+          ticks.className = "gantt-ticks";
+          const startTick = document.createElement("span");
+          startTick.textContent = String(seg.start);
+          ticks.appendChild(startTick);
+
+          if (idx === segments.length - 1 || (segments[idx + 1] && segments[idx + 1].start !== seg.end)) {
+            const endTick = document.createElement("span");
+            endTick.textContent = String(seg.end);
+            ticks.appendChild(endTick);
+          }
+
+          segEl.appendChild(box);
+          segEl.appendChild(ticks);
+          container.appendChild(segEl);
+        });
       }
 
-      function clampProcessCount() {
-        let val = parseInt(countInput.value, 10);
-        if (Number.isNaN(val)) val = 4;
-        val = Math.max(2, Math.min(10, val));
-        countInput.value = String(val);
-        return val;
+      // ==================== PRACTICE ARENA ====================
+      function clampCount() {
+        let v = parseInt(processCountInput.value, 10);
+        if (Number.isNaN(v)) v = 4;
+        v = Math.max(2, Math.min(10, v));
+        processCountInput.value = String(v);
+        return v;
+      }
+
+      function clampQuantum() {
+        let q = parseInt(quantumInput.value, 10);
+        if (Number.isNaN(q)) q = 2;
+        q = Math.max(1, Math.min(8, q));
+        quantumInput.value = String(q);
+        currentQuantum = q;
+        return q;
       }
 
       function generateRandomProcesses(count) {
         const list = [];
-        for (let i = 1; i <= count; i += 1) {
+        for (let i = 1; i <= count; i++) {
           list.push({
             pid: "P" + i,
             pidNum: i,
@@ -1062,36 +2671,79 @@
         return list;
       }
 
-      function clearFeedbackAndGantt() {
-        const allInputs = practiceSection.querySelectorAll("input, select");
-        for (const inp of allInputs) {
-          inp.classList.remove("is-correct", "is-wrong");
+      function updateAlgoUI() {
+        const showPrio = isPriorityAlgo(currentAlgo);
+        document.querySelectorAll(".prio-col").forEach((col) => col.classList.toggle("hidden", !showPrio));
+        quantumField.classList.toggle("hidden", currentAlgo !== "rr");
+
+        algoGrid.querySelectorAll(".algo-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.algo === currentAlgo);
+        });
+
+        algoPill.textContent = algoDisplayLabel(currentAlgo, currentQuantum);
+
+        if (currentAlgo === "prio-np") {
+          formulaHint.innerHTML = "<strong>Priority (Non-preemptive):</strong> Pick the ready process with the <strong>lowest priority # (1 = highest)</strong> and run it to completion.";
+        } else if (currentAlgo === "prio-p") {
+          formulaHint.innerHTML = "<strong>Priority (Preemptive):</strong> At every unit, run the ready process with the <strong>lowest priority # (1 = highest)</strong>. Preempt if a higher-priority job arrives!";
+        } else if (currentAlgo === "rr") {
+          formulaHint.innerHTML = `<strong>Round Robin (Q = ${currentQuantum}):</strong> Each process runs up to <strong>${currentQuantum}</strong> units per turn. New arrivals join the queue <strong>before</strong> a preempted process.`;
+        } else if (currentAlgo === "sjf") {
+          formulaHint.innerHTML = "<strong>SJF (Non-preemptive):</strong> Pick the ready process with the <strong>smallest Burst Time (BT)</strong> and run it to completion.";
+        } else if (currentAlgo === "srtf") {
+          formulaHint.innerHTML = "<strong>SRTF (Preemptive):</strong> Always run the ready process with the <strong>smallest remaining burst time</strong>. Preempt immediately when a shorter job arrives!";
+        } else {
+          formulaHint.innerHTML = "<strong>FCFS:</strong> Run processes strictly in order of <strong>Arrival Time (AT)</strong>. Break ties using the lower PID.";
         }
-        const ganttRows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
-        for (const row of ganttRows) {
-          row.classList.remove("is-correct", "is-wrong");
-        }
-        ganttAnswerNote.classList.add("hidden");
-        ganttAnswerNote.classList.remove("is-correct", "is-wrong");
-        ganttAnswerNote.textContent = "";
-        scoreBanner.classList.add("hidden");
-        scoreBanner.classList.remove("perfect", "partial");
-        scoreBanner.textContent = "";
-        ganttSection.classList.add("hidden");
-        ganttTrack.innerHTML = "";
       }
 
-      function clearAnswerValues() {
-        const allInputs = practiceSection.querySelectorAll("input");
-        for (const inp of allInputs) {
-          inp.value = "";
+      function renderQuickGanttChips() {
+        quickGanttChips.innerHTML = '<span class="quick-chips-label">Quick add:</span>';
+        for (const p of currentProcesses) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-add";
+          btn.style.background = pidColor(p.pidNum);
+          btn.textContent = `+ ${p.pid}`;
+          btn.addEventListener("click", () => {
+            playSfx("add");
+            quickAddGanttBlock(p.pid);
+          });
+          quickGanttChips.appendChild(btn);
         }
-        resetGanttAnswerRows();
+        const idleBtn = document.createElement("button");
+        idleBtn.type = "button";
+        idleBtn.className = "chip-add idle-chip";
+        idleBtn.textContent = "+ IDLE";
+        idleBtn.addEventListener("click", () => {
+          playSfx("add");
+          quickAddGanttBlock("IDLE");
+        });
+        quickGanttChips.appendChild(idleBtn);
+      }
+
+      function quickAddGanttBlock(label) {
+        const rows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
+        // If there is just one empty starter row, fill it instead of adding a blank second row
+        if (rows.length === 1) {
+          const lblSel = rows[0].querySelector(".gantt-label");
+          const endInp = rows[0].querySelector(".gantt-end");
+          if (lblSel.value === "" && endInp.value.trim() === "") {
+            lblSel.value = label;
+            endInp.focus();
+            updateLiveGanttPreview();
+            return;
+          }
+        }
+        const lastRow = rows[rows.length - 1];
+        const nextStart = lastRow ? lastRow.querySelector(".gantt-end").value.trim() : "0";
+        const newRow = createGanttAnswerRow(label, nextStart, "");
+        newRow.querySelector(".gantt-end").focus();
+        updateLiveGanttPreview();
       }
 
       function renumberGanttRows() {
-        const rows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
-        rows.forEach((row, i) => {
+        ganttAnswerList.querySelectorAll(".gantt-answer-row").forEach((row, i) => {
           const idxEl = row.querySelector(".gantt-row-idx");
           if (idxEl) idxEl.textContent = String(i + 1);
         });
@@ -1112,10 +2764,11 @@
           <select class="gantt-label" aria-label="Gantt block process">${options.join("")}</select>
           <input class="gantt-start" type="text" inputmode="numeric" placeholder="Start" aria-label="Start time" value="${start}" autocomplete="off" />
           <input class="gantt-end" type="text" inputmode="numeric" placeholder="End" aria-label="End time" value="${end}" autocomplete="off" />
-          <button class="btn-icon gantt-del" type="button" title="Remove block" aria-label="Remove block">&times;</button>
+          <button class="gantt-del" type="button" title="Remove block" aria-label="Remove block">&times;</button>
         `;
 
         row.querySelector(".gantt-del").addEventListener("click", () => {
+          playSfx("click");
           if (ganttAnswerList.children.length > 1) {
             row.remove();
             renumberGanttRows();
@@ -1125,6 +2778,7 @@
             row.querySelector(".gantt-end").value = "";
             row.classList.remove("is-correct", "is-wrong");
           }
+          updateLiveGanttPreview();
         });
 
         ganttAnswerList.appendChild(row);
@@ -1137,49 +2791,7 @@
         if (currentProcesses.length > 0) {
           createGanttAnswerRow("", "0", "");
         }
-      }
-
-      function updatePriorityVisibility() {
-        const showPrio = isPriorityAlgo(algoSelect.value);
-        const prioCols = document.querySelectorAll(".prio-col");
-        for (const col of prioCols) {
-          col.classList.toggle("hidden", !showPrio);
-        }
-        algoPill.textContent = ALGO_LABELS[algoSelect.value] || algoSelect.value;
-        if (showPrio) {
-          formulaHint.innerHTML =
-            "<strong>Priority rule:</strong> Lower number = higher priority (1 is highest). Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong>.";
-        } else if (algoSelect.value === "rr") {
-          formulaHint.innerHTML =
-            "<strong>Round Robin (Q = 2):</strong> Arrivals during a time slice join the queue before the preempted process. Fill in <strong>CT</strong>, <strong>TAT</strong>, <strong>WT</strong>, averages, and <strong>CPU Utilization</strong>.";
-        } else {
-          formulaHint.innerHTML =
-            "Fill in <strong>CT</strong>, <strong>TAT = CT &minus; AT</strong>, <strong>WT = TAT &minus; BT</strong>, averages, and <strong>CPU Utilization</strong> (Total BT &divide; Last CT &times; 100). Answers are compared rounded to 2 decimals.";
-        }
-      }
-
-      function renderPracticeTable() {
-        const showPrio = isPriorityAlgo(algoSelect.value);
-        processTableBody.innerHTML = "";
-
-        for (const p of currentProcesses) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><span class="pid-chip">${p.pid}</span></td>
-            <td>${p.at}</td>
-            <td>${p.bt}</td>
-            <td class="prio-col ${showPrio ? "" : "hidden"}">${p.priority}</td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="ct" type="text" inputmode="decimal" aria-label="${p.pid} CT" autocomplete="off" /></td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="tat" type="text" inputmode="decimal" aria-label="${p.pid} TAT" autocomplete="off" /></td>
-            <td><input class="cell-input" data-pid="${p.pid}" data-field="wt" type="text" inputmode="decimal" aria-label="${p.pid} WT" autocomplete="off" /></td>
-          `;
-          processTableBody.appendChild(tr);
-        }
-
-        updatePriorityVisibility();
-        clearAnswerValues();
-        clearFeedbackAndGantt();
-        practiceSection.classList.remove("hidden");
+        updateLiveGanttPreview();
       }
 
       function parseUserNumber(raw) {
@@ -1187,6 +2799,84 @@
         if (cleaned === "") return NaN;
         const num = Number(cleaned);
         return Number.isFinite(num) ? num : NaN;
+      }
+
+      function updateLiveGanttPreview() {
+        const rows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
+        const validSegs = [];
+        for (const row of rows) {
+          const label = row.querySelector(".gantt-label").value;
+          const st = parseUserNumber(row.querySelector(".gantt-start").value);
+          const en = parseUserNumber(row.querySelector(".gantt-end").value);
+          if (label && !Number.isNaN(st) && !Number.isNaN(en) && en > st) {
+            const pObj = currentProcesses.find((p) => p.pid === label);
+            validSegs.push({ label, pidNum: pObj ? pObj.pidNum : null, start: st, end: en });
+          }
+        }
+        if (validSegs.length === 0) {
+          liveGanttPreview.innerHTML = '<div style="font-size:0.8rem;color:var(--mut);padding:6px 2px;">Fill in a Block, Start, and End time above to preview your chart here.</div>';
+          livePreviewMeta.textContent = "0 blocks";
+          return;
+        }
+        livePreviewMeta.textContent = `${validSegs.length} block${validSegs.length === 1 ? "" : "s"}`;
+        renderGanttTrack(liveGanttPreview, validSegs, { compact: true, animateDelay: 0 });
+      }
+
+      function clearFeedbackAndSolution() {
+        practiceSection.querySelectorAll("input, select").forEach((el) => {
+          el.classList.remove("is-correct", "is-wrong");
+        });
+        ganttAnswerList.querySelectorAll(".gantt-answer-row").forEach((row) => {
+          row.classList.remove("is-correct", "is-wrong");
+        });
+        ganttAnswerNote.classList.add("hidden");
+        ganttAnswerNote.classList.remove("is-correct", "is-wrong");
+        ganttAnswerNote.textContent = "";
+        scoreBanner.classList.add("hidden");
+        scoreBanner.classList.remove("perfect", "partial", "info");
+        scoreBanner.innerHTML = "";
+        ganttSection.classList.add("hidden");
+        ganttTrack.innerHTML = "";
+      }
+
+      function clearAnswerValues() {
+        practiceSection.querySelectorAll("input").forEach((inp) => (inp.value = ""));
+        resetGanttAnswerRows();
+      }
+
+      function renderPracticeTable() {
+        const showPrio = isPriorityAlgo(currentAlgo);
+        processTableBody.innerHTML = "";
+
+        for (const p of currentProcesses) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="pid-chip" style="background:${pidColor(p.pidNum)}">${p.pid}</span></td>
+            <td><strong>${p.at}</strong></td>
+            <td><strong>${p.bt}</strong></td>
+            <td class="prio-col ${showPrio ? "" : "hidden"}"><strong>${p.priority}</strong></td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="ct" type="text" inputmode="decimal" aria-label="${p.pid} CT" autocomplete="off" /></td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="tat" type="text" inputmode="decimal" aria-label="${p.pid} TAT" autocomplete="off" /></td>
+            <td><input class="cell-input" data-pid="${p.pid}" data-field="wt" type="text" inputmode="decimal" aria-label="${p.pid} WT" autocomplete="off" /></td>
+          `;
+          processTableBody.appendChild(tr);
+        }
+
+        renderQuickGanttChips();
+        updateAlgoUI();
+        clearAnswerValues();
+        clearFeedbackAndSolution();
+      }
+
+      function startNewLevel(playSound = true) {
+        if (playSound) playSfx("click");
+        const count = clampCount();
+        clampQuantum();
+        currentProcesses = generateRandomProcesses(count);
+        levelAwarded = false;
+        levelRevealed = false;
+        hintsUsedThisLevel = 0;
+        renderPracticeTable();
       }
 
       function checkInput(inputEl, expected) {
@@ -1197,19 +2887,31 @@
         return ok;
       }
 
+      function showSolutionGantt(sol) {
+        lastPracticeSol = sol;
+        renderGanttTrack(ganttTrack, sol.gantt, {
+          animateDelay: 0.06,
+          onSelect: (seg) => {
+            ganttMeta.textContent = `${seg.label} ran from t = ${seg.start} to t = ${seg.end} (duration ${seg.end - seg.start}). · Busy ${sol.totalBT} / ${sol.lastCT} · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)}`;
+          }
+        });
+        const idleTime = sol.lastCT - sol.totalBT;
+        ganttSummaryPill.textContent = `${algoDisplayLabel(currentAlgo, currentQuantum)} · ${formatNum(sol.cpuUtil)}% CPU`;
+        ganttMeta.textContent = `Busy ${sol.totalBT} of ${sol.lastCT} units (Idle ${idleTime}) · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)} · Tap any block to inspect!`;
+        ganttSection.classList.remove("hidden");
+      }
+
       function handleCheck() {
         if (currentProcesses.length === 0) return;
-        const sol = solveCurrent(currentProcesses, algoSelect.value);
-        let correct = 0;
-        let total = 0;
+        const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
+        let tableOk = 0, tableTotal = 0;
+        let avgOk = 0, avgTotal = 0;
 
         for (const row of sol.rows) {
           for (const field of ["ct", "tat", "wt"]) {
-            const inp = processTableBody.querySelector(
-              `input[data-pid="${row.pid}"][data-field="${field}"]`
-            );
-            total += 1;
-            if (checkInput(inp, row[field])) correct += 1;
+            const inp = processTableBody.querySelector(`input[data-pid="${row.pid}"][data-field="${field}"]`);
+            tableTotal++;
+            if (checkInput(inp, row[field])) tableOk++;
           }
         }
 
@@ -1220,17 +2922,16 @@
           [cpuUtilInput, sol.cpuUtil]
         ];
         for (const [inp, expected] of summaryChecks) {
-          total += 1;
-          if (checkInput(inp, expected)) correct += 1;
+          avgTotal++;
+          if (checkInput(inp, expected)) avgOk++;
         }
 
-        // Check user's Gantt chart blocks against the merged expected Gantt blocks.
         const userRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
         const expectedGantt = sol.gantt;
         const maxBlocks = Math.max(userRows.length, expectedGantt.length);
-        let ganttCorrect = 0;
+        let ganttOk = 0;
 
-        for (let i = 0; i < userRows.length; i += 1) {
+        for (let i = 0; i < userRows.length; i++) {
           const rowEl = userRows[i];
           const lbl = rowEl.querySelector(".gantt-label").value;
           const st = parseUserNumber(rowEl.querySelector(".gantt-start").value);
@@ -1248,82 +2949,155 @@
 
           rowEl.classList.remove("is-correct", "is-wrong");
           rowEl.classList.add(match ? "is-correct" : "is-wrong");
-          if (match) ganttCorrect += 1;
+          if (match) ganttOk++;
         }
-
-        total += maxBlocks;
-        correct += ganttCorrect;
 
         ganttAnswerNote.classList.remove("hidden", "is-correct", "is-wrong");
-        if (ganttCorrect === expectedGantt.length && userRows.length === expectedGantt.length) {
+        if (ganttOk === expectedGantt.length && userRows.length === expectedGantt.length) {
           ganttAnswerNote.classList.add("is-correct");
-          ganttAnswerNote.textContent = `Gantt chart: ${ganttCorrect} / ${expectedGantt.length} blocks correct!`;
+          ganttAnswerNote.textContent = `✔ Gantt chart: ${ganttOk} / ${expectedGantt.length} blocks perfect!`;
         } else {
           ganttAnswerNote.classList.add("is-wrong");
-          ganttAnswerNote.textContent =
-            `Gantt chart: ${ganttCorrect} / ${maxBlocks} blocks correct (expected ${expectedGantt.length} block${expectedGantt.length === 1 ? "" : "s"}).`;
+          ganttAnswerNote.textContent = `✖ Gantt chart: ${ganttOk} / ${maxBlocks} blocks match (solution has ${expectedGantt.length} merged block${expectedGantt.length === 1 ? "" : "s"}).`;
         }
 
-        scoreBanner.classList.remove("hidden", "perfect", "partial");
-        scoreBanner.classList.add(correct === total ? "perfect" : "partial");
-        scoreBanner.innerHTML =
-          correct === total
-            ? `<span>Score: ${correct} / ${total} correct — Perfect!</span><span>All values match to 2 decimals.</span>`
-            : `<span>Score: ${correct} / ${total} correct</span><span>Green = right, red = check again.</span>`;
+        const total = tableTotal + avgTotal + maxBlocks;
+        const correct = tableOk + avgOk + ganttOk;
+        const isPerfect = correct === total;
+
+        scoreBanner.classList.remove("hidden", "perfect", "partial", "info");
+
+        if (isPerfect) {
+          playSfx("win");
+          launchConfetti();
+          showSolutionGantt(sol);
+
+          let xpMsg = "Practice clear!";
+          if (!levelAwarded && !levelRevealed) {
+            levelAwarded = true;
+            player.streak += 1;
+            player.best = Math.max(player.best, player.streak);
+            const bonus = Math.max(25, 60 + player.streak * 10 - hintsUsedThisLevel * 8);
+            const leveledUp = awardXp(bonus);
+            xpMsg = `+${bonus} XP${leveledUp ? " · LEVEL UP! 🎉" : ""}`;
+            showToast(leveledUp ? `🎉 LEVEL UP! YOU REACHED LV ${player.level}!` : `★ LEVEL CLEAR! +${bonus} XP ★`);
+          } else {
+            renderHud();
+          }
+
+          scoreBanner.classList.add("perfect");
+          scoreBanner.innerHTML = `
+            <div>
+              <div class="score-title">★ LEVEL CLEAR! ${correct} / ${total} PERFECT ★</div>
+              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${ganttOk}/${expectedGantt.length}</div>
+            </div>
+            <span class="badge accent">${xpMsg}</span>
+          `;
+        } else {
+          playSfx("wrong");
+          if (!levelAwarded && !levelRevealed && player.streak > 0) {
+            player.streak = 0;
+            savePlayer();
+            renderHud();
+          }
+          scoreBanner.classList.add("partial");
+          scoreBanner.innerHTML = `
+            <div>
+              <div class="score-title">KEEP GOING! ${correct} / ${total} CORRECT</div>
+              <div class="score-sub">Table ${tableOk}/${tableTotal} · Averages ${avgOk}/${avgTotal} · Gantt ${ganttOk}/${maxBlocks} — Green = right, Red = retry!</div>
+            </div>
+            <span class="badge">Need a nudge? Tap 💡 HINT</span>
+          `;
+        }
       }
 
-      function renderGantt(sol) {
-        ganttTrack.innerHTML = "";
-        const totalDuration = Math.max(1, sol.lastCT);
+      function handleHint() {
+        if (currentProcesses.length === 0) return;
+        const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
+        playSfx("hint");
 
-        sol.gantt.forEach((seg, idx) => {
-          const duration = seg.end - seg.start;
-          const segEl = document.createElement("div");
-          segEl.className = "gantt-seg";
-          segEl.style.flex = `${duration} 0 ${Math.max(46, Math.round((duration / totalDuration) * 320))}px`;
-
-          const box = document.createElement("div");
-          box.className = "gantt-box" + (seg.label === "IDLE" ? " is-idle" : "");
-          box.textContent = seg.label;
-          if (seg.label !== "IDLE") {
-            const color = BLOCK_PALETTE[(seg.pidNum - 1) % BLOCK_PALETTE.length];
-            box.style.background = color;
+        // 1. First help with next incomplete or wrong Gantt block
+        const userRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row"));
+        for (let i = 0; i < sol.gantt.length; i++) {
+          const exp = sol.gantt[i];
+          const rowEl = userRows[i];
+          if (!rowEl) {
+            const created = createGanttAnswerRow(exp.label, String(exp.start), String(exp.end));
+            created.classList.add("is-correct");
+            hintsUsedThisLevel++;
+            updateLiveGanttPreview();
+            showToast(`💡 HINT: Block #${i + 1} is ${exp.label} (${exp.start} → ${exp.end})`);
+            return;
           }
-          box.title = `${seg.label}: ${seg.start} to ${seg.end} (${duration} unit${duration === 1 ? "" : "s"})`;
-
-          const ticks = document.createElement("div");
-          ticks.className = "gantt-ticks";
-          const startTick = document.createElement("span");
-          startTick.textContent = String(seg.start);
-          ticks.appendChild(startTick);
-
-          if (idx === sol.gantt.length - 1) {
-            const endTick = document.createElement("span");
-            endTick.textContent = String(seg.end);
-            ticks.appendChild(endTick);
+          const lbl = rowEl.querySelector(".gantt-label").value;
+          const st = parseUserNumber(rowEl.querySelector(".gantt-start").value);
+          const en = parseUserNumber(rowEl.querySelector(".gantt-end").value);
+          if (lbl !== exp.label || round2(st) !== round2(exp.start) || round2(en) !== round2(exp.end)) {
+            rowEl.querySelector(".gantt-label").value = exp.label;
+            rowEl.querySelector(".gantt-start").value = String(exp.start);
+            rowEl.querySelector(".gantt-end").value = String(exp.end);
+            rowEl.classList.remove("is-wrong");
+            rowEl.classList.add("is-correct");
+            hintsUsedThisLevel++;
+            updateLiveGanttPreview();
+            showToast(`💡 HINT: Block #${i + 1} is ${exp.label} (${exp.start} → ${exp.end})`);
+            return;
           }
+        }
 
-          segEl.appendChild(box);
-          segEl.appendChild(ticks);
-          ganttTrack.appendChild(segEl);
-        });
+        // 2. Next help with first empty or wrong CT/TAT/WT cell
+        for (const row of sol.rows) {
+          for (const field of ["ct", "tat", "wt"]) {
+            const inp = processTableBody.querySelector(`input[data-pid="${row.pid}"][data-field="${field}"]`);
+            const val = parseUserNumber(inp.value);
+            if (Number.isNaN(val) || round2(val) !== round2(row[field])) {
+              inp.value = formatNum(row[field]);
+              inp.classList.remove("is-wrong");
+              inp.classList.add("is-correct");
+              hintsUsedThisLevel++;
+              const reason =
+                field === "ct"
+                  ? `${row.pid} finishes at t = ${row.ct}`
+                  : field === "tat"
+                  ? `${row.pid} TAT = CT(${row.ct}) − AT(${row.at}) = ${row.tat}`
+                  : `${row.pid} WT = TAT(${row.tat}) − BT(${row.bt}) = ${row.wt}`;
+              showToast(`💡 HINT: ${reason}`);
+              return;
+            }
+          }
+        }
 
-        const idleTime = sol.lastCT - sol.totalBT;
-        ganttSummaryPill.textContent = `${ALGO_LABELS[algoSelect.value]} · ${formatNum(sol.cpuUtil)}% CPU`;
-        ganttMeta.textContent =
-          `Busy ${sol.totalBT} of ${sol.lastCT} time units (Idle ${idleTime}) · Avg CT ${formatNum(sol.avgCT)}, Avg TAT ${formatNum(sol.avgTAT)}, Avg WT ${formatNum(sol.avgWT)}`;
-        ganttSection.classList.remove("hidden");
+        // 3. Help with summary averages
+        const summaryTargets = [
+          [avgCTInput, sol.avgCT, "Avg CT"],
+          [avgTATInput, sol.avgTAT, "Avg TAT"],
+          [avgWTInput, sol.avgWT, "Avg WT"],
+          [cpuUtilInput, sol.cpuUtil, "CPU Util %"]
+        ];
+        for (const [inp, expected, name] of summaryTargets) {
+          const val = parseUserNumber(inp.value);
+          if (Number.isNaN(val) || round2(val) !== round2(expected)) {
+            inp.value = formatNum(expected);
+            inp.classList.remove("is-wrong");
+            inp.classList.add("is-correct");
+            hintsUsedThisLevel++;
+            showToast(`💡 HINT: ${name} = ${formatNum(expected)}`);
+            return;
+          }
+        }
+
+        showToast("✨ Everything already looks right! Tap CHECK ANSWERS!");
       }
 
       function handleShowAnswers() {
         if (currentProcesses.length === 0) return;
-        const sol = solveCurrent(currentProcesses, algoSelect.value);
+        playSfx("click");
+        levelRevealed = true;
+        const sol = solveCurrent(currentProcesses, currentAlgo, currentQuantum);
 
         for (const row of sol.rows) {
           for (const field of ["ct", "tat", "wt"]) {
-            const inp = processTableBody.querySelector(
-              `input[data-pid="${row.pid}"][data-field="${field}"]`
-            );
+            const inp = processTableBody.querySelector(`input[data-pid="${row.pid}"][data-field="${field}"]`);
             inp.value = formatNum(row[field]);
             inp.classList.remove("is-wrong");
             inp.classList.add("is-correct");
@@ -1334,42 +3108,282 @@
         avgTATInput.value = formatNum(sol.avgTAT);
         avgWTInput.value = formatNum(sol.avgWT);
         cpuUtilInput.value = formatNum(sol.cpuUtil);
-
-        for (const inp of [avgCTInput, avgTATInput, avgWTInput, cpuUtilInput]) {
+        [avgCTInput, avgTATInput, avgWTInput, cpuUtilInput].forEach((inp) => {
           inp.classList.remove("is-wrong");
           inp.classList.add("is-correct");
-        }
+        });
 
         ganttAnswerList.innerHTML = "";
         for (const seg of sol.gantt) {
           const rowEl = createGanttAnswerRow(seg.label, String(seg.start), String(seg.end));
           rowEl.classList.add("is-correct");
         }
+        updateLiveGanttPreview();
+
         ganttAnswerNote.classList.remove("hidden", "is-wrong");
         ganttAnswerNote.classList.add("is-correct");
-        ganttAnswerNote.textContent = `Filled ${sol.gantt.length} correct Gantt block${sol.gantt.length === 1 ? "" : "s"}.`;
+        ganttAnswerNote.textContent = `Filled all ${sol.gantt.length} merged Gantt block${sol.gantt.length === 1 ? "" : "s"}.`;
 
-        scoreBanner.classList.remove("hidden", "partial");
-        scoreBanner.classList.add("perfect");
-        scoreBanner.innerHTML =
-          `<span>Answers revealed for ${ALGO_LABELS[algoSelect.value]}</span><span>Gantt chart shown below.</span>`;
+        scoreBanner.classList.remove("hidden", "perfect", "partial");
+        scoreBanner.classList.add("info");
+        scoreBanner.innerHTML = `
+          <div>
+            <div class="score-title">👀 ANSWERS REVEALED (${algoDisplayLabel(currentAlgo, currentQuantum)})</div>
+            <div class="score-sub">Study the solution Gantt chart below, then hit NEXT LEVEL to earn XP!</div>
+          </div>
+          <span class="badge">0 XP (Revealed)</span>
+        `;
 
-        renderGantt(sol);
+        showSolutionGantt(sol);
       }
 
-      function startNewProblem() {
-        const count = clampProcessCount();
-        currentProcesses = generateRandomProcesses(count);
-        renderPracticeTable();
+      // ==================== SIMULATOR & COMPARE ====================
+      function renumSimRows() {
+        Array.from(simInputBody.rows).forEach((tr, idx) => {
+          const chip = tr.querySelector(".pid-chip");
+          if (chip) {
+            chip.textContent = "P" + (idx + 1);
+            chip.style.background = pidColor(idx + 1);
+          }
+        });
       }
 
-      generateBtn.addEventListener("click", startNewProblem);
-      newProblemBtn.addEventListener("click", startNewProblem);
+      function addSimRow(at = 0, bt = 4, prio = 2) {
+        if (simInputBody.rows.length >= 10) {
+          showToast("Maximum 10 processes in Simulator!");
+          return;
+        }
+        const tr = document.createElement("tr");
+        const idx = simInputBody.rows.length + 1;
+        tr.innerHTML = `
+          <td><span class="pid-chip" style="background:${pidColor(idx)}">P${idx}</span></td>
+          <td><input class="sim-num sim-at" type="number" min="0" step="1" value="${at}" /></td>
+          <td><input class="sim-num sim-bt" type="number" min="1" step="1" value="${bt}" /></td>
+          <td><input class="sim-num sim-pr" type="number" min="1" step="1" value="${prio}" /></td>
+          <td><button type="button" class="gantt-del" title="Remove">&times;</button></td>
+        `;
+        tr.querySelector(".gantt-del").addEventListener("click", () => {
+          playSfx("click");
+          if (simInputBody.rows.length <= 1) {
+            showToast("Need at least 1 process!");
+            return;
+          }
+          tr.remove();
+          renumSimRows();
+        });
+        simInputBody.appendChild(tr);
+        renumSimRows();
+      }
+
+      function readSimProcesses() {
+        const list = [];
+        Array.from(simInputBody.rows).forEach((tr, idx) => {
+          const pidNum = idx + 1;
+          const pid = "P" + pidNum;
+          const at = Number(tr.querySelector(".sim-at").value);
+          const bt = Number(tr.querySelector(".sim-bt").value);
+          const priority = Number(tr.querySelector(".sim-pr").value);
+          list.push({ pid, pidNum, at, bt, priority });
+        });
+
+        for (const p of list) {
+          if (!Number.isInteger(p.at) || p.at < 0) return { err: `${p.pid}: AT must be a whole number ≥ 0.` };
+          if (!Number.isInteger(p.bt) || p.bt < 1) return { err: `${p.pid}: BT must be a whole number ≥ 1.` };
+          if (!Number.isInteger(p.priority) || p.priority < 1) return { err: `${p.pid}: Priority must be a whole number ≥ 1.` };
+        }
+        return list.length ? { list } : { err: "Add at least one process." };
+      }
+
+      function updateSimAlgoUI() {
+        const algo = simAlgo.value;
+        simQWrap.classList.toggle("hidden", algo !== "rr");
+        simAlgoPill.textContent = algoDisplayLabel(algo, Number(simQ.value) || 2);
+      }
+
+      function runSimulator() {
+        playSfx("click");
+        const parsed = readSimProcesses();
+        if (parsed.err) {
+          simErr.textContent = parsed.err;
+          simOutputCard.classList.add("hidden");
+          return;
+        }
+        const algo = simAlgo.value;
+        const q = Number(simQ.value);
+        if (algo === "rr" && (!Number.isInteger(q) || q < 1)) {
+          simErr.textContent = "Quantum must be a whole number ≥ 1.";
+          return;
+        }
+        simErr.textContent = "";
+        updateSimAlgoUI();
+
+        const sol = solveCurrent(parsed.list, algo, q);
+        lastSimSol = sol;
+        const showPrio = isPriorityAlgo(algo);
+        document.querySelectorAll(".sim-prio-col").forEach((el) => el.classList.toggle("hidden", !showPrio));
+
+        simResBody.innerHTML =
+          sol.rows
+            .map(
+              (r) => `
+              <tr>
+                <td><span class="pid-chip" style="background:${pidColor(r.pidNum)}">${r.pid}</span></td>
+                <td>${r.at}</td>
+                <td>${r.bt}</td>
+                <td class="sim-prio-col ${showPrio ? "" : "hidden"}">${r.priority}</td>
+                <td><strong>${r.ct}</strong></td>
+                <td><strong>${r.tat}</strong></td>
+                <td><strong>${r.wt}</strong></td>
+              </tr>`
+            )
+            .join("") +
+          `<tr>
+            <th colspan="${showPrio ? 4 : 3}">AVERAGE</th>
+            <th>${formatNum(sol.avgCT)}</th>
+            <th>${formatNum(sol.avgTAT)}</th>
+            <th>${formatNum(sol.avgWT)}</th>
+          </tr>`;
+
+        simResBadge.textContent = `${algoDisplayLabel(algo, q)} · ${formatNum(sol.cpuUtil)}% CPU`;
+        simSummary.textContent = `CPU Utilization: ${formatNum(sol.cpuUtil)}% (Busy ${sol.totalBT} of ${sol.lastCT} units, Idle ${sol.lastCT - sol.totalBT}) · Avg CT ${formatNum(sol.avgCT)} · Avg TAT ${formatNum(sol.avgTAT)} · Avg WT ${formatNum(sol.avgWT)}`;
+
+        renderGanttTrack(simGanttTrack, sol.gantt, {
+          animateDelay: 0.06,
+          onSelect: (seg) => {
+            simGanttInspect.textContent = `🔍 ${seg.label}: started at t = ${seg.start}, ended at t = ${seg.end} (duration: ${seg.end - seg.start} time unit${seg.end - seg.start === 1 ? "" : "s"}).`;
+          }
+        });
+        simGanttInspect.textContent = "Tap or hover any Gantt block above to inspect its exact start, end, and duration.";
+        simOutputCard.classList.remove("hidden");
+      }
+
+      function runCompareAll() {
+        playSfx("win");
+        const parsed = readSimProcesses();
+        if (parsed.err) {
+          simErr.textContent = parsed.err;
+          return;
+        }
+        simErr.textContent = "";
+        const q = Math.max(1, parseInt(simQ.value, 10) || 2);
+        const algos = ["fcfs", "sjf", "srtf", "rr", "prio-np", "prio-p"];
+        const results = algos.map((a) => ({ a, sol: solveCurrent(parsed.list, a, q) }));
+
+        const minCT = Math.min(...results.map((r) => round2(r.sol.avgCT)));
+        const minTAT = Math.min(...results.map((r) => round2(r.sol.avgTAT)));
+        const minWT = Math.min(...results.map((r) => round2(r.sol.avgWT)));
+        const maxUtil = Math.max(...results.map((r) => round2(r.sol.cpuUtil)));
+
+        const cell = (val, isBest, suffix = "") =>
+          `<td class="${isBest ? "best-cell" : ""}">${isBest ? "👑 " : ""}${formatNum(val)}${suffix}</td>`;
+
+        simCompareTable.innerHTML = `
+          <thead>
+            <tr>
+              <th>ALGORITHM</th>
+              <th>AVG CT</th>
+              <th>AVG TAT</th>
+              <th>AVG WT</th>
+              <th>CPU UTIL</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${results
+              .map(
+                (r) => `
+              <tr>
+                <td><strong>${algoDisplayLabel(r.a, q)}</strong></td>
+                ${cell(r.sol.avgCT, round2(r.sol.avgCT) === minCT)}
+                ${cell(r.sol.avgTAT, round2(r.sol.avgTAT) === minTAT)}
+                ${cell(r.sol.avgWT, round2(r.sol.avgWT) === minWT)}
+                ${cell(r.sol.cpuUtil, round2(r.sol.cpuUtil) === maxUtil, "%")}
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        `;
+        simCompareCard.classList.remove("hidden");
+        simCompareCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function seedSimTable(list) {
+        simInputBody.innerHTML = "";
+        for (const p of list) addSimRow(p.at, p.bt, p.priority || 2);
+      }
+
+      // ==================== EVENTS ====================
+      tabPractice.addEventListener("click", () => {
+        playSfx("click");
+        tabPractice.classList.add("active");
+        tabSimulator.classList.remove("active");
+        practiceView.classList.remove("hidden");
+        simulatorView.classList.add("hidden");
+      });
+
+      tabSimulator.addEventListener("click", () => {
+        playSfx("click");
+        tabSimulator.classList.add("active");
+        tabPractice.classList.remove("active");
+        simulatorView.classList.remove("hidden");
+        practiceView.classList.add("hidden");
+      });
+
+      algoGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".algo-btn");
+        if (!btn) return;
+        playSfx("click");
+        currentAlgo = btn.dataset.algo;
+        levelAwarded = false;
+        levelRevealed = false;
+        hintsUsedThisLevel = 0;
+        updateAlgoUI();
+        if (currentProcesses.length > 0) {
+          clearAnswerValues();
+          clearFeedbackAndSolution();
+        }
+      });
+
+      $("#procMinus").addEventListener("click", () => {
+        playSfx("click");
+        processCountInput.value = String(Math.max(2, clampCount() - 1));
+      });
+      $("#procPlus").addEventListener("click", () => {
+        playSfx("click");
+        processCountInput.value = String(Math.min(10, clampCount() + 1));
+      });
+
+      $("#qMinus").addEventListener("click", () => {
+        playSfx("click");
+        quantumInput.value = String(Math.max(1, clampQuantum() - 1));
+        clampQuantum();
+        updateAlgoUI();
+        clearAnswerValues();
+        clearFeedbackAndSolution();
+      });
+      $("#qPlus").addEventListener("click", () => {
+        playSfx("click");
+        quantumInput.value = String(Math.min(8, clampQuantum() + 1));
+        clampQuantum();
+        updateAlgoUI();
+        clearAnswerValues();
+        clearFeedbackAndSolution();
+      });
+      quantumInput.addEventListener("change", () => {
+        clampQuantum();
+        updateAlgoUI();
+        clearAnswerValues();
+        clearFeedbackAndSolution();
+      });
+
+      generateBtn.addEventListener("click", () => startNewLevel(true));
+      newProblemBtn.addEventListener("click", () => startNewLevel(true));
       checkBtn.addEventListener("click", handleCheck);
+      hintBtn.addEventListener("click", handleHint);
       showAnswersBtn.addEventListener("click", handleShowAnswers);
 
       addGanttRowBtn.addEventListener("click", () => {
         if (currentProcesses.length === 0) return;
+        playSfx("add");
         const rows = ganttAnswerList.querySelectorAll(".gantt-answer-row");
         const lastRow = rows[rows.length - 1];
         const nextStart = lastRow ? lastRow.querySelector(".gantt-end").value.trim() : "0";
@@ -1377,30 +3391,111 @@
         newRow.querySelector(".gantt-label").focus();
       });
 
-      algoSelect.addEventListener("change", () => {
-        updatePriorityVisibility();
-        if (currentProcesses.length > 0) {
-          clearAnswerValues();
-          clearFeedbackAndGantt();
-        }
+      clearGanttBtn.addEventListener("click", () => {
+        playSfx("click");
+        resetGanttAnswerRows();
+        ganttAnswerNote.classList.add("hidden");
       });
 
       practiceSection.addEventListener("input", (e) => {
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) {
           e.target.classList.remove("is-correct", "is-wrong");
           const ganttRow = e.target.closest(".gantt-answer-row");
-          if (ganttRow) ganttRow.classList.remove("is-correct", "is-wrong");
+          if (ganttRow) {
+            ganttRow.classList.remove("is-correct", "is-wrong");
+            updateLiveGanttPreview();
+          }
         }
       });
 
       practiceSection.addEventListener("change", (e) => {
         if (e.target && e.target.tagName === "SELECT") {
           const ganttRow = e.target.closest(".gantt-answer-row");
-          if (ganttRow) ganttRow.classList.remove("is-correct", "is-wrong");
+          if (ganttRow) {
+            ganttRow.classList.remove("is-correct", "is-wrong");
+            updateLiveGanttPreview();
+          }
         }
       });
 
-      // Expose scheduling functions for automated verification if needed.
+      practiceSection.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+          e.preventDefault();
+          handleCheck();
+        }
+      });
+
+      replayPracticeGantt.addEventListener("click", () => {
+        if (!lastPracticeSol) return;
+        playSfx("click");
+        renderGanttTrack(ganttTrack, lastPracticeSol.gantt, { animateDelay: 0.14 });
+      });
+
+      // Simulator events
+      simAlgo.addEventListener("change", updateSimAlgoUI);
+      simQ.addEventListener("change", updateSimAlgoUI);
+      simAdd.addEventListener("click", () => {
+        playSfx("add");
+        addSimRow(randInt(0, 6), randInt(1, 8), randInt(1, 5));
+      });
+      simRandom.addEventListener("click", () => {
+        playSfx("click");
+        seedSimTable(generateRandomProcesses(4));
+        simCompareCard.classList.add("hidden");
+        runSimulator();
+      });
+      simLoadPractice.addEventListener("click", () => {
+        if (currentProcesses.length === 0) return;
+        playSfx("click");
+        seedSimTable(currentProcesses);
+        simAlgo.value = currentAlgo;
+        simQ.value = String(currentQuantum);
+        updateSimAlgoUI();
+        runSimulator();
+        showToast("📥 Loaded your Practice level into Simulator!");
+      });
+      simRunBtn.addEventListener("click", runSimulator);
+      simCompareBtn.addEventListener("click", runCompareAll);
+      replaySimGantt.addEventListener("click", () => {
+        if (!lastSimSol) return;
+        playSfx("click");
+        renderGanttTrack(simGanttTrack, lastSimSol.gantt, { animateDelay: 0.14 });
+      });
+
+      // Topbar utilities
+      soundBtn.addEventListener("click", () => {
+        player.sound = !player.sound;
+        savePlayer();
+        applyTheme();
+        if (player.sound) playSfx("add");
+      });
+
+      themeBtn.addEventListener("click", () => {
+        playSfx("click");
+        player.theme = player.theme === "dark" ? "light" : "dark";
+        savePlayer();
+        applyTheme();
+      });
+
+      helpBtn.addEventListener("click", () => {
+        playSfx("click");
+        helpModal.classList.remove("hidden");
+      });
+      closeHelpBtn.addEventListener("click", () => {
+        playSfx("click");
+        helpModal.classList.add("hidden");
+      });
+      helpModal.addEventListener("click", (e) => {
+        if (e.target === helpModal) helpModal.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!helpModal.classList.contains("hidden")) helpModal.classList.add("hidden");
+          if (!installModal.classList.contains("hidden")) installModal.classList.add("hidden");
+        }
+      });
+
+      // Expose scheduling engine
       window.CPUScheduler = {
         scheduleFCFS,
         scheduleSJF,
@@ -1411,17 +3506,509 @@
         solveCurrent
       };
 
-      // Register optional service worker for offline availability when hosted on Vercel.
+      // Service Worker for Offline PWA
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         window.addEventListener("load", () => {
           navigator.serviceWorker
             .register("./sw.js")
             .then(() => {
-              offlineBadge.textContent = "CPU Scheduling Studio · Offline Ready";
+              offlineBadge.innerHTML = '<span class="status-dot"></span><span>OFFLINE READY</span>';
             })
             .catch(() => {});
         });
       }
+
+      // ==================== PWA PHONE INSTALL ====================
+      const installBtn = $("#installBtn");
+      const installModal = $("#installModal");
+      const closeInstallBtn = $("#closeInstallBtn");
+      const nativeInstallWrap = $("#nativeInstallWrap");
+      const triggerNativeInstall = $("#triggerNativeInstall");
+      let deferredPrompt = null;
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        installBtn.classList.add("hidden");
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.remove("hidden");
+        nativeInstallWrap.classList.remove("hidden");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+        installModal.classList.add("hidden");
+        showToast("🎉 App installed on your phone!");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        playSfx("click");
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            deferredPrompt = null;
+            return;
+          }
+        }
+        installModal.classList.remove("hidden");
+      });
+
+      triggerNativeInstall.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installModal.classList.add("hidden");
+      });
+
+      closeInstallBtn.addEventListener("click", () => {
+        playSfx("click");
+        installModal.classList.add("hidden");
+      });
+      installModal.addEventListener("click", (e) => {
+        if (e.target === installModal) installModal.classList.add("hidden");
+      });
+
+      // ==================== STUDY DESK (SCRATCH PAPER + CALC) ====================
+      const deskBody = $("#deskBody");
+      const scratchPanel = $("#scratchPanel");
+      const calcPanel = $("#calcPanel");
+      const toggleScratchBtn = $("#toggleScratchBtn");
+      const toggleCalcBtn = $("#toggleCalcBtn");
+      const toggleBothBtn = $("#toggleBothBtn");
+      const fabScratch = $("#fabScratch");
+      const fabCalc = $("#fabCalc");
+
+      let showScratch = false;
+      let showCalc = false;
+
+      function syncStudyDesk() {
+        deskBody.classList.toggle("hidden", !showScratch && !showCalc);
+        deskBody.classList.toggle("split", showScratch && showCalc);
+        scratchPanel.classList.toggle("hidden", !showScratch);
+        calcPanel.classList.toggle("hidden", !showCalc);
+
+        toggleScratchBtn.classList.toggle("btn-primary", showScratch && !showCalc);
+        toggleScratchBtn.classList.toggle("btn-ghost", !(showScratch && !showCalc));
+        toggleCalcBtn.classList.toggle("btn-primary", showCalc && !showScratch);
+        toggleCalcBtn.classList.toggle("btn-ghost", !(showCalc && !showScratch));
+        toggleBothBtn.classList.toggle("btn-primary", showScratch && showCalc);
+        toggleBothBtn.classList.toggle("btn-ghost", !(showScratch && showCalc));
+
+        if (showScratch) {
+          requestAnimationFrame(resizeScratchCanvas);
+        }
+      }
+
+      toggleScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        showScratch = !showScratch;
+        syncStudyDesk();
+      });
+
+      toggleCalcBtn.addEventListener("click", () => {
+        playSfx("click");
+        showCalc = !showCalc;
+        syncStudyDesk();
+      });
+
+      toggleBothBtn.addEventListener("click", () => {
+        playSfx("click");
+        if (showScratch && showCalc) {
+          showScratch = false;
+          showCalc = false;
+        } else {
+          showScratch = true;
+          showCalc = true;
+        }
+        syncStudyDesk();
+      });
+
+      fabScratch.addEventListener("click", () => {
+        playSfx("click");
+        if (practiceView.classList.contains("hidden")) tabPractice.click();
+        showScratch = true;
+        syncStudyDesk();
+        $("#studyDesk").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      fabCalc.addEventListener("click", () => {
+        playSfx("click");
+        if (practiceView.classList.contains("hidden")) tabPractice.click();
+        showCalc = true;
+        syncStudyDesk();
+        $("#studyDesk").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // ---- Scratch Paper Drawing Canvas ----
+      const scratchWrap = $("#scratchWrap");
+      const scratchCanvas = $("#scratchCanvas");
+      const scratchPlaceholder = $("#scratchPlaceholder");
+      const ctx = scratchCanvas.getContext("2d");
+      const eraserBtn = $("#eraserBtn");
+      const penSizeBtn = $("#penSizeBtn");
+      const stampGanttBtn = $("#stampGanttBtn");
+      const paperStyleBtn = $("#paperStyleBtn");
+      const tallPaperBtn = $("#tallPaperBtn");
+      const undoScratchBtn = $("#undoScratchBtn");
+      const clearScratchBtn = $("#clearScratchBtn");
+
+      const PEN_SIZES = [
+        { label: "● THIN", w: 2 },
+        { label: "● MED", w: 3.5 },
+        { label: "● BOLD", w: 6 }
+      ];
+      const PAPER_STYLES = [
+        { cls: "paper-grid", label: "▦ GRID" },
+        { cls: "paper-lined", label: "☰ LINED" },
+        { cls: "paper-blank", label: "⬜ BLANK" }
+      ];
+
+      let penColor = "#3b1030";
+      let isEraser = false;
+      let penSizeIdx = 1;
+      let paperStyleIdx = 0;
+      let drawing = false;
+      let strokes = []; // Each stroke: { type: 'path'|'stamp', color, width, eraser, points: [{x,y}] } (normalized 0..1)
+      let activeStroke = null;
+
+      function resizeScratchCanvas() {
+        const rect = scratchWrap.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        scratchCanvas.width = Math.round(rect.width * dpr);
+        scratchCanvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawScratch();
+      }
+
+      function redrawScratch() {
+        const w = scratchWrap.clientWidth;
+        const h = scratchWrap.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        scratchPlaceholder.classList.toggle("hidden", strokes.length > 0);
+
+        for (const s of strokes) {
+          ctx.save();
+          if (s.type === "stamp") {
+            ctx.strokeStyle = "#86496b";
+            ctx.lineWidth = 2;
+            const padX = Math.max(16, w * 0.05);
+            const boxW = w - padX * 2;
+            const boxY = Math.round(h * 0.3);
+            const boxH = 54;
+            ctx.strokeRect(padX, boxY, boxW, boxH);
+            ctx.font = "700 11px Nunito, sans-serif";
+            ctx.fillStyle = "#86496b";
+            ctx.fillText("0", padX - 2, boxY + boxH + 16);
+          } else if (s.points.length > 0) {
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.lineWidth = s.eraser ? s.width * 4 : s.width;
+            if (s.eraser) {
+              ctx.globalCompositeOperation = "destination-out";
+              ctx.strokeStyle = "rgba(0,0,0,1)";
+            } else {
+              ctx.globalCompositeOperation = "source-over";
+              ctx.strokeStyle = s.color;
+            }
+            ctx.beginPath();
+            const p0 = s.points[0];
+            ctx.moveTo(p0.x * w, p0.y * h);
+            if (s.points.length === 1) {
+              ctx.lineTo(p0.x * w + 0.1, p0.y * h + 0.1);
+            } else {
+              for (let i = 1; i < s.points.length; i++) {
+                const prev = s.points[i - 1];
+                const curr = s.points[i];
+                const midX = ((prev.x + curr.x) / 2) * w;
+                const midY = ((prev.y + curr.y) / 2) * h;
+                ctx.quadraticCurveTo(prev.x * w, prev.y * h, midX, midY);
+              }
+              const last = s.points[s.points.length - 1];
+              ctx.lineTo(last.x * w, last.y * h);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function getNormPoint(e) {
+        const rect = scratchCanvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+        };
+      }
+
+      scratchCanvas.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        scratchCanvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        activeStroke = {
+          type: "path",
+          color: penColor,
+          width: PEN_SIZES[penSizeIdx].w,
+          eraser: isEraser,
+          points: [getNormPoint(e)]
+        };
+        strokes.push(activeStroke);
+        redrawScratch();
+      });
+
+      scratchCanvas.addEventListener("pointermove", (e) => {
+        if (!drawing || !activeStroke) return;
+        e.preventDefault();
+        activeStroke.points.push(getNormPoint(e));
+        redrawScratch();
+      });
+
+      function endDraw(e) {
+        if (!drawing) return;
+        drawing = false;
+        activeStroke = null;
+        try { scratchCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      scratchCanvas.addEventListener("pointerup", endDraw);
+      scratchCanvas.addEventListener("pointercancel", endDraw);
+
+      document.querySelectorAll(".ink-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          playSfx("click");
+          penColor = dot.dataset.color;
+          isEraser = false;
+          eraserBtn.classList.remove("btn-primary");
+          eraserBtn.classList.add("btn-ghost");
+          document.querySelectorAll(".ink-dot").forEach((d) => d.classList.remove("active"));
+          dot.classList.add("active");
+        });
+      });
+
+      eraserBtn.addEventListener("click", () => {
+        playSfx("click");
+        isEraser = !isEraser;
+        eraserBtn.classList.toggle("btn-primary", isEraser);
+        eraserBtn.classList.toggle("btn-ghost", !isEraser);
+      });
+
+      penSizeBtn.addEventListener("click", () => {
+        playSfx("click");
+        penSizeIdx = (penSizeIdx + 1) % PEN_SIZES.length;
+        penSizeBtn.textContent = PEN_SIZES[penSizeIdx].label;
+      });
+
+      stampGanttBtn.addEventListener("click", () => {
+        playSfx("add");
+        strokes.push({ type: "stamp" });
+        redrawScratch();
+      });
+
+      paperStyleBtn.addEventListener("click", () => {
+        playSfx("click");
+        scratchWrap.classList.remove(PAPER_STYLES[paperStyleIdx].cls);
+        paperStyleIdx = (paperStyleIdx + 1) % PAPER_STYLES.length;
+        scratchWrap.classList.add(PAPER_STYLES[paperStyleIdx].cls);
+        paperStyleBtn.textContent = PAPER_STYLES[paperStyleIdx].label;
+      });
+
+      tallPaperBtn.addEventListener("click", () => {
+        playSfx("click");
+        const isTall = scratchWrap.classList.toggle("tall");
+        tallPaperBtn.textContent = isTall ? "↕ COMPACT" : "↕ TALL";
+        requestAnimationFrame(resizeScratchCanvas);
+      });
+
+      undoScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        if (strokes.length > 0) {
+          strokes.pop();
+          redrawScratch();
+        }
+      });
+
+      clearScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        strokes = [];
+        redrawScratch();
+      });
+
+      window.addEventListener("resize", () => {
+        if (showScratch) resizeScratchCanvas();
+      });
+
+      // ---- Built-in Safe Arcade Calculator ----
+      const calcExprEl = $("#calcExpr");
+      const calcValEl = $("#calcVal");
+      const calcKeys = $("#calcKeys");
+      const calcDivN = $("#calcDivN");
+      const calcPct = $("#calcPct");
+      const calcCopy = $("#calcCopy");
+      const calcHist = $("#calcHist");
+
+      let calcExpr = "";
+      let calcLastResult = "0";
+      let calcHistory = [];
+
+      // Safe recursive-descent math evaluator (no eval/Function)
+      function evalMath(str) {
+        const clean = str.replace(/\s+/g, "");
+        if (!clean) return 0;
+        const tokens = clean.match(/\d*\.?\d+|[()+\-*/]/g);
+        if (!tokens || tokens.join("") !== clean) return NaN;
+        let pos = 0;
+
+        function parseExpr() {
+          let val = parseTerm();
+          while (pos < tokens.length && (tokens[pos] === "+" || tokens[pos] === "-")) {
+            const op = tokens[pos++];
+            const rhs = parseTerm();
+            val = op === "+" ? val + rhs : val - rhs;
+          }
+          return val;
+        }
+        function parseTerm() {
+          let val = parseFactor();
+          while (pos < tokens.length && (tokens[pos] === "*" || tokens[pos] === "/")) {
+            const op = tokens[pos++];
+            const rhs = parseFactor();
+            val = op === "*" ? val * rhs : val / rhs;
+          }
+          return val;
+        }
+        function parseFactor() {
+          if (tokens[pos] === "+") { pos++; return parseFactor(); }
+          if (tokens[pos] === "-") { pos++; return -parseFactor(); }
+          if (tokens[pos] === "(") {
+            pos++;
+            const val = parseExpr();
+            if (tokens[pos] !== ")") return NaN;
+            pos++;
+            return val;
+          }
+          if (pos >= tokens.length) return NaN;
+          const num = Number(tokens[pos++]);
+          return Number.isFinite(num) ? num : NaN;
+        }
+
+        const out = parseExpr();
+        return pos === tokens.length && Number.isFinite(out) ? out : NaN;
+      }
+
+      function prettyExpr(expr) {
+        return expr.replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−") || "0";
+      }
+
+      function updateCalcDisplay(commit = false) {
+        calcExprEl.textContent = prettyExpr(calcExpr);
+        const nCount = currentProcesses.length || clampCount();
+        calcDivN.textContent = `÷ ${nCount} (AVG)`;
+
+        if (!calcExpr) {
+          calcValEl.textContent = "0";
+          calcLastResult = "0";
+          return;
+        }
+
+        const res = evalMath(calcExpr);
+        if (Number.isFinite(res)) {
+          const formatted = formatNum(res);
+          calcValEl.textContent = formatted;
+          calcLastResult = formatted;
+          if (commit) {
+            calcHistory.unshift({ expr: prettyExpr(calcExpr), val: formatted });
+            calcHistory = calcHistory.slice(0, 4);
+            calcExpr = formatted;
+            renderCalcHistory();
+          }
+        } else if (commit) {
+          playSfx("wrong");
+          calcValEl.textContent = "ERR";
+        }
+      }
+
+      function renderCalcHistory() {
+        calcHist.innerHTML = "";
+        for (const item of calcHistory) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "calc-hist-chip";
+          btn.textContent = `${item.expr} = ${item.val}`;
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            calcExpr = item.val;
+            updateCalcDisplay(false);
+          });
+          calcHist.appendChild(btn);
+        }
+      }
+
+      calcKeys.addEventListener("click", (e) => {
+        const btn = e.target.closest(".calc-key");
+        if (!btn) return;
+        const k = btn.dataset.k;
+        playSfx("click");
+        if (k === "C") {
+          calcExpr = "";
+          updateCalcDisplay(false);
+        } else if (k === "BS") {
+          calcExpr = calcExpr.slice(0, -1);
+          updateCalcDisplay(false);
+        } else if (k === "=") {
+          updateCalcDisplay(true);
+        } else {
+          calcExpr += k;
+          updateCalcDisplay(false);
+        }
+      });
+
+      calcDivN.addEventListener("click", () => {
+        playSfx("add");
+        const n = currentProcesses.length || clampCount();
+        if (!calcExpr) return;
+        calcExpr = `(${calcExpr})/${n}`;
+        updateCalcDisplay(true);
+      });
+
+      calcPct.addEventListener("click", () => {
+        playSfx("add");
+        if (!calcExpr) return;
+        calcExpr = `(${calcExpr})*100`;
+        updateCalcDisplay(true);
+      });
+
+      calcCopy.addEventListener("click", () => {
+        playSfx("add");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(calcLastResult).catch(() => {});
+        }
+        showToast(`📋 Copied ${calcLastResult}!`);
+      });
+
+      // Keep ÷ N label updated whenever a new level starts
+      const origStartNewLevel = startNewLevel;
+      startNewLevel = function (playSound = true) {
+        origStartNewLevel(playSound);
+        updateCalcDisplay(false);
+      };
+      updateCalcDisplay(false);
+
+      // Initialize app
+      applyTheme();
+      renderHud();
+      startNewLevel(false);
+      seedSimTable([
+        { at: 0, bt: 5, priority: 2 },
+        { at: 1, bt: 3, priority: 1 },
+        { at: 2, bt: 8, priority: 4 },
+        { at: 3, bt: 6, priority: 3 }
+      ]);
+      updateSimAlgoUI();
     })();
   </script>
 </body>
