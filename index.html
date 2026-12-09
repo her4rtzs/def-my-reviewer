@@ -2339,6 +2339,202 @@
       outline: 3px solid var(--edge);
       outline-offset: 2px;
     }
+
+    /* Printable PDF Study Notes Sheet (hidden on screen, shown on Print / Save as PDF) */
+    #pdfNotesSheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: auto;
+        margin: 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #2b0c22 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-family: Nunito, system-ui, -apple-system, sans-serif !important;
+      }
+
+      .app,
+      .fab-dock,
+      .scratch-sheet,
+      .calc-popup,
+      .modal-backdrop,
+      .toast,
+      .conf {
+        display: none !important;
+      }
+
+      #pdfNotesSheet {
+        display: block !important;
+        color: #2b0c22;
+      }
+
+      .pdf-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 3px solid #e6417f;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .pdf-title {
+        font-size: 20px;
+        font-weight: 900;
+        color: #e6417f;
+        margin: 0;
+      }
+
+      .pdf-meta {
+        font-size: 11px;
+        color: #6b3b55;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .pdf-formulas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px 10px;
+        background: #fff4fa;
+        border: 1.5px solid #f3c4dc;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .pdf-formulas span {
+        background: #ffffff;
+        border: 1px solid #f3c4dc;
+        border-radius: 6px;
+        padding: 2px 7px;
+        color: #b8225d;
+      }
+
+      .pdf-sec {
+        font-size: 12px;
+        font-weight: 900;
+        color: #e6417f;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 12px 0 6px;
+      }
+
+      .pdf-table {
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: collapse;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .pdf-table th,
+      .pdf-table td {
+        border: 1.5px solid #3b1030;
+        padding: 5px 6px;
+        text-align: center;
+      }
+
+      .pdf-table th {
+        background: #fde9f3;
+        color: #3b1030;
+        font-family: Nunito, sans-serif;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .pdf-summary {
+        background: #fff4fa;
+        border: 1.5px solid #3b1030;
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .pdf-gantt {
+        display: flex;
+        width: 100%;
+        margin-bottom: 4px;
+      }
+
+      .pdf-gseg {
+        display: flex;
+        flex-direction: column;
+        min-width: 28px;
+      }
+
+      .pdf-gbox {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 11px;
+        border: 1.5px solid #3b1030;
+        border-right: 0;
+      }
+
+      .pdf-gseg:last-child .pdf-gbox {
+        border-right: 1.5px solid #3b1030;
+      }
+
+      .pdf-gbox.is-idle {
+        background: #fce2ef !important;
+        color: #3b1030 !important;
+      }
+
+      .pdf-gticks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 800;
+        color: #5a2a46;
+        margin-top: 2px;
+      }
+
+      .pdf-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .pdf-step {
+        border: 1.5px solid #f3c4dc;
+        border-radius: 8px;
+        padding: 6px 9px;
+        background: #fffafc;
+        break-inside: avoid;
+      }
+
+      .pdf-step strong {
+        color: #c82366;
+      }
+
+      .pdf-scratch-img {
+        width: 100%;
+        max-height: 240px;
+        object-fit: contain;
+        border: 1.5px solid #3b1030;
+        border-radius: 8px;
+        background: #fffdf7;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2350,6 +2546,7 @@
         <span>CPU ARCADE</span>
       </div>
       <div class="top-actions">
+        <button id="topPdfBtn" class="btn-ghost btn-sm" type="button" title="Save current problem & solution as PDF Notes">📄 PDF</button>
         <button id="installBtn" class="btn-gold btn-sm" type="button" title="Install on Phone">📲 INSTALL</button>
         <button id="helpBtn" class="btn-ghost btn-sm" type="button" title="Formulas & Rules">? GUIDE</button>
         <button id="soundBtn" class="btn-ghost btn-sm" type="button" title="Toggle 8-bit Sound Effects">🔊 SFX</button>
@@ -2569,8 +2766,9 @@
           <h2>🏆 SOLUTION TIMELINE</h2>
           <div class="btn-row">
             <span class="badge accent" id="ganttSummaryPill"></span>
-            <button id="tutorialReplayBtn" class="btn-sm btn-gold" type="button">🎓 TUTORIAL REPLAY</button>
-            <button id="replayPracticeGantt" class="btn-sm btn-ghost" type="button">▶ REPLAY</button>
+            <button id="tutorialReplayBtn" class="btn-sm btn-gold" type="button">🎓 Tutorial Replay</button>
+            <button id="savePracticePdfBtn" class="btn-sm btn-ok" type="button" title="Save solved worksheet & steps as PDF Notes">📄 Save PDF</button>
+            <button id="replayPracticeGantt" class="btn-sm btn-ghost" type="button">▶ Replay</button>
           </div>
         </div>
         <div class="gantt-scroll">
@@ -2660,7 +2858,8 @@
           <h2>📊 COMPUTED RESULTS</h2>
           <div class="btn-row">
             <span class="badge accent" id="simResBadge"></span>
-            <button id="replaySimGantt" class="btn-sm btn-ghost" type="button">▶ REPLAY</button>
+            <button id="saveSimPdfBtn" class="btn-sm btn-ok" type="button" title="Save simulated results as PDF Notes">📄 Save PDF</button>
+            <button id="replaySimGantt" class="btn-sm btn-ghost" type="button">▶ Replay</button>
           </div>
         </div>
 
@@ -2706,6 +2905,9 @@
       Works offline &bull; Tie-break: earlier arrival, then lower PID &bull; Priority: 1 = highest &bull; Press Enter to check!
     </footer>
   </div>
+
+  <!-- Printable PDF Notes Sheet (used when Save PDF is tapped) -->
+  <div id="pdfNotesSheet" aria-hidden="true"></div>
 
   <!-- Floating Pop-Up Scratch Paper Sheet -->
   <div id="scratchSheet" class="scratch-sheet hidden" role="dialog" aria-label="Scratch Paper">
@@ -5778,6 +5980,210 @@
         updateScratchRefStrip();
       };
       updateCalcDisplay(false);
+
+      const topPdfBtn = $("#topPdfBtn");
+      const savePracticePdfBtn = $("#savePracticePdfBtn");
+      const saveSimPdfBtn = $("#saveSimPdfBtn");
+      const pdfNotesSheet = $("#pdfNotesSheet");
+
+      function captureScratchDataUrl() {
+        if (!strokes.length && !showGanttGuide) return null;
+        try {
+          const w = Math.max(600, scratchWrap.clientWidth || 640);
+          const h = Math.max(240, scratchWrap.clientHeight || 260);
+          const tmp = document.createElement("canvas");
+          tmp.width = w;
+          tmp.height = h;
+          const tctx = tmp.getContext("2d");
+          tctx.fillStyle = "#fffdf7";
+          tctx.fillRect(0, 0, w, h);
+          // Subtle grid
+          tctx.strokeStyle = "rgba(230,65,127,0.12)";
+          tctx.lineWidth = 1;
+          for (let gx = 0; gx < w; gx += 20) { tctx.beginPath(); tctx.moveTo(gx, 0); tctx.lineTo(gx, h); tctx.stroke(); }
+          for (let gy = 0; gy < h; gy += 20) { tctx.beginPath(); tctx.moveTo(0, gy); tctx.lineTo(w, gy); tctx.stroke(); }
+          if (showGanttGuide) {
+            const padX = Math.round(w * 0.05);
+            const boxH = 62;
+            const boxY = Math.round((h - boxH) / 2);
+            tctx.strokeStyle = "rgba(134,73,107,0.75)";
+            tctx.lineWidth = 2.5;
+            tctx.strokeRect(padX, boxY, w - padX * 2, boxH);
+            tctx.fillStyle = "#86496b";
+            tctx.font = "bold 12px monospace";
+            tctx.fillText("0", padX - 2, boxY + boxH + 16);
+          }
+          // Replay handwritten strokes onto temp canvas
+          for (const s of strokes) {
+            if (!s.points || !s.points.length) continue;
+            tctx.save();
+            tctx.lineCap = "round";
+            tctx.lineJoin = "round";
+            tctx.lineWidth = s.width;
+            tctx.strokeStyle = s.eraser ? "#fffdf7" : s.color;
+            tctx.beginPath();
+            tctx.moveTo(s.points[0].x * w, s.points[0].y * h);
+            for (let i = 1; i < s.points.length; i++) {
+              const prev = s.points[i - 1], curr = s.points[i];
+              tctx.quadraticCurveTo(prev.x * w, prev.y * h, ((prev.x + curr.x) / 2) * w, ((prev.y + curr.y) / 2) * h);
+            }
+            const last = s.points[s.points.length - 1];
+            tctx.lineTo(last.x * w, last.y * h);
+            tctx.stroke();
+            tctx.restore();
+          }
+          return tmp.toDataURL("image/png");
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function exportPdfNotes(source = "auto") {
+        playSfx("click");
+        const inSim = source === "sim" || (source === "auto" && !simulatorView.classList.contains("hidden"));
+        let procs = currentProcesses;
+        let algo = currentAlgo;
+        let q = currentQuantum;
+
+        if (inSim) {
+          const parsed = readSimProcesses();
+          if (parsed.err) {
+            showToast("⚠️ Fix simulator inputs before exporting PDF!");
+            return;
+          }
+          procs = parsed.list;
+          algo = simAlgo.value;
+          q = Number(simQ.value) || 2;
+        } else if (isEditingProblem) {
+          const err = validateEditedProcesses();
+          if (err) {
+            showToast("⚠️ " + err);
+            return;
+          }
+          syncEditedProcessesFromDOM();
+        }
+
+        if (!procs || procs.length === 0) {
+          showToast("Generate a problem first!");
+          return;
+        }
+
+        const sol = solveCurrent(procs, algo, q);
+        const showPrio = isPriorityAlgo(algo);
+        const algoTitle = algoDisplayLabel(algo, q);
+        const steps = buildTutorialSteps(sol, algo, q);
+        const scratchImg = captureScratchDataUrl();
+        const nowStr = new Date().toLocaleString();
+
+        const tableRows = sol.rows
+          .map(
+            (r) => `
+          <tr>
+            <td><strong>${escapeHtmlSafe(r.pid)}</strong></td>
+            <td>${r.at}</td>
+            <td>${r.bt}</td>
+            ${showPrio ? `<td>${r.priority}</td>` : ""}
+            <td><strong>${r.ct}</strong></td>
+            <td><strong>${r.tat}</strong></td>
+            <td><strong>${r.wt}</strong></td>
+          </tr>`
+          )
+          .join("");
+
+        const ganttHtml = sol.gantt
+          .map((seg, idx) => {
+            const dur = Math.max(0.5, seg.end - seg.start);
+            const isIdle = seg.label === "IDLE";
+            const bg = isIdle ? "#fce2ef" : pidColor(seg.pidNum || 1);
+            const endTick = idx === sol.gantt.length - 1 ? `<span>${seg.end}</span>` : "";
+            return `
+              <div class="pdf-gseg" style="flex:${dur}">
+                <div class="pdf-gbox${isIdle ? " is-idle" : ""}" style="background:${bg}">${escapeHtmlSafe(seg.label)}</div>
+                <div class="pdf-gticks"><span>${seg.start}</span>${endTick}</div>
+              </div>`;
+          })
+          .join("");
+
+        const stepsHtml = steps
+          .map((s) => {
+            let extra = "";
+            if (s.traceInfo && s.algoType === "rr") {
+              const b = (s.traceInfo.queueBefore || []).join(" → ") || "empty";
+              const a = (s.traceInfo.queueAfter || []).join(" → ") || "empty";
+              const arr = (s.traceInfo.arrivalsDuring || []).length ? ` | Arrived: ${s.traceInfo.arrivalsDuring.join(", ")}` : "";
+              extra = `<div style="margin-top:3px;color:#6b3b55;"><b>Queue:</b> [${escapeHtmlSafe(b)}]${escapeHtmlSafe(arr)} → [${escapeHtmlSafe(a)}]</div>`;
+            } else if (s.traceInfo && s.traceInfo.ready && s.traceInfo.ready.length) {
+              extra = `<div style="margin-top:3px;color:#6b3b55;"><b>Ready:</b> ${escapeHtmlSafe(s.traceInfo.ready.join(", "))}</div>`;
+            }
+            const calcsLine = s.calcs && s.calcs.length ? `<div style="margin-top:3px;">${s.calcs.join(" &bull; ")}</div>` : "";
+            return `
+              <div class="pdf-step">
+                <div><strong>${escapeHtmlSafe(s.title)}</strong>${s.formula ? ` — <code>${escapeHtmlSafe(s.formula)}</code>` : ""}</div>
+                <div>${escapeHtmlSafe(s.body)}</div>
+                ${extra}
+                ${calcsLine}
+              </div>`;
+          })
+          .join("");
+
+        pdfNotesSheet.innerHTML = `
+          <div class="pdf-head">
+            <div>
+              <h1 class="pdf-title">CPU Scheduling Study Notes</h1>
+              <div style="font-size:13px;font-weight:900;color:#3b1030;">Algorithm: ${escapeHtmlSafe(algoTitle)}</div>
+            </div>
+            <div class="pdf-meta">
+              <div>CPU Scheduler Arcade</div>
+              <div>${escapeHtmlSafe(nowStr)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-formulas">
+            <span>TAT = CT − AT</span>
+            <span>WT = TAT − BT</span>
+            <span>Avg = Sum ÷ N</span>
+            <span>CPU % = (Total BT ÷ Last CT) × 100</span>
+            <span>Tie-break: earlier AT → lower PID</span>
+            ${showPrio ? "<span>Priority: 1 = highest</span>" : ""}
+          </div>
+
+          <div class="pdf-sec">1. Solved Process Table</div>
+          <table class="pdf-table">
+            <thead>
+              <tr>
+                <th>PID</th><th>AT</th><th>BT</th>${showPrio ? "<th>Priority (1=High)</th>" : ""}<th>CT</th><th>TAT</th><th>WT</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+              <tr>
+                <th colspan="${showPrio ? 4 : 3}">AVERAGE</th>
+                <th>${formatNum(sol.avgCT)}</th>
+                <th>${formatNum(sol.avgTAT)}</th>
+                <th>${formatNum(sol.avgWT)}</th>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pdf-summary">
+            CPU Utilization: ${formatNum(sol.cpuUtil)}% (Busy ${formatNum(sol.totalBT)} of ${formatNum(sol.lastCT)} units, Idle ${formatNum(round2(sol.lastCT - sol.totalBT))}) · Avg CT: ${formatNum(sol.avgCT)} · Avg TAT: ${formatNum(sol.avgTAT)} · Avg WT: ${formatNum(sol.avgWT)}
+          </div>
+
+          <div class="pdf-sec">2. Gantt Chart Timeline</div>
+          <div class="pdf-gantt">${ganttHtml}</div>
+
+          ${scratchImg ? `<div class="pdf-sec">3. My Scratch Paper Notes</div><img class="pdf-scratch-img" src="${scratchImg}" alt="Scratch Paper Notes" />` : ""}
+
+          <div class="pdf-sec">${scratchImg ? "4" : "3"}. Step-by-Step Walkthrough &amp; Formulas</div>
+          <div class="pdf-steps">${stepsHtml}</div>
+        `;
+
+        showToast("📄 Opening PDF Print Preview — choose 'Save as PDF'!");
+        setTimeout(() => window.print(), 120);
+      }
+
+      topPdfBtn.addEventListener("click", () => exportPdfNotes("auto"));
+      savePracticePdfBtn.addEventListener("click", () => exportPdfNotes("practice"));
+      saveSimPdfBtn.addEventListener("click", () => exportPdfNotes("sim"));
 
       // Initialize app
       applyTheme();
