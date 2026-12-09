@@ -2348,7 +2348,7 @@
     @media print {
       @page {
         size: auto;
-        margin: 12mm;
+        margin: 11mm;
       }
 
       * {
@@ -2358,10 +2358,10 @@
 
       body {
         background: #ffffff !important;
-        color: #2b0c22 !important;
+        color: #3b1030 !important;
         padding: 0 !important;
         margin: 0 !important;
-        font-family: Nunito, system-ui, -apple-system, sans-serif !important;
+        font-family: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif !important;
       }
 
       .app,
@@ -2376,163 +2376,382 @@
 
       #pdfNotesSheet {
         display: block !important;
-        color: #2b0c22;
+        color: #3b1030;
+        font-size: 11.5px;
+        line-height: 1.45;
       }
 
-      .pdf-head {
+      .pdf-banner {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
-        border-bottom: 3px solid #e6417f;
-        padding-bottom: 8px;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #ffe7f3 0%, #ffd2e8 100%);
+        border: 2px solid #e6417f;
+        border-radius: 14px;
+        padding: 12px 16px;
         margin-bottom: 12px;
+      }
+
+      .pdf-kicker {
+        display: inline-block;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #e6417f;
+        padding: 2px 9px;
+        border-radius: 999px;
+        margin-bottom: 5px;
       }
 
       .pdf-title {
         font-size: 20px;
         font-weight: 900;
-        color: #e6417f;
+        color: #3b1030;
         margin: 0;
+        letter-spacing: -0.01em;
+      }
+
+      .pdf-algo-tag {
+        display: inline-block;
+        margin-top: 4px;
+        font-size: 12px;
+        font-weight: 900;
+        color: #b8225d;
       }
 
       .pdf-meta {
-        font-size: 11px;
-        color: #6b3b55;
-        font-weight: 700;
+        font-size: 10px;
+        color: #7c3f63;
+        font-weight: 800;
         text-align: right;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1.5px solid #f2b4d2;
+        border-radius: 10px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .pdf-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+
+      .pdf-kpi {
+        background: #fff7fb;
+        border: 1.5px solid #f2bdd8;
+        border-radius: 12px;
+        padding: 8px 10px;
+        text-align: center;
+      }
+
+      .pdf-kpi.is-highlight {
+        background: linear-gradient(180deg, #fff2f8 0%, #ffe1ef 100%);
+        border-color: #e6417f;
+      }
+
+      .pdf-kpi-lbl {
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8c4d70;
+      }
+
+      .pdf-kpi-val {
+        font-size: 17px;
+        font-weight: 900;
+        color: #d62f71;
+        margin-top: 2px;
+      }
+
+      .pdf-kpi-sub {
+        font-size: 9px;
+        font-weight: 700;
+        color: #7c3f63;
       }
 
       .pdf-formulas {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
-        padding: 8px 10px;
-        background: #fff4fa;
-        border: 1.5px solid #f3c4dc;
-        border-radius: 8px;
+        gap: 5px;
+        padding: 7px 10px;
+        background: #fffdf4;
+        border: 1.5px dashed #e6417f;
+        border-radius: 10px;
         margin-bottom: 12px;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
+        align-items: center;
+        break-inside: avoid;
       }
 
       .pdf-formulas span {
         background: #ffffff;
         border: 1px solid #f3c4dc;
-        border-radius: 6px;
-        padding: 2px 7px;
-        color: #b8225d;
+        border-radius: 999px;
+        padding: 2px 8px;
+        color: #a81e55;
       }
 
       .pdf-sec {
-        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
         font-weight: 900;
-        color: #e6417f;
+        color: #b8225d;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         margin: 12px 0 6px;
+      }
+
+      .pdf-sec::after {
+        content: "";
+        flex: 1;
+        height: 1.5px;
+        background: linear-gradient(90deg, #f3b8d6, transparent);
+      }
+
+      .pdf-table-wrap {
+        border: 1.5px solid #e59ec2;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 10px;
+        break-inside: avoid;
       }
 
       .pdf-table {
         width: 100%;
         min-width: 0 !important;
         border-collapse: collapse;
-        margin-bottom: 8px;
-        font-size: 12px;
+        font-size: 11.5px;
       }
 
       .pdf-table th,
       .pdf-table td {
-        border: 1.5px solid #3b1030;
-        padding: 5px 6px;
+        border-bottom: 1px solid #f5d0e3;
+        border-right: 1px solid #f5d0e3;
+        padding: 6px 6px;
         text-align: center;
       }
 
-      .pdf-table th {
-        background: #fde9f3;
-        color: #3b1030;
-        font-family: Nunito, sans-serif;
-        font-size: 11px;
-        font-weight: 900;
+      .pdf-table th:last-child,
+      .pdf-table td:last-child {
+        border-right: 0;
       }
 
-      .pdf-summary {
-        background: #fff4fa;
-        border: 1.5px solid #3b1030;
-        border-radius: 8px;
-        padding: 7px 10px;
-        font-size: 12px;
-        font-weight: 800;
+      .pdf-table tr:last-child th,
+      .pdf-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .pdf-table th {
+        background: #fde3f0;
+        color: #6b1d45;
+        font-family: Nunito, sans-serif;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .pdf-table tbody tr:nth-child(even) td {
+        background: #fff9fc;
+      }
+
+      .pdf-table .pdf-avg-row th {
+        background: #ffe6f2;
+        color: #c82366;
+        font-size: 11px;
+      }
+
+      .pdf-pid {
+        display: inline-block;
+        min-width: 34px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 10px;
+      }
+
+      .pdf-gantt-card {
+        background: #fff9fc;
+        border: 1.5px solid #f0b5d4;
+        border-radius: 12px;
+        padding: 10px 10px 6px;
         margin-bottom: 10px;
+        break-inside: avoid;
       }
 
       .pdf-gantt {
         display: flex;
         width: 100%;
-        margin-bottom: 4px;
       }
 
       .pdf-gseg {
         display: flex;
         flex-direction: column;
-        min-width: 28px;
+        min-width: 30px;
       }
 
       .pdf-gbox {
-        height: 34px;
+        height: 36px;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         color: #ffffff;
         font-weight: 900;
-        font-size: 11px;
-        border: 1.5px solid #3b1030;
-        border-right: 0;
+        font-size: 10.5px;
+        line-height: 1.1;
+        border-top: 1.5px solid #3b1030;
+        border-bottom: 1.5px solid #3b1030;
+        border-right: 1.5px solid #ffffff;
+      }
+
+      .pdf-gbox small {
+        font-size: 8px;
+        opacity: 0.9;
+        font-weight: 800;
+      }
+
+      .pdf-gseg:first-child .pdf-gbox {
+        border-left: 1.5px solid #3b1030;
+        border-top-left-radius: 9px;
+        border-bottom-left-radius: 9px;
       }
 
       .pdf-gseg:last-child .pdf-gbox {
         border-right: 1.5px solid #3b1030;
+        border-top-right-radius: 9px;
+        border-bottom-right-radius: 9px;
       }
 
       .pdf-gbox.is-idle {
-        background: #fce2ef !important;
-        color: #3b1030 !important;
+        background: repeating-linear-gradient(-45deg, #fce2ef, #fce2ef 5px, #f5c3dc 5px, #f5c3dc 10px) !important;
+        color: #5b1d42 !important;
       }
 
       .pdf-gticks {
         display: flex;
         justify-content: space-between;
-        font-size: 10px;
-        font-weight: 800;
-        color: #5a2a46;
-        margin-top: 2px;
+        font-size: 9.5px;
+        font-weight: 900;
+        color: #6e3557;
+        margin-top: 3px;
+        padding: 0 1px;
       }
 
-      .pdf-steps {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-size: 11px;
-      }
-
-      .pdf-step {
-        border: 1.5px solid #f3c4dc;
-        border-radius: 8px;
-        padding: 6px 9px;
-        background: #fffafc;
+      .pdf-scratch-card {
+        background: #fffdf7;
+        border: 1.5px solid #e59ec2;
+        border-radius: 12px;
+        padding: 8px;
+        margin-bottom: 10px;
         break-inside: avoid;
       }
 
-      .pdf-step strong {
-        color: #c82366;
+      .pdf-scratch-img {
+        display: block;
+        width: 100%;
+        max-height: 230px;
+        object-fit: contain;
+        border-radius: 8px;
       }
 
-      .pdf-scratch-img {
-        width: 100%;
-        max-height: 240px;
-        object-fit: contain;
-        border: 1.5px solid #3b1030;
-        border-radius: 8px;
-        background: #fffdf7;
+      .pdf-steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        font-size: 10.5px;
+      }
+
+      .pdf-step {
+        border: 1.5px solid #f2c0d9;
+        border-radius: 11px;
+        padding: 8px 10px;
+        background: #ffffff;
+        break-inside: avoid;
+      }
+
+      .pdf-step.is-wide {
+        grid-column: span 2;
+        background: #fff7fb;
+        border-color: #e6417f;
+      }
+
+      .pdf-step-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+
+      .pdf-step-num {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #e6417f;
+        color: #ffffff;
+        font-size: 9.5px;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 18px;
+      }
+
+      .pdf-step-title {
+        font-weight: 900;
+        color: #b8225d;
+        font-size: 10.5px;
+      }
+
+      .pdf-step-chip {
+        display: inline-block;
+        background: #fff1b8;
+        color: #5c3300;
+        border: 1px solid #e2b84a;
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 9.5px;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+
+      .pdf-step-queue {
+        margin-top: 4px;
+        padding: 4px 7px;
+        background: #fff4fa;
+        border: 1px dashed #e6417f;
+        border-radius: 7px;
+        color: #5b1d42;
+        font-size: 9.8px;
+        font-weight: 800;
+      }
+
+      .pdf-step-calcs {
+        margin-top: 4px;
+        color: #4a1c39;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .pdf-foot {
+        margin-top: 14px;
+        padding-top: 7px;
+        border-top: 1.5px dashed #f0b5d4;
+        text-align: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: #8c4d70;
       }
     }
   </style>
@@ -2610,10 +2829,10 @@
 
         <!-- Friendly Question Banner: Whole Numbers or Decimals? -->
         <div class="decimal-ask-banner" id="decimalAskBanner">
-          <span>💬 Want problems with <strong>decimals</strong> (like <code>1.5</code>, <code>2.5</code>) or <strong>whole numbers</strong>?</span>
+          <span>💬 Want problems with <strong>decimals</strong> (like <code>1.4</code>, <code>2.7</code>) or <strong>whole numbers</strong>?</span>
           <div class="btn-row">
             <button id="askWholeBtn" class="btn-sm btn-ghost" type="button">123 Whole</button>
-            <button id="askDecimalBtn" class="btn-sm btn-primary" type="button">0.5 With Decimals</button>
+            <button id="askDecimalBtn" class="btn-sm btn-primary" type="button">0.x With Decimals</button>
           </div>
         </div>
 
@@ -2644,7 +2863,7 @@
               <label for="quantumInput">Q</label>
               <div class="stepper">
                 <button type="button" id="qMinus" aria-label="Decrease quantum">−</button>
-                <input id="quantumInput" type="number" min="0.5" max="8" step="0.5" value="2" inputmode="decimal" />
+                <input id="quantumInput" type="number" min="0.1" max="8" step="any" value="2" inputmode="decimal" />
                 <button type="button" id="qPlus" aria-label="Increase quantum">+</button>
               </div>
             </div>
@@ -2652,7 +2871,7 @@
             <div class="stepper-field">
               <div class="seg-toggle" role="group" aria-label="Number type">
                 <button type="button" id="modeWholeBtn" class="seg-opt active">123 Whole</button>
-                <button type="button" id="modeDecBtn" class="seg-opt">0.5 Decimals</button>
+                <button type="button" id="modeDecBtn" class="seg-opt">0.x Decimals</button>
               </div>
             </div>
           </div>
@@ -3887,7 +4106,7 @@
       function clampQuantum() {
         let q = Number(quantumInput.value);
         if (!Number.isFinite(q) || q <= 0) q = 2;
-        q = round2(Math.max(0.5, Math.min(8, q)));
+        q = round2(Math.max(0.1, Math.min(8, q)));
         quantumInput.value = formatNum(q);
         currentQuantum = q;
         return q;
@@ -3896,8 +4115,8 @@
       function generateRandomProcesses(count, withDecimals = useDecimals) {
         const list = [];
         for (let i = 1; i <= count; i++) {
-          const at = withDecimals ? round2(randInt(0, 12) * 0.5) : randInt(0, 6);
-          const bt = withDecimals ? round2(randInt(2, 15) * 0.5) : randInt(1, 8);
+          const at = withDecimals ? round2(randInt(0, 69) / 10) : randInt(0, 6);
+          const bt = withDecimals ? round2(randInt(11, 89) / 10) : randInt(1, 8);
           list.push({
             pid: "P" + i,
             pidNum: i,
@@ -3906,10 +4125,10 @@
             priority: randInt(1, 5)
           });
         }
-        // Guarantee at least 2 processes actually have .5 decimals when Decimal mode is active
+        // Guarantee at least 2 processes have random non-zero tenths (.1–.9) when Decimal mode is active
         if (withDecimals && list.length >= 2) {
-          if (Number.isInteger(list[0].bt)) list[0].bt = round2(list[0].bt + 0.5);
-          if (Number.isInteger(list[1].at)) list[1].at = round2(list[1].at + 0.5);
+          if (Number.isInteger(list[0].bt)) list[0].bt = round2(list[0].bt + randInt(1, 9) / 10);
+          if (Number.isInteger(list[1].at)) list[1].at = round2(list[1].at + randInt(1, 9) / 10);
         }
         return list;
       }
@@ -3928,7 +4147,7 @@
         syncDecimalUI();
         if (triggerNew) {
           startNewLevel(true);
-          showToast(useDecimals ? "0.5 Decimal problems ON!" : "123 Whole-number problems ON!");
+          showToast(useDecimals ? "0.x Random decimal problems ON!" : "123 Whole-number problems ON!");
         }
       }
 
@@ -6079,7 +6298,7 @@
           .map(
             (r) => `
           <tr>
-            <td><strong>${escapeHtmlSafe(r.pid)}</strong></td>
+            <td><span class="pdf-pid" style="background:${pidColor(r.pidNum)}">${escapeHtmlSafe(r.pid)}</span></td>
             <td>${r.at}</td>
             <td>${r.bt}</td>
             ${showPrio ? `<td>${r.priority}</td>` : ""}
@@ -6092,33 +6311,41 @@
 
         const ganttHtml = sol.gantt
           .map((seg, idx) => {
-            const dur = Math.max(0.5, seg.end - seg.start);
+            const dur = round2(seg.end - seg.start);
             const isIdle = seg.label === "IDLE";
             const bg = isIdle ? "#fce2ef" : pidColor(seg.pidNum || 1);
             const endTick = idx === sol.gantt.length - 1 ? `<span>${seg.end}</span>` : "";
             return `
-              <div class="pdf-gseg" style="flex:${dur}">
-                <div class="pdf-gbox${isIdle ? " is-idle" : ""}" style="background:${bg}">${escapeHtmlSafe(seg.label)}</div>
+              <div class="pdf-gseg" style="flex:${Math.max(0.5, dur)}">
+                <div class="pdf-gbox${isIdle ? " is-idle" : ""}" style="background:${bg}">
+                  <span>${escapeHtmlSafe(seg.label)}</span>
+                  <small>${formatNum(dur)}u</small>
+                </div>
                 <div class="pdf-gticks"><span>${seg.start}</span>${endTick}</div>
               </div>`;
           })
           .join("");
 
         const stepsHtml = steps
-          .map((s) => {
+          .map((s, idx) => {
             let extra = "";
             if (s.traceInfo && s.algoType === "rr") {
               const b = (s.traceInfo.queueBefore || []).join(" → ") || "empty";
               const a = (s.traceInfo.queueAfter || []).join(" → ") || "empty";
-              const arr = (s.traceInfo.arrivalsDuring || []).length ? ` | Arrived: ${s.traceInfo.arrivalsDuring.join(", ")}` : "";
-              extra = `<div style="margin-top:3px;color:#6b3b55;"><b>Queue:</b> [${escapeHtmlSafe(b)}]${escapeHtmlSafe(arr)} → [${escapeHtmlSafe(a)}]</div>`;
+              const arr = (s.traceInfo.arrivalsDuring || []).length ? ` · 🆕 ${s.traceInfo.arrivalsDuring.join(", ")}` : "";
+              extra = `<div class="pdf-step-queue">📥 [${escapeHtmlSafe(b)}]${escapeHtmlSafe(arr)} ➔ 📤 [${escapeHtmlSafe(a)}]</div>`;
             } else if (s.traceInfo && s.traceInfo.ready && s.traceInfo.ready.length) {
-              extra = `<div style="margin-top:3px;color:#6b3b55;"><b>Ready:</b> ${escapeHtmlSafe(s.traceInfo.ready.join(", "))}</div>`;
+              extra = `<div class="pdf-step-queue">⚡ Ready: ${escapeHtmlSafe(s.traceInfo.ready.join(", "))}</div>`;
             }
-            const calcsLine = s.calcs && s.calcs.length ? `<div style="margin-top:3px;">${s.calcs.join(" &bull; ")}</div>` : "";
+            const calcsLine = s.calcs && s.calcs.length ? `<div class="pdf-step-calcs">${s.calcs.join(" &bull; ")}</div>` : "";
+            const isWide = idx === 0 || idx === steps.length - 1;
             return `
-              <div class="pdf-step">
-                <div><strong>${escapeHtmlSafe(s.title)}</strong>${s.formula ? ` — <code>${escapeHtmlSafe(s.formula)}</code>` : ""}</div>
+              <div class="pdf-step${isWide ? " is-wide" : ""}">
+                <div class="pdf-step-head">
+                  <span class="pdf-step-num">${idx + 1}</span>
+                  <span class="pdf-step-title">${escapeHtmlSafe(s.title)}</span>
+                </div>
+                ${s.formula ? `<div class="pdf-step-chip">${escapeHtmlSafe(s.formula)}</div>` : ""}
                 <div>${escapeHtmlSafe(s.body)}</div>
                 ${extra}
                 ${calcsLine}
@@ -6126,55 +6353,84 @@
           })
           .join("");
 
+        const idleUnits = round2(sol.lastCT - sol.totalBT);
         pdfNotesSheet.innerHTML = `
-          <div class="pdf-head">
+          <div class="pdf-banner">
             <div>
-              <h1 class="pdf-title">CPU Scheduling Study Notes</h1>
-              <div style="font-size:13px;font-weight:900;color:#3b1030;">Algorithm: ${escapeHtmlSafe(algoTitle)}</div>
+              <span class="pdf-kicker">✨ CPU SCHEDULER ARCADE · STUDY NOTES</span>
+              <h1 class="pdf-title">CPU Scheduling Reviewer Sheet</h1>
+              <div class="pdf-algo-tag">🎯 ${escapeHtmlSafe(algoTitle)}</div>
             </div>
             <div class="pdf-meta">
-              <div>CPU Scheduler Arcade</div>
+              <div><strong>${sol.rows.length} Processes</strong></div>
               <div>${escapeHtmlSafe(nowStr)}</div>
             </div>
           </div>
 
+          <div class="pdf-kpis">
+            <div class="pdf-kpi">
+              <div class="pdf-kpi-lbl">Average CT</div>
+              <div class="pdf-kpi-val">${formatNum(sol.avgCT)}</div>
+              <div class="pdf-kpi-sub">Completion Time</div>
+            </div>
+            <div class="pdf-kpi">
+              <div class="pdf-kpi-lbl">Average TAT</div>
+              <div class="pdf-kpi-val">${formatNum(sol.avgTAT)}</div>
+              <div class="pdf-kpi-sub">CT − AT</div>
+            </div>
+            <div class="pdf-kpi">
+              <div class="pdf-kpi-lbl">Average WT</div>
+              <div class="pdf-kpi-val">${formatNum(sol.avgWT)}</div>
+              <div class="pdf-kpi-sub">TAT − BT</div>
+            </div>
+            <div class="pdf-kpi is-highlight">
+              <div class="pdf-kpi-lbl">CPU Utilization</div>
+              <div class="pdf-kpi-val">${formatNum(sol.cpuUtil)}%</div>
+              <div class="pdf-kpi-sub">Busy ${formatNum(sol.totalBT)}/${formatNum(sol.lastCT)} · Idle ${formatNum(idleUnits)}</div>
+            </div>
+          </div>
+
           <div class="pdf-formulas">
+            <strong style="color:#b8225d;">📐 Quick Formulas:</strong>
             <span>TAT = CT − AT</span>
             <span>WT = TAT − BT</span>
             <span>Avg = Sum ÷ N</span>
             <span>CPU % = (Total BT ÷ Last CT) × 100</span>
-            <span>Tie-break: earlier AT → lower PID</span>
-            ${showPrio ? "<span>Priority: 1 = highest</span>" : ""}
+            <span>Tie-break: AT → PID</span>
+            ${showPrio ? "<span>Priority: 1 = High</span>" : ""}
           </div>
 
-          <div class="pdf-sec">1. Solved Process Table</div>
-          <table class="pdf-table">
-            <thead>
-              <tr>
-                <th>PID</th><th>AT</th><th>BT</th>${showPrio ? "<th>Priority (1=High)</th>" : ""}<th>CT</th><th>TAT</th><th>WT</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${tableRows}
-              <tr>
-                <th colspan="${showPrio ? 4 : 3}">AVERAGE</th>
-                <th>${formatNum(sol.avgCT)}</th>
-                <th>${formatNum(sol.avgTAT)}</th>
-                <th>${formatNum(sol.avgWT)}</th>
-              </tr>
-            </tbody>
-          </table>
-          <div class="pdf-summary">
-            CPU Utilization: ${formatNum(sol.cpuUtil)}% (Busy ${formatNum(sol.totalBT)} of ${formatNum(sol.lastCT)} units, Idle ${formatNum(round2(sol.lastCT - sol.totalBT))}) · Avg CT: ${formatNum(sol.avgCT)} · Avg TAT: ${formatNum(sol.avgTAT)} · Avg WT: ${formatNum(sol.avgWT)}
+          <div class="pdf-sec">✦ 1. Solved Process Table</div>
+          <div class="pdf-table-wrap">
+            <table class="pdf-table">
+              <thead>
+                <tr>
+                  <th>PID</th><th>AT</th><th>BT</th>${showPrio ? "<th>Priority (1=High)</th>" : ""}<th>CT</th><th>TAT</th><th>WT</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRows}
+                <tr class="pdf-avg-row">
+                  <th colspan="${showPrio ? 4 : 3}">AVERAGE</th>
+                  <th>${formatNum(sol.avgCT)}</th>
+                  <th>${formatNum(sol.avgTAT)}</th>
+                  <th>${formatNum(sol.avgWT)}</th>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="pdf-sec">2. Gantt Chart Timeline</div>
-          <div class="pdf-gantt">${ganttHtml}</div>
+          <div class="pdf-sec">✦ 2. Gantt Chart Timeline</div>
+          <div class="pdf-gantt-card">
+            <div class="pdf-gantt">${ganttHtml}</div>
+          </div>
 
-          ${scratchImg ? `<div class="pdf-sec">3. My Scratch Paper Notes</div><img class="pdf-scratch-img" src="${scratchImg}" alt="Scratch Paper Notes" />` : ""}
+          ${scratchImg ? `<div class="pdf-sec">✦ 3. My Scratch Paper Notes</div><div class="pdf-scratch-card"><img class="pdf-scratch-img" src="${scratchImg}" alt="Scratch Paper Notes" /></div>` : ""}
 
-          <div class="pdf-sec">${scratchImg ? "4" : "3"}. Step-by-Step Walkthrough &amp; Formulas</div>
+          <div class="pdf-sec">✦ ${scratchImg ? "4" : "3"}. Step-by-Step Solution &amp; Ready Queue</div>
           <div class="pdf-steps">${stepsHtml}</div>
+
+          <div class="pdf-foot">✨ Generated with CPU Scheduler Arcade · You've got this on your OS exam! ✨</div>
         `;
 
         showToast("📄 Opening PDF Print Preview — choose 'Save as PDF'!");
