@@ -1596,9 +1596,8 @@
     /* Notes Pop-Up Mode (floats right over Practice/Simulator — tap ⛶ Full View to expand!) */
     #scratchView.is-popup {
       position: fixed;
-      left: 50%;
+      left: max(2vw, calc(50% - 340px));
       bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
       width: min(96vw, 680px);
       height: min(68vh, 520px);
       min-width: 240px;
@@ -1609,6 +1608,87 @@
       display: flex !important;
       flex-direction: column;
       animation: slideUp 0.16s ease both;
+    }
+
+    /* Dedicated Thumb-Friendly Mobile Drag Grip Bar (zero buttons, 100% grabbable on phones!) */
+    .popup-drag-grip {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 30px;
+      padding: 6px 12px;
+      background: linear-gradient(180deg, var(--panel-soft), var(--panel));
+      border-bottom: 2px dashed var(--line);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      flex-shrink: 0;
+      transition: background 0.12s ease;
+    }
+
+    .popup-drag-grip::before {
+      content: "";
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--pink);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .popup-drag-grip span {
+      font-family: "Press Start 2P", monospace;
+      font-size: 7px;
+      letter-spacing: 0.05em;
+      color: var(--pink-dark);
+      opacity: 0.85;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    .popup-drag-grip:active,
+    .popup-drag-grip.is-dragging {
+      cursor: grabbing;
+      background: color-mix(in srgb, var(--pink) 24%, var(--panel));
+    }
+
+    .popup-drag-grip.is-dragging::before {
+      opacity: 1;
+      transform: scaleX(1.15);
+    }
+
+    #scratchView.is-popup .popup-drag-grip {
+      display: flex;
+      position: sticky;
+      top: -10px;
+      z-index: 8;
+      margin: -10px -10px 8px -10px;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .ref-notes-panel.is-floating .popup-drag-grip {
+      display: flex;
+      margin: -10px -10px 6px -10px;
+      border-radius: 13px 13px 0 0;
+    }
+
+    .calc-popup .popup-drag-grip {
+      display: flex;
+      margin: -11px -11px 7px -11px;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .calc-popup.is-mini .popup-drag-grip {
+      margin: -8px -8px 6px -8px;
+      min-height: 26px;
+      padding: 4px 8px;
+    }
+
+    .calc-popup.is-big .popup-drag-grip {
+      margin: -15px -15px 9px -15px;
     }
 
     @media (min-width: 901px) {
@@ -3907,6 +3987,8 @@
     <main id="scratchView" class="hidden">
       <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked pic-locked"
         aria-label="Apple Notes Study Notebook">
+        <!-- Dedicated Mobile Drag Grip Bar (visible in Pop-Up mode) -->
+        <div class="popup-drag-grip" id="notesTopGrip" title="Drag here to move Notes pop-up"><span>⠿ DRAG</span></div>
         <!-- Apple Notes Top Navigation Bar (Pop-Up & Full-View!) -->
         <div class="apple-nav-bar" id="notesNavDragBar">
           <div class="scratch-tools">
@@ -3943,6 +4025,7 @@
 
         <!-- User Uploaded Reference Notes (Images & PDFs — Docked or Floating & Draggable!) -->
         <div id="refNotesPanel" class="ref-notes-panel hidden" aria-label="My Uploaded Reference Notes">
+          <div class="popup-drag-grip" id="refTopGrip" title="Drag here to move floating Pic/PDF"><span>⠿ DRAG</span></div>
           <div class="ref-notes-bar" id="refNotesDragBar">
             <div class="ref-file-tabs" id="refFileTabs"></div>
             <div class="scratch-tools">
@@ -4178,6 +4261,7 @@
 
   <!-- Non-Blocking Floating Pocket Calculator -->
   <div id="calcPopup" class="calc-popup hidden" role="dialog" aria-label="Quick Calculator">
+    <div class="popup-drag-grip" id="calcTopGrip" title="Drag here to move Calculator"><span>⠿ DRAG</span></div>
     <div class="popup-head" id="calcDragHead">
       <span class="popup-title">⠿ 🧮 CALC <span class="drag-hint">(drag)</span></span>
       <div class="scratch-tools">
@@ -6359,6 +6443,7 @@
         scratchView.style.width = "";
         scratchView.style.height = "";
         scratchView.style.transform = "";
+        scratchView.style.animation = "";
       }
 
       function syncNotesDisplay() {
@@ -6897,9 +6982,17 @@
 
       function makeDraggableAndResizable(panel, dragHandle, resizeHandle, opts = {}) {
         const { minW = 195, minH = 220, onResize = null, resizeHeight = false } = opts;
+        const handles = (Array.isArray(dragHandle) ? dragHandle : [dragHandle]).filter(Boolean);
+
+        function canDragNow() {
+          if (panel === refNotesPanel && !refIsFloating) return false;
+          if (panel === scratchView && notesDisplayMode !== "popup") return false;
+          return true;
+        }
 
         function pinToCoords() {
           const r = panel.getBoundingClientRect();
+          panel.style.animation = "none";
           panel.style.left = r.left + "px";
           panel.style.top = r.top + "px";
           panel.style.right = "auto";
@@ -6918,18 +7011,32 @@
         }
 
         let dragState = null;
-        dragHandle.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button, a, input")) return;
-          if (panel === refNotesPanel && !refIsFloating) return;
-          if (panel === scratchView && notesDisplayMode !== "popup") return;
-          e.preventDefault();
-          dragHandle.setPointerCapture(e.pointerId);
-          const r = pinToCoords();
-          dragState = { sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top };
+
+        handles.forEach((handle) => {
+          const isGrip = handle.classList.contains("popup-drag-grip");
+
+          // Prevent mobile Safari/Chrome from stealing grip touches for page scroll / pull-to-refresh
+          if (isGrip) {
+            handle.addEventListener("touchstart", (e) => {
+              if (!canDragNow()) return;
+              if (e.cancelable) e.preventDefault();
+            }, { passive: false });
+          }
+
+          handle.addEventListener("pointerdown", (e) => {
+            if (!isGrip && e.target.closest("button, a, input, select, textarea")) return;
+            if (!canDragNow()) return;
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+            e.preventDefault();
+            try { handle.setPointerCapture(e.pointerId); } catch (err) { }
+            const r = pinToCoords();
+            handle.classList.add("is-dragging");
+            dragState = { pid: e.pointerId, handle, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top };
+          });
         });
 
-        dragHandle.addEventListener("pointermove", (e) => {
-          if (!dragState) return;
+        window.addEventListener("pointermove", (e) => {
+          if (!dragState || e.pointerId !== dragState.pid) return;
           e.preventDefault();
           const nx = dragState.ox + (e.clientX - dragState.sx);
           const ny = dragState.oy + (e.clientY - dragState.sy);
@@ -6939,18 +7046,24 @@
           const maxT = Math.max(4, window.innerHeight - 54);
           panel.style.left = Math.max(minL, Math.min(maxL, nx)) + "px";
           panel.style.top = Math.max(4, Math.min(maxT, ny)) + "px";
-        });
+        }, { passive: false });
 
         const stopDrag = (e) => {
-          if (!dragState) return;
+          if (!dragState || e.pointerId !== dragState.pid) return;
+          const { handle, pid } = dragState;
           dragState = null;
-          try { dragHandle.releasePointerCapture(e.pointerId); } catch (err) { }
+          handle.classList.remove("is-dragging");
+          try { handle.releasePointerCapture(pid); } catch (err) { }
         };
-        dragHandle.addEventListener("pointerup", stopDrag);
-        dragHandle.addEventListener("pointercancel", stopDrag);
+        window.addEventListener("pointerup", stopDrag);
+        window.addEventListener("pointercancel", stopDrag);
 
         if (resizeHandle) {
           let resState = null;
+          resizeHandle.addEventListener("touchstart", (e) => {
+            if (e.cancelable) e.preventDefault();
+          }, { passive: false });
+
           resizeHandle.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -6959,13 +7072,13 @@
               calcSizeMode = 1;
               if (bigCalcBtn) bigCalcBtn.textContent = "▫ MINI";
             }
-            resizeHandle.setPointerCapture(e.pointerId);
+            try { resizeHandle.setPointerCapture(e.pointerId); } catch (err) { }
             const r = pinToCoords();
-            resState = { sx: e.clientX, sy: e.clientY, w: r.width, h: r.height };
+            resState = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, w: r.width, h: r.height };
           });
 
-          resizeHandle.addEventListener("pointermove", (e) => {
-            if (!resState) return;
+          window.addEventListener("pointermove", (e) => {
+            if (!resState || e.pointerId !== resState.pid) return;
             e.preventDefault();
             const nw = Math.max(minW, Math.min(window.innerWidth - 12, resState.w + (e.clientX - resState.sx)));
             panel.style.width = nw + "px";
@@ -6974,16 +7087,17 @@
               panel.style.height = nh + "px";
             }
             if (onResize) onResize();
-          });
+          }, { passive: false });
 
           const stopResize = (e) => {
-            if (!resState) return;
+            if (!resState || e.pointerId !== resState.pid) return;
+            const pid = resState.pid;
             resState = null;
-            try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { }
+            try { resizeHandle.releasePointerCapture(pid); } catch (err) { }
             if (onResize) onResize();
           };
-          resizeHandle.addEventListener("pointerup", stopResize);
-          resizeHandle.addEventListener("pointercancel", stopResize);
+          window.addEventListener("pointerup", stopResize);
+          window.addEventListener("pointercancel", stopResize);
         }
 
         window.addEventListener("resize", () => {
@@ -7076,7 +7190,7 @@
         syncNotesDisplay();
       });
 
-      makeDraggableAndResizable(scratchView, notesNavDragBar, notesPopupResize, {
+      makeDraggableAndResizable(scratchView, [$("#notesTopGrip"), notesNavDragBar], notesPopupResize, {
         minW: 240,
         minH: 240,
         resizeHeight: true,
@@ -7212,7 +7326,7 @@
         if (refIsFloating) showToast("📌 Floating! Drag the top bar to move or ◢ corner to resize anywhere.");
       });
 
-      makeDraggableAndResizable(refNotesPanel, refNotesDragBar, refFloatResize, {
+      makeDraggableAndResizable(refNotesPanel, [$("#refTopGrip"), refNotesDragBar], refFloatResize, {
         minW: 220,
         minH: 200,
         resizeHeight: true
@@ -8044,7 +8158,7 @@
         if (!scratchView.classList.contains("hidden")) resizeScratchCanvas();
       });
 
-      makeDraggableAndResizable(calcPopup, $("#calcDragHead"), $("#calcResize"), {
+      makeDraggableAndResizable(calcPopup, [$("#calcTopGrip"), $("#calcDragHead")], $("#calcResize"), {
         minW: 195,
         minH: 220,
         resizeHeight: false
