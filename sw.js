@@ -1,4 +1,4 @@
-const CACHE_NAME = "cpu-scheduling-arcade-v30";
+const CACHE_NAME = "cpu-scheduling-arcade-v31";
 const ASSETS = [
   "./",
   "./index.html",

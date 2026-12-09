@@ -1740,6 +1740,54 @@
       border-radius: 13px;
     }
 
+    .ref-notes-panel.is-floating {
+      position: fixed;
+      right: 12px;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      width: min(92vw, 420px);
+      height: min(62vh, 420px);
+      min-width: 220px;
+      min-height: 200px;
+      max-width: 96vw;
+      max-height: 88vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 3px solid var(--edge);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(59, 16, 48, 0.32), 6px 6px 0 var(--shadow);
+      z-index: 57;
+      overflow: hidden;
+    }
+
+    .ref-notes-panel.is-floating .ref-notes-bar {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .ref-notes-panel.is-floating .ref-notes-bar:active {
+      cursor: grabbing;
+    }
+
+    .ref-notes-panel.is-floating .ref-viewer-box {
+      flex: 1 1 0;
+      max-height: none;
+      min-height: 0;
+    }
+
+    .ref-notes-panel.is-floating .ref-viewer-pdf {
+      height: 100%;
+      min-height: 220px;
+    }
+
+    .ref-notes-panel:not(.is-floating) .ref-float-resize {
+      display: none;
+    }
+
     .ref-notes-bar {
       display: flex;
       align-items: center;
@@ -1812,16 +1860,23 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      display: grid;
-      place-items: center;
-      padding: 8px;
     }
 
     .scratch-bg-img-layer img {
-      max-width: 100%;
-      max-height: 100%;
+      position: absolute;
       object-fit: contain;
-      opacity: 0.85;
+      opacity: 0.9;
+      pointer-events: none;
+      border-radius: 6px;
+    }
+
+    .scratch-notebook-card.pic-locked .pic-guide-controls {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-notebook-card.pic-locked .pic-guide-controls * {
+      pointer-events: none !important;
     }
 
     .popup-title {
@@ -3683,7 +3738,7 @@
 
     <!-- ==================== FULL-VIEW APPLE NOTES & SCRATCH TAB ==================== -->
     <main id="scratchView" class="hidden">
-      <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked"
+      <section id="scratchNotebook" class="card scratch-notebook-card gantt-locked pic-locked"
         aria-label="Apple Notes Study Notebook">
         <!-- Apple Notes Full-View Top Navigation Bar -->
         <div class="apple-nav-bar">
@@ -3713,14 +3768,17 @@
           </div>
         </div>
 
-        <!-- User Uploaded Reference Notes (Images & PDFs) -->
+        <!-- User Uploaded Reference Notes (Images & PDFs — Docked or Floating & Draggable!) -->
         <div id="refNotesPanel" class="ref-notes-panel hidden" aria-label="My Uploaded Reference Notes">
-          <div class="ref-notes-bar">
+          <div class="ref-notes-bar" id="refNotesDragBar">
             <div class="ref-file-tabs" id="refFileTabs"></div>
             <div class="scratch-tools">
+              <button id="refFloatBtn" class="btn-sm btn-gold" type="button" title="Undock to drag & resize this Pic/PDF anywhere on screen">📌 Float</button>
               <button id="refTraceBtn" class="btn-sm btn-ghost hidden" type="button"
                 title="Place this image on the Scratch Paper background so you can write directly on top of it!">🎨
                 Write On Pic</button>
+              <button id="refMovePicBtn" class="btn-sm btn-ok hidden" type="button"
+                title="Lock picture while drawing, or unlock to drag & resize picture on the paper">🔒 Pic Locked</button>
               <button id="refZoomOutBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom out image">−</button>
               <button id="refZoomInBtn" class="btn-sm btn-ghost hidden" type="button" title="Zoom in image">+</button>
               <a id="refOpenPdfLink" class="hidden" target="_blank" rel="noopener" style="text-decoration:none;"><button
@@ -3733,6 +3791,7 @@
             </div>
           </div>
           <div id="refViewerBox" class="ref-viewer-box"></div>
+          <div class="resize-handle ref-float-resize" id="refFloatResize" title="Drag to resize Pic/PDF window" aria-label="Resize Reference Window">◢</div>
         </div>
 
         <div id="scratchRefStrip" class="scratch-ref-strip hidden" aria-label="Current Level Processes"></div>
@@ -3801,6 +3860,12 @@
             </div>
             <div class="gantt-guide-resize" id="ganttGuideResize" title="Drag to make Gantt frame bigger or smaller">◢
             </div>
+          </div>
+          <div class="gantt-guide-controls pic-guide-controls hidden" id="picGuideControls">
+            <div class="gantt-guide-bar" id="picGuideBar">
+              <div class="gantt-guide-drag" id="picGuideDrag" title="Drag picture anywhere on paper">⠿ Move Pic</div>
+            </div>
+            <div class="gantt-guide-resize" id="picGuideResize" title="Drag to resize picture on paper">◢</div>
           </div>
           <div class="scratch-placeholder" id="scratchPlaceholder">
             ✏️ Full-page Scratch Notebook!<br />Draw your Gantt chart &amp; scratch math here — tap <strong>➕ Extend
@@ -6489,9 +6554,13 @@
       const uploadRefBtn = $("#uploadRefBtn");
       const refFileInput = $("#refFileInput");
       const refNotesPanel = $("#refNotesPanel");
+      const refNotesDragBar = $("#refNotesDragBar");
+      const refFloatBtn = $("#refFloatBtn");
+      const refFloatResize = $("#refFloatResize");
       const refFileTabs = $("#refFileTabs");
       const refViewerBox = $("#refViewerBox");
       const refTraceBtn = $("#refTraceBtn");
+      const refMovePicBtn = $("#refMovePicBtn");
       const refZoomOutBtn = $("#refZoomOutBtn");
       const refZoomInBtn = $("#refZoomInBtn");
       const refOpenPdfLink = $("#refOpenPdfLink");
@@ -6499,6 +6568,10 @@
       const refHideViewerBtn = $("#refHideViewerBtn");
       const refRemoveBtn = $("#refRemoveBtn");
       const scratchBgImgLayer = $("#scratchBgImgLayer");
+      const picGuideControls = $("#picGuideControls");
+      const picGuideBar = $("#picGuideBar");
+      const picGuideDrag = $("#picGuideDrag");
+      const picGuideResize = $("#picGuideResize");
       const extendPaperBtn = $("#extendPaperBtn");
       const resetPaperHeightBtn = $("#resetPaperHeightBtn");
       const paperHeightMeta = $("#paperHeightMeta");
@@ -6576,7 +6649,8 @@
 
         let dragState = null;
         dragHandle.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button")) return;
+          if (e.target.closest("button, a, input")) return;
+          if (panel === refNotesPanel && !refIsFloating) return;
           e.preventDefault();
           dragHandle.setPointerCapture(e.pointerId);
           const r = pinToCoords();
@@ -6737,17 +6811,145 @@
       let activeRefIdx = -1;
       let refImgZoom = 100;
       let refViewerHidden = false;
+      let refIsFloating = false;
       let tracedImgId = null;
+      let picMoveMode = false;
+      const picRect = { x: 0.05, yPx: 30, w: 0.9, hPx: 320 };
+
+      function syncPicGuideBox() {
+        const img = scratchBgImgLayer.querySelector("img");
+        if (!img) return;
+        const cw = scratchWrap.clientWidth || 1;
+        const leftPx = Math.round(picRect.x * cw);
+        const topPx = Math.round(picRect.yPx);
+        const widthPx = Math.max(80, Math.round(picRect.w * cw));
+        const heightPx = Math.max(60, Math.round(picRect.hPx));
+
+        img.style.left = leftPx + "px";
+        img.style.top = topPx + "px";
+        img.style.width = widthPx + "px";
+        img.style.height = heightPx + "px";
+
+        picGuideBar.style.left = leftPx + "px";
+        picGuideBar.style.top = Math.max(24, topPx - 3) + "px";
+        picGuideResize.style.left = leftPx + widthPx + "px";
+        picGuideResize.style.top = topPx + heightPx + "px";
+      }
+
+      function syncPicMoveMode() {
+        scratchNotebook.classList.toggle("pic-locked", !picMoveMode);
+        refMovePicBtn.textContent = picMoveMode ? "✋ Move Pic" : "🔒 Pic Locked";
+        refMovePicBtn.classList.toggle("btn-primary", picMoveMode);
+        refMovePicBtn.classList.toggle("btn-ok", !picMoveMode);
+      }
+
+      refMovePicBtn.addEventListener("click", () => {
+        playSfx("click");
+        picMoveMode = !picMoveMode;
+        syncPicMoveMode();
+        if (picMoveMode) syncPicGuideBox();
+        showToast(picMoveMode ? "✋ Pic unlocked — drag ⠿ Move Pic or ◢ to resize on paper!" : "🔒 Pic locked — draw freely on top of it!");
+      });
+
+      let pDrag = null;
+      picGuideDrag.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        picGuideDrag.setPointerCapture(e.pointerId);
+        pDrag = { sx: e.clientX, sy: e.clientY, ox: picRect.x, oy: picRect.yPx };
+      });
+      picGuideDrag.addEventListener("pointermove", (e) => {
+        if (!pDrag) return;
+        e.preventDefault();
+        const cw = Math.max(1, scratchWrap.clientWidth);
+        const ch = Math.max(1, scratchWrap.clientHeight);
+        picRect.x = Math.max(0, Math.min(1 - picRect.w, pDrag.ox + (e.clientX - pDrag.sx) / cw));
+        picRect.yPx = Math.max(16, Math.min(ch - 60, pDrag.oy + (e.clientY - pDrag.sy)));
+        syncPicGuideBox();
+      });
+      const endPDrag = (e) => {
+        if (!pDrag) return;
+        pDrag = null;
+        try { picGuideDrag.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      picGuideDrag.addEventListener("pointerup", endPDrag);
+      picGuideDrag.addEventListener("pointercancel", endPDrag);
+
+      let pRes = null;
+      picGuideResize.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        picGuideResize.setPointerCapture(e.pointerId);
+        pRes = { sx: e.clientX, sy: e.clientY, ow: picRect.w, oh: picRect.hPx };
+      });
+      picGuideResize.addEventListener("pointermove", (e) => {
+        if (!pRes) return;
+        e.preventDefault();
+        const cw = Math.max(1, scratchWrap.clientWidth);
+        const ch = Math.max(1, scratchWrap.clientHeight);
+        picRect.w = Math.max(0.18, Math.min(1 - picRect.x, pRes.ow + (e.clientX - pRes.sx) / cw));
+        picRect.hPx = Math.max(60, Math.min(ch - picRect.yPx - 10, pRes.oh + (e.clientY - pRes.sy)));
+        syncPicGuideBox();
+      });
+      const endPRes = (e) => {
+        if (!pRes) return;
+        pRes = null;
+        try { picGuideResize.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      picGuideResize.addEventListener("pointerup", endPRes);
+      picGuideResize.addEventListener("pointercancel", endPRes);
+
+      function syncRefFloatMode() {
+        refNotesPanel.classList.toggle("is-floating", refIsFloating);
+        if (!refIsFloating) {
+          refNotesPanel.style.left = "";
+          refNotesPanel.style.top = "";
+          refNotesPanel.style.right = "";
+          refNotesPanel.style.bottom = "";
+          refNotesPanel.style.width = "";
+          refNotesPanel.style.height = "";
+          refNotesPanel.style.transform = "";
+        }
+        refFloatBtn.textContent = refIsFloating ? "📥 Dock" : "📌 Float";
+        refFloatBtn.classList.toggle("btn-primary", refIsFloating);
+        refFloatBtn.classList.toggle("btn-gold", !refIsFloating);
+        refTallBtn.classList.toggle("hidden", refIsFloating);
+      }
+
+      refFloatBtn.addEventListener("click", () => {
+        playSfx("click");
+        refIsFloating = !refIsFloating;
+        if (refIsFloating && refViewerHidden) {
+          refViewerHidden = false;
+          renderRefNotes();
+        }
+        syncRefFloatMode();
+        if (refIsFloating) showToast("📌 Floating! Drag the top bar to move or ◢ corner to resize anywhere.");
+      });
+
+      makeDraggableAndResizable(refNotesPanel, refNotesDragBar, refFloatResize, {
+        minW: 220,
+        minH: 200,
+        resizeHeight: true
+      });
 
       function syncTracedBgImage() {
         const traced = refFiles.find((f) => f.id === tracedImgId && f.type === "image");
         if (traced) {
           scratchBgImgLayer.innerHTML = `<img src="${traced.url}" alt="${escapeHtmlSafe(traced.name)}" />`;
           scratchBgImgLayer.classList.remove("hidden");
+          picGuideControls.classList.remove("hidden");
+          refMovePicBtn.classList.remove("hidden");
+          syncPicGuideBox();
+          syncPicMoveMode();
         } else {
           tracedImgId = null;
+          picMoveMode = false;
           scratchBgImgLayer.innerHTML = "";
           scratchBgImgLayer.classList.add("hidden");
+          picGuideControls.classList.add("hidden");
+          refMovePicBtn.classList.add("hidden");
+          syncPicMoveMode();
         }
         const active = refFiles[activeRefIdx];
         const isTraced = Boolean(active && active.id === tracedImgId);
@@ -7362,6 +7564,7 @@
         scratchCanvas.height = Math.round(rect.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (showGanttGuide) syncGanttGuideBox();
+        if (tracedImgId) syncPicGuideBox();
         redrawScratch();
       }
 
@@ -7752,15 +7955,16 @@
           for (let gx = 0; gx < w; gx += 20) { tctx.beginPath(); tctx.moveTo(gx, 0); tctx.lineTo(gx, h); tctx.stroke(); }
           for (let gy = 0; gy < h; gy += 20) { tctx.beginPath(); tctx.moveTo(0, gy); tctx.lineTo(w, gy); tctx.stroke(); }
           if (traced && traced.imgEl && traced.imgEl.complete && traced.imgEl.naturalWidth > 0) {
-            const pad = 8;
-            const maxW = w - pad * 2;
-            const maxH = h - pad * 2;
-            const ratio = Math.min(maxW / traced.imgEl.naturalWidth, maxH / traced.imgEl.naturalHeight);
+            const bx = Math.round(picRect.x * w);
+            const by = Math.round(picRect.yPx);
+            const bw = Math.max(80, Math.round(picRect.w * w));
+            const bh = Math.max(60, Math.round(picRect.hPx));
+            const ratio = Math.min(bw / traced.imgEl.naturalWidth, bh / traced.imgEl.naturalHeight);
             const dw = traced.imgEl.naturalWidth * ratio;
             const dh = traced.imgEl.naturalHeight * ratio;
             tctx.save();
-            tctx.globalAlpha = 0.85;
-            tctx.drawImage(traced.imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            tctx.globalAlpha = 0.9;
+            tctx.drawImage(traced.imgEl, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
             tctx.restore();
           }
           if (showGanttGuide) {
