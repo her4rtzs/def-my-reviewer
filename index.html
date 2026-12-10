@@ -4654,20 +4654,22 @@
 
         <div class="exam-pdf-inline">
           <div class="exam-pdf-row">
-            <label class="exam-pdf-lbl">HOW MANY PROBLEMS</label>
-            <div class="seg-toggle" id="examCountSeg" role="group" aria-label="Problem count">
-              <button type="button" class="seg-opt" data-val="2">2</button>
-              <button type="button" class="seg-opt active" data-val="4">4</button>
-              <button type="button" class="seg-opt" data-val="6">6</button>
+            <label class="exam-pdf-lbl" for="examCountInput">HOW MANY PROBLEMS (1–20)</label>
+            <div class="stepper" style="width:100%;justify-content:space-between;">
+              <button type="button" id="examCountMinus" aria-label="Decrease problems">−</button>
+              <input id="examCountInput" type="number" min="1" max="20" value="4" inputmode="numeric"
+                style="flex:1;width:auto;" />
+              <button type="button" id="examCountPlus" aria-label="Increase problems">+</button>
             </div>
           </div>
 
           <div class="exam-pdf-row">
-            <label class="exam-pdf-lbl">PROCESSES EACH</label>
-            <div class="seg-toggle" id="examProcsSeg" role="group" aria-label="Processes per problem">
-              <button type="button" class="seg-opt" data-val="3">3</button>
-              <button type="button" class="seg-opt active" data-val="4">4</button>
-              <button type="button" class="seg-opt" data-val="5">5</button>
+            <label class="exam-pdf-lbl" for="examProcsInput">PROCESSES EACH (2–10)</label>
+            <div class="stepper" style="width:100%;justify-content:space-between;">
+              <button type="button" id="examProcsMinus" aria-label="Decrease processes">−</button>
+              <input id="examProcsInput" type="number" min="2" max="10" value="4" inputmode="numeric"
+                style="flex:1;width:auto;" />
+              <button type="button" id="examProcsPlus" aria-label="Increase processes">+</button>
             </div>
           </div>
         </div>
@@ -9100,8 +9102,12 @@
       const examAlgoChips = $("#examAlgoChips");
       const examSelectAllAlgosBtn = $("#examSelectAllAlgosBtn");
       const examSelectCurrentAlgoBtn = $("#examSelectCurrentAlgoBtn");
-      const examCountSeg = $("#examCountSeg");
-      const examProcsSeg = $("#examProcsSeg");
+      const examCountInput = $("#examCountInput");
+      const examCountMinus = $("#examCountMinus");
+      const examCountPlus = $("#examCountPlus");
+      const examProcsInput = $("#examProcsInput");
+      const examProcsMinus = $("#examProcsMinus");
+      const examProcsPlus = $("#examProcsPlus");
       const examDecSeg = $("#examDecSeg");
       const examTrapsSeg = $("#examTrapsSeg");
       const examIncludeKeyChk = $("#examIncludeKeyChk");
@@ -9126,8 +9132,44 @@
         });
       }
 
-      wireSegGroup(examCountSeg, (v) => { examPdfConfig.count = Number(v) || 4; });
-      wireSegGroup(examProcsSeg, (v) => { examPdfConfig.procs = Number(v) || 4; });
+      function clampExamCount() {
+        const v = Math.max(1, Math.min(20, Math.round(Number(examCountInput.value) || 4)));
+        examCountInput.value = String(v);
+        examPdfConfig.count = v;
+        return v;
+      }
+
+      function clampExamProcs() {
+        const v = Math.max(2, Math.min(10, Math.round(Number(examProcsInput.value) || 4)));
+        examProcsInput.value = String(v);
+        examPdfConfig.procs = v;
+        return v;
+      }
+
+      examCountMinus.addEventListener("click", () => {
+        playSfx("click");
+        examCountInput.value = String(Math.max(1, (Math.round(Number(examCountInput.value) || 4)) - 1));
+        clampExamCount();
+      });
+      examCountPlus.addEventListener("click", () => {
+        playSfx("click");
+        examCountInput.value = String(Math.min(20, (Math.round(Number(examCountInput.value) || 4)) + 1));
+        clampExamCount();
+      });
+      examCountInput.addEventListener("change", clampExamCount);
+
+      examProcsMinus.addEventListener("click", () => {
+        playSfx("click");
+        examProcsInput.value = String(Math.max(2, (Math.round(Number(examProcsInput.value) || 4)) - 1));
+        clampExamProcs();
+      });
+      examProcsPlus.addEventListener("click", () => {
+        playSfx("click");
+        examProcsInput.value = String(Math.min(10, (Math.round(Number(examProcsInput.value) || 4)) + 1));
+        clampExamProcs();
+      });
+      examProcsInput.addEventListener("change", clampExamProcs);
+
       wireSegGroup(examDecSeg, (v) => { examPdfConfig.withDecimals = v === "dec"; });
       wireSegGroup(examTrapsSeg, (v) => { examPdfConfig.withTraps = v === "traps"; });
 
@@ -9179,6 +9221,8 @@
           showToast("⚠️ Pick at least 1 algorithm!");
           return;
         }
+        clampExamCount();
+        clampExamProcs();
         playSfx("click");
 
         // Build shuffled algorithm list of length examPdfConfig.count
