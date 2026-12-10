@@ -616,6 +616,92 @@
     }
 
     /* Compact Mission Setup Row */
+    .mission-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mission-actions button {
+      flex: 1 1 auto;
+    }
+
+    .exam-pdf-grid {
+      display: grid;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .exam-pdf-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exam-pdf-row label.exam-pdf-lbl {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--pink-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .exam-algo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .exam-chip {
+      min-height: 32px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 2px solid var(--edge);
+      background: var(--panel-soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .exam-chip.active {
+      background: var(--pink);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--shadow);
+    }
+
+    .exam-pdf-inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .exam-pdf-inline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-ak-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--panel-soft);
+      border: 2px solid var(--edge);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .exam-ak-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+
     .mission-bar {
       display: flex;
       flex-wrap: wrap;
@@ -2334,6 +2420,16 @@
       -webkit-user-select: none;
     }
 
+    .scratch-canvas-wrap.is-scroll-mode {
+      touch-action: pan-y;
+    }
+
+    .scratch-canvas-wrap.is-scroll-mode canvas {
+      pointer-events: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
     .scratch-canvas-wrap.paper-grid {
       background-image:
         linear-gradient(rgba(230, 65, 127, 0.14) 1px, transparent 1px),
@@ -3707,6 +3803,168 @@
         font-weight: 800;
         color: #8c4d70;
       }
+
+      /* Printable Sample Exam Worksheet + Separate Answer Key */
+      .pdf-exam-info {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 0.8fr;
+        gap: 10px;
+        margin: 8px 0 10px;
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #5b1d42;
+      }
+
+      .pdf-exam-line {
+        border-bottom: 1.5px solid #b86692;
+        padding-bottom: 2px;
+      }
+
+      .pdf-exam-formulas {
+        background: #fff7fb;
+        border: 1.5px dashed #e6417f;
+        border-radius: 9px;
+        padding: 5px 10px;
+        margin-bottom: 12px;
+        font-size: 9.8px;
+        font-weight: 800;
+        color: #6b1d45;
+        text-align: center;
+      }
+
+      .pdf-exam-q {
+        border: 1.8px solid #d982ad;
+        border-radius: 13px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        background: #ffffff;
+        break-inside: avoid;
+      }
+
+      .pdf-exam-q-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 5px;
+        border-bottom: 1.5px dashed #f0b5d4;
+      }
+
+      .pdf-exam-q-num {
+        display: inline-block;
+        background: #e6417f;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 900;
+        padding: 2px 9px;
+        border-radius: 999px;
+        letter-spacing: 0.05em;
+      }
+
+      .pdf-exam-q-algo {
+        font-size: 12px;
+        font-weight: 900;
+        color: #3b1030;
+      }
+
+      .pdf-exam-q-rule {
+        font-size: 9.2px;
+        font-weight: 800;
+        color: #8c4d70;
+      }
+
+      .pdf-table td.pdf-blank-cell {
+        height: 24px;
+        min-width: 46px;
+        background: #ffffff !important;
+      }
+
+      .pdf-blank-gantt-wrap {
+        margin: 8px 0;
+      }
+
+      .pdf-blank-gantt-lbl {
+        font-size: 9.5px;
+        font-weight: 900;
+        color: #7c3f63;
+        margin-bottom: 4px;
+      }
+
+      .pdf-blank-gantt {
+        height: 62px;
+        border: 1.8px dashed #c85c91;
+        border-radius: 10px;
+        background-color: #fffdf9;
+        background-image:
+          linear-gradient(rgba(230, 65, 127, 0.11) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(230, 65, 127, 0.11) 1px, transparent 1px);
+        background-size: 18px 18px;
+        position: relative;
+      }
+
+      .pdf-blank-gantt::after {
+        content: "0";
+        position: absolute;
+        left: 6px;
+        bottom: -14px;
+        font-size: 9.5px;
+        font-weight: 900;
+        color: #5b1d42;
+      }
+
+      .pdf-blank-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 16px;
+        padding-top: 6px;
+        font-size: 10.5px;
+        font-weight: 900;
+        color: #4a1c39;
+      }
+
+      .pdf-answer-key-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .pdf-ak-banner {
+        background: linear-gradient(135deg, #e7fff3 0%, #ffe7f3 100%);
+        border: 2px solid #2e8b57;
+        border-radius: 14px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .pdf-ak-card {
+        border: 1.5px solid #e0a3c4;
+        border-radius: 12px;
+        padding: 9px 11px;
+        margin-bottom: 12px;
+        background: #fffcfe;
+        break-inside: avoid;
+      }
+
+      .pdf-ak-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+        font-size: 10px;
+        font-weight: 800;
+        color: #3b1030;
+      }
+
+      .pdf-ak-pill {
+        background: #fff1f8;
+        border: 1px solid #e6417f;
+        border-radius: 999px;
+        padding: 2px 9px;
+      }
     }
   </style>
 </head>
@@ -3831,9 +4089,18 @@
                 <button type="button" id="modeDecBtn" class="seg-opt">0.x Decimals</button>
               </div>
             </div>
+
+            <div class="stepper-field">
+              <button type="button" id="trapsToggleBtn" class="btn-sm btn-ghost"
+                title="Guarantee exam-style CPU IDLE gaps and Same-AT tie-breaks!">🔥 Exam Traps: OFF</button>
+            </div>
           </div>
 
-          <button id="generateBtn" class="btn-primary" type="button">🎲 New Level</button>
+          <div class="mission-actions">
+            <button id="generateBtn" class="btn-primary" type="button">🎲 New Level</button>
+            <button id="openExamPdfBtn" class="btn-gold" type="button"
+              title="Generate a printable Practice Exam PDF with separate Answer Key">🖨️ Exam PDF</button>
+          </div>
         </div>
       </section>
 
@@ -4063,6 +4330,8 @@
             <button id="highlighterToolBtn" class="btn-sm btn-ghost" type="button" title="Translucent Highlighter">🖍️
               Highlight</button>
             <button id="eraserBtn" class="btn-sm btn-ghost" type="button" title="Eraser">🧽 Erase</button>
+            <button id="scrollToolBtn" class="btn-sm btn-ghost" type="button"
+              title="Scroll paper smoothly on phone without drawing">🖐️ Scroll</button>
             <div class="color-pop-wrap" id="colorPopWrap">
               <button id="colorPopBtn" class="color-trigger-btn" type="button" title="Choose ink or highlighter color"
                 aria-haspopup="true" aria-expanded="false">
@@ -4098,6 +4367,7 @@
             <button id="paperStyleBtn" class="btn-sm btn-ghost" type="button" title="Switch Paper Background">▦
               Grid</button>
             <button id="undoScratchBtn" class="btn-sm btn-ghost" type="button" title="Undo Stroke">↶ Undo</button>
+            <button id="redoScratchBtn" class="btn-sm btn-ghost" type="button" title="Redo Stroke" disabled>↷ Redo</button>
             <button id="clearScratchBtn" class="btn-sm btn-danger" type="button" title="Clear Handwritten Ink">🗑
               Clear</button>
           </div>
@@ -4351,6 +4621,87 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Printable Sample Exam PDF Generator Modal -->
+  <div id="examPdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="examPdfTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="examPdfTitle">🖨️ PRINTABLE EXAM PDF</h2>
+        <button id="closeExamPdfBtn" class="btn-sm btn-danger" type="button">✕ CLOSE</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:0.86rem;color:var(--mut);">
+        Generate a clean printable computation worksheet with blank Gantt boxes &amp; answer tables — plus a separate
+        <strong>Answer Key</strong> at the back!
+      </p>
+
+      <div class="exam-pdf-grid">
+        <div class="exam-pdf-row">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <label class="exam-pdf-lbl">ALGORITHMS TO INCLUDE</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="examSelectAllAlgosBtn" class="btn-sm btn-ghost">All 6</button>
+              <button type="button" id="examSelectCurrentAlgoBtn" class="btn-sm btn-ghost">Current Only</button>
+            </div>
+          </div>
+          <div class="exam-algo-chips" id="examAlgoChips">
+            <button type="button" class="exam-chip active" data-algo="fcfs">FCFS</button>
+            <button type="button" class="exam-chip active" data-algo="sjf">SJF (NP)</button>
+            <button type="button" class="exam-chip active" data-algo="srtf">SRTF (P)</button>
+            <button type="button" class="exam-chip active" data-algo="rr">Round Robin</button>
+            <button type="button" class="exam-chip active" data-algo="prio-np">Priority (NP)</button>
+            <button type="button" class="exam-chip active" data-algo="prio-p">Priority (P)</button>
+          </div>
+        </div>
+
+        <div class="exam-pdf-inline">
+          <div class="exam-pdf-row">
+            <label class="exam-pdf-lbl">HOW MANY PROBLEMS</label>
+            <div class="seg-toggle" id="examCountSeg" role="group" aria-label="Problem count">
+              <button type="button" class="seg-opt" data-val="2">2</button>
+              <button type="button" class="seg-opt active" data-val="4">4</button>
+              <button type="button" class="seg-opt" data-val="6">6</button>
+            </div>
+          </div>
+
+          <div class="exam-pdf-row">
+            <label class="exam-pdf-lbl">PROCESSES EACH</label>
+            <div class="seg-toggle" id="examProcsSeg" role="group" aria-label="Processes per problem">
+              <button type="button" class="seg-opt" data-val="3">3</button>
+              <button type="button" class="seg-opt active" data-val="4">4</button>
+              <button type="button" class="seg-opt" data-val="5">5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-pdf-inline">
+          <div class="exam-pdf-row">
+            <label class="exam-pdf-lbl">NUMBER TYPE</label>
+            <div class="seg-toggle" id="examDecSeg" role="group" aria-label="Exam number type">
+              <button type="button" class="seg-opt active" data-val="whole">123 Whole</button>
+              <button type="button" class="seg-opt" data-val="dec">0.x Decimals</button>
+            </div>
+          </div>
+
+          <div class="exam-pdf-row">
+            <label class="exam-pdf-lbl">DIFFICULTY</label>
+            <div class="seg-toggle" id="examTrapsSeg" role="group" aria-label="Exam difficulty">
+              <button type="button" class="seg-opt active" data-val="std">Standard</button>
+              <button type="button" class="seg-opt" data-val="traps">🔥 Idle &amp; Ties</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="exam-ak-check">
+          <input type="checkbox" id="examIncludeKeyChk" checked />
+          <span>🔑 Include separate Answer Key pages at the back (with Gantt &amp; formulas)</span>
+        </label>
+      </div>
+
+      <button id="generateExamPdfBtn" class="btn-primary" type="button" style="width:100%;">
+        🖨️ Generate &amp; Save Printable Exam PDF
+      </button>
+    </div>
+  </div>
+
   <!-- Install on Phone Modal -->
   <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
     <div class="modal-card">
@@ -4468,6 +4819,7 @@
       let currentAlgo = "fcfs";
       let currentQuantum = 2;
       let useDecimals = false;
+      let useExamTraps = false;
       let isEditingProblem = false;
       let currentProcesses = [];
       let levelAwarded = false;
@@ -4490,6 +4842,7 @@
         theme: null,
         decimalPrefSet: false,
         useDecimals: false,
+        useExamTraps: false,
         algoStats: {}
       };
 
@@ -4500,6 +4853,7 @@
         }
       } catch (e) { }
       useDecimals = Boolean(player.useDecimals);
+      useExamTraps = Boolean(player.useExamTraps);
 
       // DOM refs
       const $ = (s) => document.querySelector(s);
@@ -4529,6 +4883,7 @@
       const askDecimalBtn = $("#askDecimalBtn");
       const modeWholeBtn = $("#modeWholeBtn");
       const modeDecBtn = $("#modeDecBtn");
+      const trapsToggleBtn = $("#trapsToggleBtn");
       const processCountInput = $("#processCount");
       const quantumField = $("#quantumField");
       const quantumInput = $("#quantumInput");
@@ -5250,7 +5605,7 @@
         return q;
       }
 
-      function generateRandomProcesses(count, withDecimals = useDecimals) {
+      function generateRandomProcesses(count, withDecimals = useDecimals, withTraps = useExamTraps) {
         const list = [];
         for (let i = 1; i <= count; i++) {
           const at = withDecimals ? round2(randInt(0, 69) / 10) : randInt(0, 6);
@@ -5263,12 +5618,66 @@
             priority: randInt(1, 5)
           });
         }
+
+        if (withTraps && list.length >= 2) {
+          const useMidIdle = list.length >= 3 && Math.random() < 0.55;
+          if (useMidIdle) {
+            // Early cluster of 2 processes sharing the exact same AT (Same-AT tie-break) + short BTs
+            const earlyAt = withDecimals ? round2(randInt(0, 12) / 10) : randInt(0, 1);
+            list[0].at = earlyAt;
+            list[1].at = earlyAt;
+            list[0].bt = withDecimals ? round2(randInt(11, 28) / 10) : randInt(1, 3);
+            list[1].bt = withDecimals ? round2(randInt(12, 32) / 10) : randInt(1, 3);
+            if (list[0].bt === list[1].bt) list[1].bt = round2(list[1].bt + (withDecimals ? 0.4 : 1));
+            const earlyFinish = round2(earlyAt + list[0].bt + list[1].bt);
+            const idleGap = withDecimals ? round2(randInt(12, 27) / 10) : randInt(1, 3);
+            const lateStart = round2(earlyFinish + idleGap);
+            for (let i = 2; i < list.length; i++) {
+              const offset = i === 2 ? 0 : (withDecimals ? round2(randInt(0, 28) / 10) : randInt(0, 3));
+              list[i].at = round2(lateStart + offset);
+            }
+          } else {
+            // Initial CPU IDLE (all AT > 0) + guaranteed Same-AT tie on two processes
+            const startIdle = withDecimals ? round2(randInt(11, 29) / 10) : randInt(1, 3);
+            for (let i = 0; i < list.length; i++) {
+              const extra = i < 2 ? 0 : (withDecimals ? round2(randInt(4, 48) / 10) : randInt(1, 5));
+              list[i].at = round2(startIdle + extra);
+            }
+            if (list[0].bt === list[1].bt) list[1].bt = round2(list[1].bt + (withDecimals ? 0.3 : 1));
+          }
+          // Shuffle which PIDs get the tied/late slots so it isn't always P1 & P2
+          for (let i = list.length - 1; i > 0; i--) {
+            const j = randInt(0, i);
+            const tmpAt = list[i].at, tmpBt = list[i].bt, tmpPr = list[i].priority;
+            list[i].at = list[j].at; list[i].bt = list[j].bt; list[i].priority = list[j].priority;
+            list[j].at = tmpAt; list[j].bt = tmpBt; list[j].priority = tmpPr;
+          }
+        }
+
         // Guarantee at least 2 processes have random non-zero tenths (.1–.9) when Decimal mode is active
         if (withDecimals && list.length >= 2) {
           if (Number.isInteger(list[0].bt)) list[0].bt = round2(list[0].bt + randInt(1, 9) / 10);
-          if (Number.isInteger(list[1].at)) list[1].at = round2(list[1].at + randInt(1, 9) / 10);
+          if (Number.isInteger(list[1].bt)) list[1].bt = round2(list[1].bt + randInt(1, 9) / 10);
         }
         return list;
+      }
+
+      function syncTrapsUI() {
+        if (!trapsToggleBtn) return;
+        trapsToggleBtn.classList.toggle("btn-gold", useExamTraps);
+        trapsToggleBtn.classList.toggle("btn-ghost", !useExamTraps);
+        trapsToggleBtn.textContent = useExamTraps ? "🔥 Exam Traps: ON" : "🔥 Exam Traps: OFF";
+      }
+
+      function setExamTrapsMode(val, triggerNew = true) {
+        useExamTraps = Boolean(val);
+        player.useExamTraps = useExamTraps;
+        savePlayer();
+        syncTrapsUI();
+        if (triggerNew) {
+          startNewLevel(true);
+          showToast(useExamTraps ? "🔥 Exam Traps ON — CPU IDLE gaps & Same-AT ties included!" : "Exam Traps OFF — standard problems.");
+        }
       }
 
       function syncDecimalUI() {
@@ -6591,6 +7000,7 @@
       askDecimalBtn.addEventListener("click", () => setDecimalMode(true, true));
       modeWholeBtn.addEventListener("click", () => setDecimalMode(false, true));
       modeDecBtn.addEventListener("click", () => setDecimalMode(true, true));
+      trapsToggleBtn.addEventListener("click", () => setExamTrapsMode(!useExamTraps, true));
       quantumInput.addEventListener("change", () => {
         clampQuantum();
         updateAlgoUI();
@@ -7558,6 +7968,7 @@
       const penToolBtn = $("#penToolBtn");
       const highlighterToolBtn = $("#highlighterToolBtn");
       const eraserBtn = $("#eraserBtn");
+      const scrollToolBtn = $("#scrollToolBtn");
       const colorPopWrap = $("#colorPopWrap");
       const colorPopBtn = $("#colorPopBtn");
       const colorPopMenu = $("#colorPopMenu");
@@ -7576,6 +7987,7 @@
       const ganttGuideResize = $("#ganttGuideResize");
       const paperStyleBtn = $("#paperStyleBtn");
       const undoScratchBtn = $("#undoScratchBtn");
+      const redoScratchBtn = $("#redoScratchBtn");
       const clearScratchBtn = $("#clearScratchBtn");
 
       // ==================== APPLE NOTES STATE (AUTO-SAVED IN LOCALSTORAGE) ====================
@@ -7645,6 +8057,8 @@
         const cur = getActiveNote();
         if (!cur || typeof strokes === "undefined") return;
         strokes = Array.isArray(cur.strokes) ? cur.strokes.map((s) => ({ ...s, points: (s.points || []).map((p) => ({ ...p })) })) : [];
+        if (typeof redoStack !== "undefined") redoStack = [];
+        if (typeof syncUndoRedoButtons === "function") syncUndoRedoButtons();
         paperHeight = Number(cur.paperHeight) >= 460 ? Number(cur.paperHeight) : 460;
         showGanttGuide = Boolean(cur.showGanttGuide);
         ganttGuideRows = Math.max(1, Math.min(6, Number(cur.ganttGuideRows) || 1));
@@ -7912,12 +8326,17 @@
       ];
 
       let penColor = "#3b1030";
-      let drawTool = "pen"; // 'pen' | 'highlighter' | 'eraser'
+      let drawTool = "pen"; // 'pen' | 'highlighter' | 'eraser' | 'scroll'
       let penWidth = 3;
       let highlighterWidth = 18;
       let eraserWidth = 16;
       let paperStyleIdx = 0;
       let showGanttGuide = false;
+
+      function syncUndoRedoButtons() {
+        if (undoScratchBtn) undoScratchBtn.disabled = strokes.length === 0;
+        if (redoScratchBtn) redoScratchBtn.disabled = redoStack.length === 0;
+      }
 
       function syncBrushSizeUI() {
         penToolBtn.classList.toggle("btn-primary", drawTool === "pen");
@@ -7926,6 +8345,13 @@
         highlighterToolBtn.classList.toggle("btn-ghost", drawTool !== "highlighter");
         eraserBtn.classList.toggle("btn-primary", drawTool === "eraser");
         eraserBtn.classList.toggle("btn-ghost", drawTool !== "eraser");
+        if (scrollToolBtn) {
+          scrollToolBtn.classList.toggle("btn-gold", drawTool === "scroll");
+          scrollToolBtn.classList.toggle("btn-ghost", drawTool !== "scroll");
+          scrollToolBtn.textContent = drawTool === "scroll" ? "🖐️ Scrolling" : "🖐️ Scroll";
+        }
+        scratchWrap.classList.toggle("is-scroll-mode", drawTool === "scroll");
+        syncUndoRedoButtons();
 
         if (drawTool === "eraser") {
           brushSizeSlider.min = "6";
@@ -7963,7 +8389,8 @@
         }
       }
       let drawing = false;
-      let strokes = []; // Each stroke: { type: 'path'|'stamp', color, width, eraser, points: [{x,y}] } (normalized 0..1)
+      let strokes = []; // Each stroke: { type: 'path'|'stamp', color, width, eraser, points: [{x,xPx,yPx}] }
+      let redoStack = [];
       let activeStroke = null;
 
       function resizeScratchCanvas() {
@@ -8051,9 +8478,11 @@
       }
 
       scratchCanvas.addEventListener("pointerdown", (e) => {
+        if (drawTool === "scroll") return;
         e.preventDefault();
         scratchCanvas.setPointerCapture(e.pointerId);
         drawing = true;
+        redoStack = [];
         document.body.classList.add("is-drawing");
         activeStroke = {
           type: "path",
@@ -8064,6 +8493,7 @@
           points: [getNormPoint(e)]
         };
         strokes.push(activeStroke);
+        syncUndoRedoButtons();
         redrawScratch();
       });
 
@@ -8104,7 +8534,7 @@
           playSfx("click");
           penColor = dot.dataset.color;
           colorTriggerSwatch.style.background = penColor;
-          if (drawTool === "eraser") drawTool = "pen";
+          if (drawTool === "eraser" || drawTool === "scroll") drawTool = "pen";
           document.querySelectorAll(".ink-dot").forEach((d) => d.classList.remove("active"));
           dot.classList.add("active");
           colorPopMenu.classList.add("hidden");
@@ -8129,6 +8559,13 @@
         playSfx("click");
         drawTool = drawTool === "eraser" ? "pen" : "eraser";
         syncBrushSizeUI();
+      });
+
+      scrollToolBtn.addEventListener("click", () => {
+        playSfx("click");
+        drawTool = drawTool === "scroll" ? "pen" : "scroll";
+        syncBrushSizeUI();
+        showToast(drawTool === "scroll" ? "🖐️ Scroll Mode ON — swipe paper smoothly without drawing!" : "🖊️ Back to Pen Mode!");
       });
 
       brushSizeSlider.addEventListener("input", () => {
@@ -8166,7 +8603,18 @@
       undoScratchBtn.addEventListener("click", () => {
         playSfx("click");
         if (strokes.length > 0) {
-          strokes.pop();
+          redoStack.push(strokes.pop());
+          syncUndoRedoButtons();
+          redrawScratch();
+          saveSketchIntoActiveNote();
+        }
+      });
+
+      redoScratchBtn.addEventListener("click", () => {
+        playSfx("click");
+        if (redoStack.length > 0) {
+          strokes.push(redoStack.pop());
+          syncUndoRedoButtons();
           redrawScratch();
           saveSketchIntoActiveNote();
         }
@@ -8175,6 +8623,8 @@
       clearScratchBtn.addEventListener("click", () => {
         playSfx("click");
         strokes = [];
+        redoStack = [];
+        syncUndoRedoButtons();
         redrawScratch();
         saveSketchIntoActiveNote();
       });
@@ -8643,6 +9093,291 @@
       savePracticePdfBtn.addEventListener("click", () => exportPdfNotes("practice"));
       saveSimPdfBtn.addEventListener("click", () => exportPdfNotes("sim"));
 
+      // ==================== PRINTABLE SAMPLE EXAM PDF + ANSWER KEY ====================
+      const openExamPdfBtn = $("#openExamPdfBtn");
+      const examPdfModal = $("#examPdfModal");
+      const closeExamPdfBtn = $("#closeExamPdfBtn");
+      const examAlgoChips = $("#examAlgoChips");
+      const examSelectAllAlgosBtn = $("#examSelectAllAlgosBtn");
+      const examSelectCurrentAlgoBtn = $("#examSelectCurrentAlgoBtn");
+      const examCountSeg = $("#examCountSeg");
+      const examProcsSeg = $("#examProcsSeg");
+      const examDecSeg = $("#examDecSeg");
+      const examTrapsSeg = $("#examTrapsSeg");
+      const examIncludeKeyChk = $("#examIncludeKeyChk");
+      const generateExamPdfBtn = $("#generateExamPdfBtn");
+
+      let examPdfConfig = {
+        count: 4,
+        procs: 4,
+        withDecimals: false,
+        withTraps: false
+      };
+
+      function wireSegGroup(container, onPick) {
+        if (!container) return;
+        container.querySelectorAll(".seg-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            playSfx("click");
+            container.querySelectorAll(".seg-opt").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            onPick(btn.dataset.val);
+          });
+        });
+      }
+
+      wireSegGroup(examCountSeg, (v) => { examPdfConfig.count = Number(v) || 4; });
+      wireSegGroup(examProcsSeg, (v) => { examPdfConfig.procs = Number(v) || 4; });
+      wireSegGroup(examDecSeg, (v) => { examPdfConfig.withDecimals = v === "dec"; });
+      wireSegGroup(examTrapsSeg, (v) => { examPdfConfig.withTraps = v === "traps"; });
+
+      examAlgoChips.querySelectorAll(".exam-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          playSfx("click");
+          chip.classList.toggle("active");
+        });
+      });
+
+      examSelectAllAlgosBtn.addEventListener("click", () => {
+        playSfx("click");
+        examAlgoChips.querySelectorAll(".exam-chip").forEach((c) => c.classList.add("active"));
+      });
+
+      examSelectCurrentAlgoBtn.addEventListener("click", () => {
+        playSfx("click");
+        examAlgoChips.querySelectorAll(".exam-chip").forEach((c) => {
+          c.classList.toggle("active", c.dataset.algo === currentAlgo);
+        });
+      });
+
+      openExamPdfBtn.addEventListener("click", () => {
+        playSfx("click");
+        // Sync defaults with user's active practice settings
+        examPdfConfig.withDecimals = useDecimals;
+        examPdfConfig.withTraps = useExamTraps;
+        examDecSeg.querySelectorAll(".seg-opt").forEach((b) => {
+          b.classList.toggle("active", (b.dataset.val === "dec") === useDecimals);
+        });
+        examTrapsSeg.querySelectorAll(".seg-opt").forEach((b) => {
+          b.classList.toggle("active", (b.dataset.val === "traps") === useExamTraps);
+        });
+        examPdfModal.classList.remove("hidden");
+      });
+
+      closeExamPdfBtn.addEventListener("click", () => {
+        playSfx("click");
+        examPdfModal.classList.add("hidden");
+      });
+
+      examPdfModal.addEventListener("click", (e) => {
+        if (e.target === examPdfModal) examPdfModal.classList.add("hidden");
+      });
+
+      function generatePrintableExamPdf() {
+        const pickedAlgos = Array.from(examAlgoChips.querySelectorAll(".exam-chip.active")).map((c) => c.dataset.algo);
+        if (pickedAlgos.length === 0) {
+          showToast("⚠️ Pick at least 1 algorithm!");
+          return;
+        }
+        playSfx("click");
+
+        // Build shuffled algorithm list of length examPdfConfig.count
+        const algoPool = [];
+        while (algoPool.length < examPdfConfig.count) {
+          const batch = [...pickedAlgos];
+          for (let i = batch.length - 1; i > 0; i--) {
+            const j = randInt(0, i);
+            [batch[i], batch[j]] = [batch[j], batch[i]];
+          }
+          algoPool.push(...batch);
+        }
+        const chosenAlgos = algoPool.slice(0, examPdfConfig.count);
+
+        const problems = chosenAlgos.map((algo, idx) => {
+          const q = algo === "rr"
+            ? (examPdfConfig.withDecimals ? (Math.random() < 0.5 ? 1.5 : 2.5) : randInt(2, 3))
+            : 2;
+          const procs = generateRandomProcesses(examPdfConfig.procs, examPdfConfig.withDecimals, examPdfConfig.withTraps);
+          const sol = solveCurrent(procs, algo, q);
+          return { num: idx + 1, algo, q, procs, sol };
+        });
+
+        const nowStr = new Date().toLocaleDateString();
+        const modeTag = `${examPdfConfig.withDecimals ? "0.x Decimals" : "Whole Numbers"} · ${examPdfConfig.withTraps ? "Exam Traps (Idle + Ties)" : "Standard"}`;
+
+        const worksheetHtml = problems.map(({ num, algo, q, procs }) => {
+          const showPrio = isPriorityAlgo(algo);
+          const algoTitle = algoDisplayLabel(algo, q);
+          const ruleNote = showPrio
+            ? "1 = Highest Priority · Tie: earlier AT → lower PID"
+            : algo === "rr"
+              ? `Quantum Q = ${q} · New arrivals join before preempted`
+              : "Tie-break: earlier AT → lower PID";
+
+          const rowsHtml = procs.map((p) => `
+            <tr>
+              <td><span class="pdf-pid" style="background:${pidColor(p.pidNum)}">${escapeHtmlSafe(p.pid)}</span></td>
+              <td><strong>${p.at}</strong></td>
+              <td><strong>${p.bt}</strong></td>
+              ${showPrio ? `<td><strong>${p.priority}</strong></td>` : ""}
+              <td class="pdf-blank-cell"></td>
+              <td class="pdf-blank-cell"></td>
+              <td class="pdf-blank-cell"></td>
+            </tr>`).join("");
+
+          return `
+            <div class="pdf-exam-q">
+              <div class="pdf-exam-q-head">
+                <div>
+                  <span class="pdf-exam-q-num">PROBLEM ${num}</span>
+                  <span class="pdf-exam-q-algo" style="margin-left:6px;">${escapeHtmlSafe(algoTitle)}</span>
+                </div>
+                <span class="pdf-exam-q-rule">${escapeHtmlSafe(ruleNote)}</span>
+              </div>
+              <table class="pdf-table" style="margin-bottom:8px;">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>AT</th>
+                    <th>BT</th>
+                    ${showPrio ? "<th>PRIO</th>" : ""}
+                    <th>CT</th>
+                    <th>TAT</th>
+                    <th>WT</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+              <div class="pdf-blank-gantt-wrap">
+                <div class="pdf-blank-gantt-lbl">Gantt Chart (sketch blocks &amp; timestamps below):</div>
+                <div class="pdf-blank-gantt"></div>
+              </div>
+              <div class="pdf-blank-metrics">
+                <div>Avg TAT = ______________</div>
+                <div>Avg WT = ______________</div>
+                <div>CPU Util = ____________ %</div>
+              </div>
+            </div>`;
+        }).join("");
+
+        let answerKeyHtml = "";
+        if (examIncludeKeyChk.checked) {
+          const akCards = problems.map(({ num, algo, q, sol }) => {
+            const showPrio = isPriorityAlgo(algo);
+            const algoTitle = algoDisplayLabel(algo, q);
+            const ganttHtml = sol.gantt.map((seg, idx) => {
+              const dur = round2(seg.end - seg.start);
+              const isIdle = seg.label === "IDLE";
+              const bg = isIdle ? "#fce2ef" : pidColor(seg.pidNum || 1);
+              const endTick = idx === sol.gantt.length - 1 ? `<span>${seg.end}</span>` : "";
+              return `
+                <div class="pdf-gseg" style="flex:${Math.max(0.5, dur)}">
+                  <div class="pdf-gbox${isIdle ? " is-idle" : ""}" style="background:${bg}">
+                    <span>${escapeHtmlSafe(seg.label)}</span>
+                    <small>${formatNum(dur)}u</small>
+                  </div>
+                  <div class="pdf-gticks"><span>${seg.start}</span>${endTick}</div>
+                </div>`;
+            }).join("");
+
+            const solRows = sol.rows.map((r) => `
+              <tr>
+                <td><span class="pdf-pid" style="background:${pidColor(r.pidNum)}">${escapeHtmlSafe(r.pid)}</span></td>
+                <td>${r.at}</td>
+                <td>${r.bt}</td>
+                ${showPrio ? `<td>${r.priority}</td>` : ""}
+                <td><strong>${r.ct}</strong></td>
+                <td><strong>${r.tat}</strong></td>
+                <td><strong>${r.wt}</strong></td>
+              </tr>`).join("");
+
+            const sumTAT = round2(sol.rows.reduce((acc, r) => acc + r.tat, 0));
+            const sumWT = round2(sol.rows.reduce((acc, r) => acc + r.wt, 0));
+            const n = sol.rows.length;
+            const idleUnits = round2(sol.lastCT - sol.totalBT);
+
+            return `
+              <div class="pdf-ak-card">
+                <div class="pdf-exam-q-head">
+                  <div>
+                    <span class="pdf-exam-q-num" style="background:#2e8b57;">ANSWER ${num}</span>
+                    <span class="pdf-exam-q-algo" style="margin-left:6px;">${escapeHtmlSafe(algoTitle)}</span>
+                  </div>
+                  <span class="pdf-exam-q-rule">Total Time: ${formatNum(sol.lastCT)}u${idleUnits > 0 ? ` (Idle: ${formatNum(idleUnits)}u)` : ""}</span>
+                </div>
+                <div class="pdf-gantt-card" style="margin-bottom:7px;padding:7px 8px 4px;">
+                  <div class="pdf-gantt">${ganttHtml}</div>
+                </div>
+                <table class="pdf-table" style="margin-bottom:6px;">
+                  <thead>
+                    <tr>
+                      <th>PID</th>
+                      <th>AT</th>
+                      <th>BT</th>
+                      ${showPrio ? "<th>PRIO</th>" : ""}
+                      <th>CT</th>
+                      <th>TAT</th>
+                      <th>WT</th>
+                    </tr>
+                  </thead>
+                  <tbody>${solRows}</tbody>
+                </table>
+                <div class="pdf-ak-summary">
+                  <span class="pdf-ak-pill">Avg TAT = ${formatNum(sumTAT)} ÷ ${n} = <strong>${sol.avgTAT.toFixed(2)}</strong></span>
+                  <span class="pdf-ak-pill">Avg WT = ${formatNum(sumWT)} ÷ ${n} = <strong>${sol.avgWT.toFixed(2)}</strong></span>
+                  <span class="pdf-ak-pill">CPU Util = (${formatNum(sol.totalBT)} ÷ ${formatNum(sol.lastCT)}) × 100 = <strong>${sol.cpuUtil.toFixed(2)}%</strong></span>
+                </div>
+              </div>`;
+          }).join("");
+
+          answerKeyHtml = `
+            <div class="pdf-answer-key-break">
+              <div class="pdf-ak-banner">
+                <div>
+                  <span class="pdf-kicker" style="background:#2e8b57;">🔑 ANSWER KEY</span>
+                  <h2 class="pdf-title" style="font-size:17px;">CPU Scheduling Practice Exam — Solutions</h2>
+                </div>
+                <div class="pdf-meta">${problems.length} Solutions · ${escapeHtmlSafe(modeTag)}</div>
+              </div>
+              ${akCards}
+              <div class="pdf-foot">CPU Scheduler Arcade · Printable Answer Key · Good luck on your OS exam!</div>
+            </div>`;
+        }
+
+        pdfNotesSheet.innerHTML = `
+          <div class="pdf-banner">
+            <div>
+              <span class="pdf-kicker">🖨️ PRINTABLE PRACTICE EXAM</span>
+              <h1 class="pdf-title">CPU Scheduling Computation Worksheet</h1>
+              <div class="pdf-algo-tag">${problems.length} Problems · ${escapeHtmlSafe(modeTag)}</div>
+            </div>
+            <div class="pdf-meta">Generated ${escapeHtmlSafe(nowStr)}<br />Round answers to 2 decimals</div>
+          </div>
+          <div class="pdf-exam-info">
+            <div class="pdf-exam-line">Name:</div>
+            <div class="pdf-exam-line">Date:</div>
+            <div class="pdf-exam-line">Score: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / ${problems.length}</div>
+          </div>
+          <div class="pdf-exam-formulas">
+            TAT = CT − AT &nbsp;&bull;&nbsp; WT = TAT − BT &nbsp;&bull;&nbsp; CPU Util = (ΣBT ÷ Last CT) × 100% &nbsp;&bull;&nbsp; Tie-break: earlier AT → lower PID
+          </div>
+          ${worksheetHtml}
+          <div class="pdf-foot">CPU Scheduler Arcade · Printable Practice Sheet${examIncludeKeyChk.checked ? " · Answer Key starts on the next page" : ""}</div>
+          ${answerKeyHtml}
+        `;
+
+        examPdfModal.classList.add("hidden");
+        const oldTitle = document.title;
+        document.title = `CPU_Scheduling_Practice_Exam_${problems.length}Q`;
+        showToast("🖨️ Printable Exam ready! Choose 'Save as PDF' or print.");
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => { document.title = oldTitle; }, 600);
+        }, 120);
+      }
+
+      generateExamPdfBtn.addEventListener("click", generatePrintableExamPdf);
+
       const ALGO_OPTIONS = [
         { val: "fcfs", ico: "🚦", title: "FCFS", sub: "First-Come, First-Served" },
         { val: "sjf", ico: "⏱️", title: "SJF (NP)", sub: "Shortest Job First · Non-preemptive" },
@@ -8760,22 +9495,236 @@
         simDD.sync();
       };
 
+      // ==================== FULL SESSION AUTO-SAVE & RESUME ====================
+      const SESSION_KEY = "cpuArcadeSessionV1";
+      let sessionSaveTimer = null;
+      let sessionRestoring = false;
+
+      function captureAppSession() {
+        const cells = {};
+        processTableBody.querySelectorAll(".cell-input").forEach((inp) => {
+          if (inp.value !== "") {
+            cells[`${inp.dataset.pid}:${inp.dataset.field}`] = inp.value;
+          }
+        });
+        const ganttRows = Array.from(ganttAnswerList.querySelectorAll(".gantt-answer-row")).map((row) => ({
+          label: row.querySelector(".gantt-label")?.value || "",
+          start: row.querySelector(".gantt-start")?.value || "",
+          end: row.querySelector(".gantt-end")?.value || ""
+        }));
+        const simRows = Array.from(simInputBody.rows).map((tr) => ({
+          at: tr.querySelector(".sim-at")?.value ?? "0",
+          bt: tr.querySelector(".sim-bt")?.value ?? "1",
+          priority: tr.querySelector(".sim-pr")?.value ?? "1"
+        }));
+        return {
+          v: 1,
+          savedAt: Date.now(),
+          activeBaseTab,
+          notesDisplayMode,
+          showCalc,
+          calcSizeMode,
+          showScratchTable,
+          paperStyleIdx,
+          drawTool,
+          selectedMission,
+          currentAlgo,
+          currentQuantum,
+          processCount: Number(processCountInput.value) || 4,
+          useDecimals,
+          useExamTraps,
+          currentProcesses: (currentProcesses || []).map((p) => ({ ...p })),
+          levelAwarded,
+          levelRevealed,
+          levelStatsRecorded,
+          hintsUsedThisLevel,
+          practiceInputs: {
+            cells,
+            avgTAT: avgTATInput.value,
+            avgWT: avgWTInput.value,
+            cpuUtil: cpuUtilInput.value
+          },
+          ganttRows,
+          simAlgo: simAlgo.value,
+          simQ: simQ.value,
+          simRows,
+          scrollY: Math.round(window.scrollY || 0)
+        };
+      }
+
+      function saveAppSessionNow() {
+        if (sessionRestoring) return;
+        try {
+          if (!currentProcesses || currentProcesses.length === 0) return;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(captureAppSession()));
+        } catch (e) { }
+      }
+
+      function scheduleSessionSave(delay = 180) {
+        if (sessionRestoring) return;
+        clearTimeout(sessionSaveTimer);
+        sessionSaveTimer = setTimeout(saveAppSessionNow, delay);
+      }
+
+      function restoreAppSession() {
+        let sess = null;
+        try {
+          sess = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        } catch (e) {
+          sess = null;
+        }
+        if (!sess || typeof sess !== "object" || !Array.isArray(sess.currentProcesses) || sess.currentProcesses.length < 2) {
+          return false;
+        }
+
+        sessionRestoring = true;
+        try {
+          const validAlgos = ["fcfs", "sjf", "srtf", "rr", "prio-np", "prio-p"];
+          selectedMission = (sess.selectedMission === "mixed" || validAlgos.includes(sess.selectedMission)) ? sess.selectedMission : "fcfs";
+          currentAlgo = validAlgos.includes(sess.currentAlgo) ? sess.currentAlgo : "fcfs";
+          currentQuantum = Number.isFinite(Number(sess.currentQuantum)) && Number(sess.currentQuantum) > 0 ? Number(sess.currentQuantum) : 2;
+          useDecimals = Boolean(sess.useDecimals);
+          useExamTraps = Boolean(sess.useExamTraps);
+          processCountInput.value = String(Math.max(2, Math.min(10, Number(sess.processCount) || sess.currentProcesses.length)));
+          quantumInput.value = formatNum(currentQuantum);
+          algoSelect.value = selectedMission;
+          syncDecimalUI();
+          syncTrapsUI();
+
+          currentProcesses = sess.currentProcesses.map((p, idx) => ({
+            pid: p.pid || ("P" + (idx + 1)),
+            pidNum: Number(p.pidNum) || (idx + 1),
+            at: Number(p.at) || 0,
+            bt: Math.max(0.1, Number(p.bt) || 1),
+            priority: Math.max(1, Math.round(Number(p.priority) || 1))
+          }));
+          levelAwarded = Boolean(sess.levelAwarded);
+          levelRevealed = Boolean(sess.levelRevealed);
+          levelStatsRecorded = Boolean(sess.levelStatsRecorded);
+          hintsUsedThisLevel = Number(sess.hintsUsedThisLevel) || 0;
+          isEditingProblem = false;
+          renderPracticeTable();
+
+          // Restore typed CT / TAT / WT + summary inputs
+          if (sess.practiceInputs && typeof sess.practiceInputs === "object") {
+            const cells = sess.practiceInputs.cells || {};
+            processTableBody.querySelectorAll(".cell-input").forEach((inp) => {
+              const key = `${inp.dataset.pid}:${inp.dataset.field}`;
+              if (typeof cells[key] === "string") inp.value = cells[key];
+            });
+            if (typeof sess.practiceInputs.avgTAT === "string") avgTATInput.value = sess.practiceInputs.avgTAT;
+            if (typeof sess.practiceInputs.avgWT === "string") avgWTInput.value = sess.practiceInputs.avgWT;
+            if (typeof sess.practiceInputs.cpuUtil === "string") cpuUtilInput.value = sess.practiceInputs.cpuUtil;
+          }
+
+          // Restore Gantt rows
+          if (Array.isArray(sess.ganttRows) && sess.ganttRows.length > 0) {
+            ganttAnswerList.innerHTML = "";
+            sess.ganttRows.forEach((r) => {
+              createGanttAnswerRow(r.label || "", r.start ?? "", r.end ?? "");
+            });
+            updateLiveGanttPreview();
+          }
+
+          // Restore Simulator tab state
+          if (validAlgos.includes(sess.simAlgo)) simAlgo.value = sess.simAlgo;
+          if (sess.simQ !== undefined && sess.simQ !== "") simQ.value = String(sess.simQ);
+          if (Array.isArray(sess.simRows) && sess.simRows.length > 0) {
+            seedSimTable(sess.simRows.map((r) => ({
+              at: r.at === "" ? 0 : Number(r.at),
+              bt: r.bt === "" ? 1 : Number(r.bt),
+              priority: r.priority === "" ? 1 : Number(r.priority)
+            })));
+          } else {
+            seedSimTable([
+              { at: 0, bt: 5, priority: 2 },
+              { at: 1, bt: 3, priority: 1 },
+              { at: 2, bt: 8, priority: 4 },
+              { at: 3, bt: 6, priority: 3 }
+            ]);
+          }
+          updateSimAlgoUI();
+
+          // Restore Notes toolbar & paper style
+          if (Number.isInteger(sess.paperStyleIdx) && sess.paperStyleIdx >= 0 && sess.paperStyleIdx < PAPER_STYLES.length) {
+            scratchWrap.classList.remove(PAPER_STYLES[paperStyleIdx].cls);
+            paperStyleIdx = sess.paperStyleIdx;
+            scratchWrap.classList.add(PAPER_STYLES[paperStyleIdx].cls);
+            paperStyleBtn.textContent = PAPER_STYLES[paperStyleIdx].label;
+          }
+          if (typeof sess.showScratchTable === "boolean") {
+            showScratchTable = sess.showScratchTable;
+            scratchTableWrap.classList.toggle("hidden", !showScratchTable);
+            scratchRefStrip.classList.toggle("hidden", showScratchTable);
+            toggleScratchTableBtn.classList.toggle("btn-primary", showScratchTable);
+            toggleScratchTableBtn.classList.toggle("btn-ghost", !showScratchTable);
+          }
+          if (["pen", "highlighter", "eraser", "scroll"].includes(sess.drawTool)) {
+            drawTool = sess.drawTool;
+            syncBrushSizeUI();
+          }
+
+          // Restore Calculator popup & size
+          if ([0, 1, 2].includes(sess.calcSizeMode)) {
+            calcSizeMode = sess.calcSizeMode;
+            calcPopup.style.width = "";
+            calcPopup.classList.toggle("is-mini", calcSizeMode === 0);
+            calcPopup.classList.toggle("is-big", calcSizeMode === 2);
+            bigCalcBtn.textContent = calcSizeMode === 0 ? "⛶ BIG" : calcSizeMode === 2 ? "⬜ MED" : "▫ MINI";
+          }
+          showCalc = Boolean(sess.showCalc);
+          syncPopups();
+
+          // Restore active tab & Notes pop-up / full view
+          activeBaseTab = sess.activeBaseTab === "simulator" ? "simulator" : "practice";
+          notesDisplayMode = ["closed", "popup", "full"].includes(sess.notesDisplayMode) ? sess.notesDisplayMode : "closed";
+          syncNotesDisplay();
+
+          if (notesDisplayMode !== "full" && Number(sess.scrollY) > 0) {
+            requestAnimationFrame(() => window.scrollTo(0, Number(sess.scrollY)));
+          }
+          return true;
+        } catch (e) {
+          return false;
+        } finally {
+          sessionRestoring = false;
+        }
+      }
+
+      // Auto-save on interactions, scroll, tab switch, and app background/exit (iOS & Android PWA safe!)
+      document.addEventListener("input", () => scheduleSessionSave(180), true);
+      document.addEventListener("change", () => scheduleSessionSave(120), true);
+      document.addEventListener("click", () => scheduleSessionSave(200), true);
+      window.addEventListener("scroll", () => scheduleSessionSave(280), { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") saveAppSessionNow();
+      });
+      window.addEventListener("pagehide", saveAppSessionNow);
+      window.addEventListener("beforeunload", saveAppSessionNow);
+
       // Initialize app
       applyTheme();
       syncDecimalUI();
+      syncTrapsUI();
       loadSketchFromActiveNote();
       matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
         if (!player.theme) applyTheme();
       });
       renderHud();
-      startNewLevel(false);
-      seedSimTable([
-        { at: 0, bt: 5, priority: 2 },
-        { at: 1, bt: 3, priority: 1 },
-        { at: 2, bt: 8, priority: 4 },
-        { at: 3, bt: 6, priority: 3 }
-      ]);
-      updateSimAlgoUI();
+      const resumed = restoreAppSession();
+      if (!resumed) {
+        startNewLevel(false);
+        seedSimTable([
+          { at: 0, bt: 5, priority: 2 },
+          { at: 1, bt: 3, priority: 1 },
+          { at: 2, bt: 8, priority: 4 },
+          { at: 3, bt: 6, priority: 3 }
+        ]);
+        updateSimAlgoUI();
+        saveAppSessionNow();
+      } else {
+        setTimeout(() => showToast("✨ Welcome back! Restored right where you left off."), 350);
+      }
     })();
   </script>
 </body>
